@@ -17,14 +17,14 @@ Abrir no navegador. Sem instalação.
 
 - `ficha_d4_v4.html` — ficha atual (design v4)
 - `ficha_d4_fase11.html` — base fase 11
-- `ficha_imprimivel/ficha_imprimivel.html` — versão para impressão (PDF em `ficha_imprimivel/capturas/`)
+- `ficha_imprimivel/ficha_imprimivel.html` — versão para impressão
 
 ## V2.01 — novidades
 
 ```
 ficha_d4_v4.html          ficha atual (gerada de design_v4/src)
-design_v2/ design_v3/     propostas de design anteriores (src, capturas, suíte)
-design_v4/                design atual: src, capturas, logs, simulação
+design_v2/ design_v3/     propostas de design anteriores (src, suíte)
+design_v4/                design atual: src, logs, simulação
 ficha_imprimivel/         molde + montador da ficha para impressão
 specs/                    specs do combate (17/11/2026)
 Design da Ficha/          notas de estilo e layout
