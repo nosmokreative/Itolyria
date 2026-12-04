@@ -6,6 +6,8 @@ Saída: uma linha OK/FALHA por checagem; código 1 se houver falha.
 Capturas: testes/capturas/e0_*.png
 """
 import re, subprocess, sys, json
+import tempfile
+TMPD = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]          # fase11_src/
@@ -59,8 +61,8 @@ H = OUT.read_text(encoding='utf8')
 check('sem placeholder sobrando', '/*@' not in H and '<!--@' not in H)
 js = re.findall(r'<script>(.*?)</script>', H, re.S)
 check('um único <script>', len(js) == 1, str(len(js)))
-Path('/tmp/f11.js').write_text(js[0] if js else '', encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11.js','utf8'))"],
+Path(TMPD + '/f11.js').write_text(js[0] if js else '', encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + TMPD + "/f11.js','utf8'))"],
                    capture_output=True, text=True)
 check('sintaxe JS (new Function)', r.returncode == 0, r.stderr.strip()[:200])
 
@@ -98,7 +100,7 @@ with sync_playwright() as pw:
         check(f'{w}px: Ficha mostra nome e linha', 'Ilwen' in pg.inner_text('#tela-ficha')
               and 'Elfo mago, nível 1' in pg.inner_text('#tela-ficha'))
         ch = pg.evaluate("currentChar && [currentChar.attrs.INT, currentChar.hpMax, currentChar.defesa, currentChar.caminhos.length]")
-        check(f'{w}px: exemplo calculado pela fase 10', ch == [4, 5, 2, 5], str(ch))
+        check(f'{w}px: exemplo calculado pela fase 10', ch == [4, 5, 2, 4], str(ch))   # D90: Ilwen = 2 caminhos, 4 pontos
         pg.screenshot(path=str(CAPT / f'e0_{w}_ficha.png'))
         pg.click('#btn-entrar-combate'); pg.wait_for_timeout(150)
         check(f'{w}px: Entrar em combate', ativa() == 'tela-combate', str(ativa()))

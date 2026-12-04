@@ -3,7 +3,9 @@
 Ficha de personagem do RPG **Itolyria** (Sistema D4 / Mahou), em um único arquivo HTML.
 Criação, ficha e combate. Roda offline no navegador; salva no `localStorage`.
 
-**Estado:** fase 11, etapa E18 · Compêndio seguido: **v1.15** (D63–D85) · suíte com 0 falhas (13/11/2026).
+**Versão:** V2.01 (03/12/2026) · versão anterior preservada na tag `v1-fase11`.
+
+**Base:** fase 11, etapa E18 · Compêndio seguido: **v1.15** (D63–D85) · suíte com 0 falhas (13/11/2026).
 
 | Criação | Ficha | Combate | Dado |
 |---|---|---|---|
@@ -11,7 +13,23 @@ Criação, ficha e combate. Roda offline no navegador; salva no `localStorage`.
 
 ## Usar
 
-Abrir `ficha_d4_fase11.html` no navegador. Sem instalação.
+Abrir no navegador. Sem instalação.
+
+- `ficha_d4_v4.html` — ficha atual (design v4)
+- `ficha_d4_fase11.html` — base fase 11
+- `ficha_imprimivel/ficha_imprimivel.html` — versão para impressão (PDF em `ficha_imprimivel/capturas/`)
+
+## V2.01 — novidades
+
+```
+ficha_d4_v4.html          ficha atual (gerada de design_v4/src)
+design_v2/ design_v3/     propostas de design anteriores (src, capturas, suíte)
+design_v4/                design atual: src, capturas, logs, simulação
+ficha_imprimivel/         molde + montador da ficha para impressão
+specs/                    specs do combate (17/11/2026)
+Design da Ficha/          notas de estilo e layout
+plano_ficha_itolyria.md   plano geral da ficha
+```
 
 ## Estrutura
 

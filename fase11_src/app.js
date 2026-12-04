@@ -24,6 +24,9 @@ const CAMINHO_SINAL = {
   sopro: 'Sopro/Aralufer/Aralufa', veu: 'Véu/Kashiwir/Kashitiefer/Makosetz',
 };
 function nomeCaminho(id) { return CAMINHO_SINAL[id] || (CAMINHOS[id] || {}).nome || id; }
+// E21 (P2 passo 25): nome de habilidade escolhido pelo jogador. Fica no personagem (ch.nomesHab), à parte
+// do id e do nome canônico de dados.js. Sem entrada, ou sem personagem (criação): nome canônico.
+function nomeHab(h, ch) { return (ch && ch.nomesHab && ch.nomesHab[h.id]) || h.nome; }
 // E15 (D79, D83): ciclo racial = +1 de dano por nível contra a raça que sofre, somado depois da Defesa.
 // RACAS[x].sofre = raça que sofre o bônus de x. dados.js (danoBonus: 3) fica intacto: o valor vem do nível.
 function bonusRacial(ch) {
@@ -52,6 +55,22 @@ function calcAttrsV15(rId, cId, hId, idadeId, assocId, estId, motId, rolls, nive
   return a;
 }
 
+// ── D90 (REG-PROG-03, REG-PROG-CAM): pontos e caminhos liberados por nível ──
+// Pontos = 2 + 2 × nível (4/6/8/10/12). Caminhos liberados: 2, 2, 3, 4, 5 (nível 1–5).
+// Só se compra nó de caminho liberado; aprimoramento vale pelo caminho de ORIGEM (h.caminho).
+const CAM_LIB_NIVEL = [0, 2, 2, 3, 4, 5];
+const pontosCaminhoDe = n => 2 + 2 * (parseInt(n) || 1);
+const limiteCaminhos = n => CAM_LIB_NIVEL[Math.min(5, Math.max(1, parseInt(n) || 1))];
+// Ficha salva antiga (sem caminhosLib): deduz dos nós já comprados.
+function caminhosLiberados(ch) {
+  if (Array.isArray(ch.caminhosLib)) return ch.caminhosLib;
+  const lib = [];
+  (ch.caminhos || []).forEach(id => { const h = MAHOU.find(x => x.id === id); if (h && !lib.includes(h.caminho)) lib.push(h.caminho); });
+  return lib;
+}
+// Quantos caminhos ainda faltam escolher para o nível n.
+const caminhosPendentes = (ch, n) => Math.max(0, limiteCaminhos(n) - caminhosLiberados(ch).length);
+
 // ── Personagem ──
 // Núcleo puro do gerarFicha da fase 10: recebe as escolhas, devolve o personagem.
 function montarPersonagem(sel) {
@@ -67,7 +86,8 @@ function montarPersonagem(sel) {
     defesa: calcDefesa(sel.rId, sel.cId),
     vontMax: calcVontMax(nivel),
     caminhos: sel.caminhos || [],
-    pontosCaminho: 4 + 2 * nivel,
+    ...(sel.caminhosLib ? { caminhosLib: [...sel.caminhosLib] } : {}),
+    pontosCaminho: pontosCaminhoDe(nivel),
     rolls: { ...(sel.rolls || {}) },
     r: RACAS[sel.rId], c: CLASSES[sel.cId], h: HISTORICOS[sel.hId],
     idade: sel.idadeId ? IDADES[sel.idadeId] : null,
@@ -100,7 +120,12 @@ function personagemExemplo() {
   return montarPersonagem({
     nome: 'Ilwen', rId: 'elfo', cId: 'mago', hId: 'sabio', assocId: 'none', nivel: 1,
     rolls: { raca: 1, idade: 1, pf: 1 },
-    caminhos: MAHOU.filter(h => h.classe === 'mago' && h.tipo === 'base').map(h => h.id),
+    // D90: 2 caminhos (chama, mares), 4 pontos = 2 bases + 1 aprimoramento de cada (origem liberada).
+    caminhosLib: ['chama', 'mares'],
+    caminhos: ['chama', 'mares'].flatMap(c => {
+      const nos = MAHOU.filter(h => h.classe === 'mago' && h.caminho === c);
+      return [nos.find(h => h.tipo === 'base'), nos.find(h => h.tipo !== 'base')].map(h => h.id);
+    }),
   });
 }
 
@@ -143,6 +168,27 @@ function carregarPersonagem(nome) {
   moedas = s.moedas != null ? s.moedas : 15;   // saves sem o campo vieram com o kit
   try { localStorage.setItem(EM_USO_KEY, nome); } catch (e) {}
   return true;
+}
+
+// E20: exclui o personagem do localStorage, junto com o combate salvo dele. Se era o em uso, troca
+// para o primeiro restante (ou deixa sem personagem). Devolve { eraUso, abrir } ou null se não existe.
+function excluirPersonagem(nome) {
+  const saves = lerSaves();
+  if (!saves[nome]) return null;
+  delete saves[nome];
+  const eraUso = !!currentChar && currentChar.nome === nome;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(saves));
+    let t = null; try { t = JSON.parse(localStorage.getItem(TURNO_STORAGE_KEY)); } catch (e) {}
+    if (t && t.nomePersonagem === nome) localStorage.removeItem(TURNO_STORAGE_KEY);
+  } catch (e) { showToast('Erro ao excluir.'); return null; }
+  if (turnoState && turnoState.nomePersonagem === nome) turnoState = null;
+  if (!eraUso) return { eraUso, abrir: null };
+  const restante = Object.keys(saves)[0] || null;
+  try { localStorage.removeItem(EM_USO_KEY); } catch (e) {}
+  currentChar = null;
+  if (restante) carregarPersonagem(restante);
+  return { eraUso, abrir: restante };
 }
 
 // ── Navegação ──
@@ -223,8 +269,8 @@ function atalhosCombate(e) {
   const visivel = sel => [...document.querySelectorAll(sel)].find(b => b.offsetParent && !b.disabled);
   const folhaCombate = document.getElementById('folhas').dataset.dono === 'combate' && document.querySelector('#folhas .folha-fundo');
   let alvo = null;
-  if (k === 'r') alvo = visivel('#folhas [data-c="morte"]') || (!folhaCombate && (visivel('#tela-combate [data-c="iniciativa"]') || visivel('#tela-combate [data-c="exec"]')));
-  else if (k === 'enter' && !(e.target.closest && e.target.closest('button, a'))) alvo = !folhaCombate && visivel('#tela-combate [data-c="exec"]');
+  if (k === 'r') alvo = visivel('#folhas [data-c="morte"]') || (!folhaCombate && visivel('#tela-combate [data-c="iniciativa"]'));
+  else if (k === 'enter' && !(e.target.closest && e.target.closest('button, a'))) alvo = visivel('#folhas [data-c="usarHab"]');   // E22: Enter confirma dentro do popup da habilidade
   else if (k === 'e') alvo = !folhaCombate && visivel('#tela-combate [data-c="encerrar"]');
   if (!alvo) return;
   e.preventDefault();

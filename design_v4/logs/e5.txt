@@ -1,0 +1,68 @@
+OK    montar_ficha.py roda — ficha_d4_v4.html: 4955 linhas, 1857 KB, selo 7c109821d7
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px 8 classes — ['soldado', 'monge', 'pastor', 'barbaro', 'bardo', 'cacador', 'mago', 'xama']
+OK    390px soldado nv1: raça elfo mantém dados rolados
+OK    390px soldado nv1: 2 caminhos, 2 bases + 2 aprimoramentos na criação
+OK    390px soldado nv1: criou e abriu a ficha — ficha 1
+OK    390px soldado nv1: linha da ficha
+OK    390px soldado nv1: 4 pontos, Vontade 2 — {'hp': 5, 'v': 2, 'p': 4, 'at': 'FOR'}
+OK    390px soldado nv1: 4 de 4 e 4 cartões + raciais — 4 de 4 pontos de caminho 6
+OK    390px soldado nv1: Editar abre cheio (4 de 4) — 4 de 4 pontos de caminho
+OK    390px soldado nv1: cheio bloqueia o resto
+OK    390px soldado nv1: salvo com 4 e 2 caminhos liberados
+OK    390px soldado nv1: opções = ataque + 4 + raciais — 7 2
+OK    390px soldado nv1: Editar travado em combate
+OK    390px soldado nv1: habilidade com dano rola e acerta — Acertou
+OK    390px soldado nv1: habilidade sem dano usa Ação Livre
+OK    390px soldado E8: folha de queda esconde aviso
+OK    390px soldado nv1: queda sem pedras de Vontade (D76)
+OK    390px soldado nv1: Salvação volta com 1/3
+OK    390px soldado nv1: 2ª queda pede teste
+OK    390px soldado nv1: rolou 4 = reviveu com 2/5 — 2 de 5
+OK    390px soldado nv1: sair volta à ficha
+OK    390px soldado nv3: linha da ficha
+OK    390px soldado nv3: 8 pontos, Vontade 4, vida maior — {'hp': 5, 'v': 2, 'p': 4, 'at': 'FOR'} → {'hp': 19, 'v': 4, 'p': 8}
+OK    390px soldado nv3: 3 de 8 — 3 de 8 pontos de caminho
+OK    390px soldado nv3: 5 aprimoramentos até 8 de 8 — 8 de 8 pontos de caminho
+OK    390px soldado nv3: tirar base tira os aprimoramentos dela — dep 4
+OK    390px soldado nv3: 8 escolhidas, 8 cartões
+OK    390px soldado nv3: opções = ataque + 8 + raciais
+OK    390px soldado nv3: ataque simples acerta — Acertou
+OK    390px soldado nv3: sem pedras de Vontade (D76)
+OK    390px soldado nv3: sucesso + falha, Vontade intacta
+OK    390px soldado nv3: 2º sucesso = levantou com 1/3 — 7 de 19
+OK    390px soldado nv3: nova queda zera marcas
+OK    390px soldado nv3: rolou 4 = reviveu com 2/5
+Traceback (most recent call last):
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v4\src\testes\teste_e5.py", line 95, in <module>
+    clk('#btn-mais'); clk('#btn-personagens'); clk('.folha [data-novo]')
+    ^^^^^^^^^^^^^^^^
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v4\src\testes\teste_e5.py", line 62, in clk
+    pg.locator(sel).first.evaluate("e => e.scrollIntoView({block: 'center'})")
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py", line 11515, in evaluate
+    self._sync(
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\locator.py", line 327, in evaluate
+    return await self._with_element(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\locator.py", line 162, in _with_element
+    result = await self._frame._channel.waitForSelector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.evaluate: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("#btn-mais").first
+

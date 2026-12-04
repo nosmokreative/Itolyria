@@ -6,6 +6,8 @@ Regras (autor): cada nível = +3 raça +4 classe +1d4 rolado pelo jogador; níve
 Também: atributo de ataque +3, Vontade máx +1, +2 pontos de caminho; travado em combate; dado rola uma vez.
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -21,8 +23,8 @@ def check(nome, ok, det=''):
 r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_output=True, text=True)
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 js = re.findall(r'<script>(.*?)</script>', OUT.read_text(encoding='utf8'), re.S)[0]
-Path('/tmp/f11e11.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11e11.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11e11.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11e11.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 
 from playwright.sync_api import sync_playwright
@@ -42,7 +44,8 @@ with sync_playwright() as pw:
         P = f'{w}px:'
         ev("""(() => { usarNovoPersonagem(montarPersonagem({ nome: 'Nv', rId: 'anao', cId: 'soldado', hId: 'sabio',
             assocId: 'none', nivel: 1, rolls: { raca: 1, idade: 1, pf: 1 },
-            caminhos: MAHOU.filter(h => h.classe === 'soldado' && h.tipo === 'base').map(h => h.id) })); irPara('ficha'); })()""")
+            caminhosLib: ['chama', 'mares'],
+            caminhos: MAHOU.filter(h => h.classe === 'soldado' && h.tipo === 'base' && ['chama', 'mares'].includes(h.caminho)).map(h => h.id) })); irPara('ficha'); })()""")
         if w < 1024: clk('[data-f=aba][data-v=ficha]')
         ch0 = ev("({ hp: currentChar.hpMax, cur: currentHp, FOR: currentChar.attrs.FOR, vm: currentChar.vontMax, v: currentVont, pts: currentChar.pontosCaminho })")
         check(f'{P} seção Nível 1 de 5', 'Nível 1 de 5' in pg.inner_text('#tela-ficha') and pg.locator('[data-f=nivel]').count() == 1)
@@ -57,7 +60,7 @@ with sync_playwright() as pw:
         clk('[data-f=nivel]')
         t = folha()
         check(f'{P} popup: 3 raça + 4 classe + 1d4', 'Subir de nível' in t and '3 raça + 4 classe + 1d4' in t and 'Nível 1 → 2' in t, t[:200])
-        check(f'{P} popup: FOR +3, Vontade, pontos', '+3 FOR' in t and f"{ch0['vm']} → 3" in t and f"{ch0['pts']} → 8" in t, t)
+        check(f'{P} popup: FOR +3, Vontade, pontos', '+3 FOR' in t and f"{ch0['vm']} → 3" in t and f"{ch0['pts']} → 6" in t and ch0['pts'] == 4 and 'Caminho novo' not in t, t)   # D90: nível 2 não libera caminho
         check(f'{P} confirmar travado sem dado', pg.locator('[data-f=confirmarNivel]').is_disabled())
         dado(2); clk('[data-f=rolarNivel]')
         t = folha()
@@ -71,15 +74,22 @@ with sync_playwright() as pw:
         ch1 = ev("({ n: currentChar.nivel, hp: currentChar.hpMax, cur: currentHp, FOR: currentChar.attrs.FOR, vm: currentChar.vontMax, v: currentVont, pts: currentChar.pontosCaminho, dv: currentChar.dadosVida, dn: currentChar.dadoNivel })")
         check(f'{P} nível 2', ch1['n'] == 2 and 'nível 2' in pg.inner_text('#ficha-linha'))
         check(f'{P} vida máx e atual +9', ch1['hp'] == ch0['hp'] + 9 and ch1['cur'] == ch0['cur'] + 9, str(ch1))
-        check(f'{P} FOR +3, Vontade +1, pontos 8', ch1['FOR'] == ch0['FOR'] + 3 and ch1['vm'] == 3 and ch1['v'] == ch0['v'] + 1 and ch1['pts'] == 8, str(ch1))
+        check(f'{P} FOR +3, Vontade +1, pontos 6', ch1['FOR'] == ch0['FOR'] + 3 and ch1['vm'] == 3 and ch1['v'] == ch0['v'] + 1 and ch1['pts'] == 6, str(ch1))
         check(f'{P} dado guardado, pendente limpo', ch1['dv'] == [2] and ch1['dn'] is None)
-        check(f'{P} abre Habilidades em Editar', ev("fichaUi.editando") is True and '5 de 8 pontos' in pg.inner_text('#tela-ficha'))
+        check(f'{P} abre Habilidades em Editar', ev("fichaUi.editando") is True and '2 de 6 pontos' in pg.inner_text('#tela-ficha'))
         check(f'{P} salvo', ev("lerSaves()['Nv'].char.nivel") == 2 and ev("lerSaves()['Nv'].char.hpMax") == ch1['hp'])
 
         # Até o 5: botão some
         for d in (1, 4, 3):
             if w < 1024: clk('[data-f=aba][data-v=ficha]')
-            clk('[data-f=nivel]'); dado(d); clk('[data-f=rolarNivel]'); clk('[data-f=confirmarNivel]')
+            clk('[data-f=nivel]'); dado(d); clk('[data-f=rolarNivel]')
+            # D90: níveis 3, 4 e 5 liberam 1 caminho novo (popup); sem escolha, confirmar fica travado
+            nv = ev("currentChar.nivel"); lib0 = ev("caminhosLiberados(currentChar).length")
+            check(f'{P} nível {nv}→{nv + 1}: popup pede caminho novo', 'Caminho novo' in folha() and pg.locator('[data-f=confirmarNivel]').is_disabled())
+            clk('#folhas [data-f=camNovo]:not([disabled])')
+            clk('[data-f=confirmarNivel]')
+            check(f'{P} nível {nv + 1}: {lib0 + 1} caminhos liberados, {2 + 2 * (nv + 1)} pontos',
+                  ev("caminhosLiberados(currentChar).length") == lib0 + 1 == ev(f"limiteCaminhos({nv + 1})") and ev("currentChar.pontosCaminho") == 2 + 2 * (nv + 1))
         if w < 1024: clk('[data-f=aba][data-v=ficha]')
         check(f'{P} nível 5: máximo', ev("currentChar.nivel") == 5 and pg.locator('[data-f=nivel]').count() == 0 and 'Nível máximo.' in pg.inner_text('#tela-ficha'))
         check(f'{P} vida 5 + 4×7 + (2+1+4+3)', ev("currentChar.hpMax") == 5 + 28 + 10, str(ev("currentChar.hpMax")))

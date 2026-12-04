@@ -5,6 +5,8 @@ Uso: python teste_e4.py <validar_ficha.py> <_Compendio_Mecanico.md>
 Larguras: 390, 800, 1024, 1440, 1920. Capturas: testes/capturas/e4_*.png
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -23,8 +25,8 @@ r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_outpu
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 H = OUT.read_text(encoding='utf8')
 js = re.findall(r'<script>(.*?)</script>', H, re.S)[0]
-Path('/tmp/f11.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 r = subprocess.run([sys.executable, '-I', str(VALID), str(OUT), str(COMP)], capture_output=True, text=True)
 check('validar_ficha.py 0 falhas', r.returncode == 0, r.stdout.strip().split('\n')[-1])
@@ -72,7 +74,7 @@ with sync_playwright() as pw:
         if w == 800: check(f'{P} ofícios em 3 colunas', ev("getComputedStyle(document.querySelector('.cr-classes')).gridTemplateColumns.split(' ').length") == 3)
         pg.screenshot(path=str(CAPT / f'e4_{w}_criacao.png'))
         toque('criação'); sem_rolagem_h('criação')
-        clk('#cr-rodape .cr-avancar'); clk('#cr-rodape .cr-avancar'); clk('#cr-rodape [data-cr=criar]')   # E7: interlúdio 3 → crônica → criar
+        clk('#cr-rodape .cr-avancar'); clk('#cr-rodape [data-cr=criar]')   # E19: ofício → crônica → criar
         check(f'{P} criou', ev("telaAtual") == 'ficha')
 
         # Ficha
@@ -154,9 +156,9 @@ with sync_playwright() as pw:
             pg.screenshot(path=str(CAPT / f'e4_{w}_combate.png'))
         else:
             check(f'{P} uma coluna: ficha oculta, registro em botão', not vis('#tela-ficha') and vis('.cb-log-bt') and not vis('.cb-log-lado'))
-            ordem = ev("""[...document.querySelectorAll('#combate-corpo .cb-vital, #combate-corpo .cb-slots, #combate-corpo .cb-exec, #combate-corpo .cb-box')].filter(e => e.offsetParent)
+            ordem = ev("""[...document.querySelectorAll('#combate-corpo .cb-vital, #combate-corpo .cb-perfil, #combate-corpo .cb-acoes, #combate-corpo .cb-habs, #combate-corpo .cb-mochila, #combate-corpo .cb-box')].filter(e => e.offsetParent)
                 .map(e => [e.className.split(' ')[0], Math.round(e.getBoundingClientRect().y)]).sort((a, b) => a[1] - b[1]).map(e => e[0])""")
-            check(f'{P} ordem do protótipo no celular', ordem[:3] == ['cb-vital', 'cb-slots', 'cb-exec'] and ordem[-1] == 'cb-box', str(ordem))
+            check(f'{P} ordem do protótipo no celular', ordem[:5] == ['cb-vital', 'cb-perfil', 'cb-acoes', 'cb-habs', 'cb-mochila'] and ordem[-1] == 'cb-box', str(ordem))
             pg.screenshot(path=str(CAPT / f'e4_{w}_combate.png'), full_page=True)
         toque('combate'); sem_rolagem_h('combate')
 
@@ -166,8 +168,8 @@ with sync_playwright() as pw:
             t0 = ev("turnoState.turno")
             dado(3); pg.keyboard.press('r'); pg.wait_for_timeout(50)
             check(f'{P} R rola (iniciativa no turno 1)', 'iniciativa' in ev("turnoState.log.map(l => l.msg).join(' ').toLowerCase()"))
-            pg.keyboard.press('Enter'); pg.wait_for_timeout(50)
-            check(f'{P} Enter confirma (ataque)', ev("turnoState.res && turnoState.res.pend") is True)
+            clk('[data-c=abrirHab][data-v=ataque]'); ev("document.activeElement.blur()"); pg.keyboard.press('Enter'); pg.wait_for_timeout(50)
+            check(f'{P} Enter confirma (ataque, no popup)', ev("turnoState.res && turnoState.res.pend") is True)
             ev("document.activeElement.blur()")
             pg.keyboard.press('e'); pg.wait_for_timeout(50)
             check(f'{P} E encerra o turno', ev("turnoState.turno") == t0 + 1)

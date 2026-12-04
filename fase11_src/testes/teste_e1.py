@@ -6,6 +6,8 @@ Monta a ficha, valida e roda os fluxos de combate no navegador (Playwright), 390
 Capturas: testes/capturas/e1_*.png
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -24,8 +26,8 @@ r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_outpu
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 H = OUT.read_text(encoding='utf8')
 js = re.findall(r'<script>(.*?)</script>', H, re.S)[0]
-Path('/tmp/f11.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 r = subprocess.run([sys.executable, '-I', str(VALID), str(OUT), str(COMP)], capture_output=True, text=True)
 check('validar_ficha.py 0 falhas', r.returncode == 0, r.stdout.strip().split('\n')[-1])
@@ -52,9 +54,9 @@ with sync_playwright() as pw:
         t = txt()
         check(f'{P} topo, vida, defesa', 'Rodada 1' in t and 'Ilwen, elfo mago' in t and 'Vida' in t and 'Defesa' in t)
         check(f'{P} sem Defesa do alvo (R5)', 'Defesa do alvo' not in t and 'Ileso' not in t)
-        check(f'{P} 3 ações', pg.locator('.cb-slot').count() == 3)
-        n_ops = pg.locator('.cb-opc').count()
-        check(f'{P} ataque + 5 bases + 2 raciais', n_ops == 8, str(n_ops))
+        check(f'{P} 3 ações (Movimento, Ação, Livre)', pg.locator('#cb-mov').count() == 1 and pg.locator('[data-c=foco]').count() == 2)
+        n_ops = pg.locator('.cb-hab').count()
+        check(f'{P} ataque + 4 habilidades (D90) + 2 raciais', n_ops == 7, str(n_ops))
         pg.screenshot(path=str(CAPT / f'e1_{w}_inicio.png'), full_page=True)
         alvos = ev("""[...document.querySelectorAll('#tela-combate button')].filter(e => e.offsetParent)
             .map(e => [e.dataset.c || e.id || e.className, Math.round(e.getBoundingClientRect().height)]).filter(([_, h]) => h < 44)""")
@@ -62,21 +64,21 @@ with sync_playwright() as pw:
 
         # Ataque: INT 4 (elfo + d4 1 → 2+1+1). d4=3 → 3+INT
         intv = ev("currentChar.attrs.INT")
-        dado(3); clk('[data-c=exec]')
+        dado(3); clk('[data-c=abrirHab][data-v=ataque]'); clk('[data-c=usarHab]')
         check(f'{P} ataque mostra total e pergunta', f'= {3 + intv}' in txt() and 'O que o mestre respondeu?' in txt())
         check(f'{P} ação marcada como usada', ev("turnoState.slots.acao") is True)
         dado(2); clk('[data-c=acertou]')
         check(f'{P} Acertou rola dano bruto 1d4 + arma 2', '4 de dano' in txt() and 'desconta a Defesa' in txt(), txt()[-300:])
 
         # Habilidade livre (Vetor de Pressão): efeito no alvo, recarga
-        clk('[data-v=mago_vetor_de_pressao]'); clk('[data-c=exec]')
+        clk('[data-v=mago_vetor_de_pressao]'); clk('[data-c=usarHab]')
         check(f'{P} Vetor: alvo Enraizado (só texto)', 'No alvo: Enraizado' in txt())
-        check(f'{P} Vetor em recarga some da lista', pg.locator('[data-v=mago_vetor_de_pressao]').count() == 0 and 'Em recarga: Vetor de Pressão, volta na rodada 4' in txt())
+        check(f'{P} Vetor em recarga some da lista', pg.locator('.cb-hab.apagado[data-v=mago_vetor_de_pressao]').count() == 1 and 'volta na rodada 4' in txt())
         check(f'{P} Livre usada', ev("turnoState.slots.livre") is True)
 
         # Desfazer
         clk('[data-c=desfazer]')
-        check(f'{P} Desfazer volta a habilidade', pg.locator('[data-v=mago_vetor_de_pressao]').count() == 1 and ev("turnoState.slots.livre") is False)
+        check(f'{P} Desfazer volta a habilidade', pg.locator('.cb-hab.apagado[data-v=mago_vetor_de_pressao]').count() == 0 and ev("turnoState.slots.livre") is False)
 
         # Condição bloqueia movimento
         dado(1); clk('[data-c=abrirCond]'); clk('[data-c=addCond][data-v=enraizado]')
@@ -86,7 +88,8 @@ with sync_playwright() as pw:
         check(f'{P} repetir soma rodadas (E13, D65)', ev("turnoState.conds.filter(c=>c.id==='enraizado').length") == 1 and ev("turnoState.conds.find(c=>c.id==='enraizado').dur") == 2 and 'soma' in txt())
 
         # Leitura de Fórmula: bônus em você, origem habilidade; bônus de ataque entra no próximo ataque
-        clk('[data-v=mago_leitura_de_formula]'); clk('[data-c=exec]')
+        ev("currentChar.caminhosLib = ['chama', 'veu']; currentChar.caminhos = ['mago_calculo_incendiario', 'mago_leitura_de_formula']; renderCombate()")   # D90: Ilwen tem chama+mares; aqui troca por veu
+        clk('[data-v=mago_leitura_de_formula]'); clk('[data-c=usarHab]')
         check(f'{P} Leitura aplica bônus em você', 'Da sua habilidade' in txt() and ev("turnoState.conds.some(c=>c.id==='bonus_ataque')"))
 
         # Encerrar turno: expira 1 turno, recarga cai, ações liberadas
@@ -176,7 +179,7 @@ with sync_playwright() as pw:
               rolls: { raca: 2, idade: 1, pf: 1 }, caminhos: MAHOU.filter(h => h.classe === cId && h.tipo === 'base').map(h => h.id) });
             usarNovoPersonagem(ch); turnoState = null; irPara('combate');
             turnoState.sel = 'ataque'; executarCombate(); mestreRespondeu(true);
-            out.push([cId, nivel, document.querySelectorAll('.cb-opc').length, turnoState.res.titulo, currentChar.vontMax]);
+            out.push([cId, nivel, document.querySelectorAll('.cb-hab').length, turnoState.res.titulo, currentChar.vontMax]);
             sairDoCombate();
           } return out; }""")
         okc = all(n == 8 and t == 'Acertou' and v == nv + 1 for _, nv, n, t, v in res)

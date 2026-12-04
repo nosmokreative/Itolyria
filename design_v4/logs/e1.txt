@@ -1,0 +1,135 @@
+OK    montar_ficha.py roda — ficha_d4_v4.html: 4955 linhas, 1857 KB, selo 7c109821d7
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px: abre Combate
+OK    390px: topo, vida, defesa
+OK    390px: sem Defesa do alvo (R5)
+OK    390px: 3 ações (Movimento, Ação, Livre)
+OK    390px: ataque + 4 habilidades (D90) + 2 raciais — 7
+OK    390px: toque mínimo 44px — []
+OK    390px: ataque mostra total e pergunta
+OK    390px: ação marcada como usada
+OK    390px: Acertou rola dano bruto 1d4 + arma 2 — 
+Vetor de Pressão
+Livre
+Vetor Incendiário
+Ação
+RAÇA
+Fluxo Arcano
+Livre
+Amarras de Luz
+Ação
+Mochila
+Usar gasta a Ação
+Nada na mochila.
+−1
+Vida
+5 / 5
++1
+3
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro do combate (3)
+Desfazer
+Encerrar turno
+Ficha
+Habilidades
+Combate
+em andamento
+Itens
+Notas
+OK    390px: Vetor: alvo Enraizado (só texto)
+OK    390px: Vetor em recarga some da lista
+OK    390px: Livre usada
+OK    390px: Desfazer volta a habilidade
+OK    390px: Enraizado bloqueia Movimento
+OK    390px: origem "Aplicado pela ficha"
+OK    390px: repetir soma rodadas (E13, D65)
+OK    390px: Leitura aplica bônus em você
+OK    390px: Rodada 2
+OK    390px: Enraizado da rodada 1 vale na rodada 2 — [{"id":"enraizado","dur":2,"t":1,"origem":"ficha","rol":[1,1],"apartir":1},{"id":"bonus_defesa","dur":1,"t":1,"origem":"hab","rol":[1],"val":1,"apartir":2},{"id":"bonus_ataque","dur":1,"t":1,"origem":"hab","rol":[1],"apartir":2}]
+OK    390px: Bônus de Ataque: até usar ou fim
+OK    390px: recarga 3 → 2
+OK    390px: Envenenado tira 1
+OK    390px: Redução desconta 1d4
+OK    390px: Absorção anula
+OK    390px: vida 0 abre queda
+OK    390px: morte sem pedras de Vontade (D76)
+OK    390px: Salvação: renasceu com 1/3
+OK    390px: sem Salvação mostra teste
+OK    390px: rolar não gasta Vontade
+OK    390px: atingido caído = 1 falha
+OK    390px: ajuda = sucesso, levanta
+OK    390px: rolou 2 = 1 falha, segue vivo
+OK    390px: segunda falha (atingido): morre
+OK    390px: Desfazer desfaz a morte
+OK    390px: curar fecha queda
+OK    390px: sessão restaurada
+OK    390px: registro tem entradas
+OK    390px: sair volta à ficha e limpa sessão
+OK    390px: 8 classes × níveis 1 e 3 — []
+OK    390px: console limpo
+OK    1440px: abre Combate
+OK    1440px: topo, vida, defesa
+OK    1440px: sem Defesa do alvo (R5)
+OK    1440px: 3 ações (Movimento, Ação, Livre)
+OK    1440px: ataque + 4 habilidades (D90) + 2 raciais — 7
+OK    1440px: toque mínimo 44px — []
+OK    1440px: ataque mostra total e pergunta
+OK    1440px: ação marcada como usada
+OK    1440px: Acertou rola dano bruto 1d4 + arma 2 — asta a Ação
+Nada na mochila.
+−1
+Vida
+5 / 5
++1
+3
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro
+Exportar .txt
+R1
+Ataque simples: acertou, dano 1d4[2] + arma 2 = 4; contra Demônio +1 depois da Defesa.
+R1
+Ataque simples: ataque 1d4[3] + INT 4 = 7.
+R1
+Combate iniciado.
+Desfazer
+Encerrar turno
+OK    1440px: Vetor: alvo Enraizado (só texto)
+OK    1440px: Vetor em recarga some da lista
+OK    1440px: Livre usada
+OK    1440px: Desfazer volta a habilidade
+OK    1440px: Enraizado bloqueia Movimento
+OK    1440px: origem "Aplicado pela ficha"
+OK    1440px: repetir soma rodadas (E13, D65)
+OK    1440px: Leitura aplica bônus em você
+OK    1440px: Rodada 2
+OK    1440px: Enraizado da rodada 1 vale na rodada 2 — [{"id":"enraizado","dur":2,"t":1,"origem":"ficha","rol":[1,1],"apartir":1},{"id":"bonus_defesa","dur":1,"t":1,"origem":"hab","rol":[1],"val":1,"apartir":2},{"id":"bonus_ataque","dur":1,"t":1,"origem":"hab","rol":[1],"apartir":2}]
+OK    1440px: Bônus de Ataque: até usar ou fim
+OK    1440px: recarga 3 → 2
+OK    1440px: Envenenado tira 1
+OK    1440px: Redução desconta 1d4
+OK    1440px: Absorção anula
+OK    1440px: vida 0 abre queda
+OK    1440px: morte sem pedras de Vontade (D76)
+OK    1440px: Salvação: renasceu com 1/3
+OK    1440px: sem Salvação mostra teste
+OK    1440px: rolar não gasta Vontade
+OK    1440px: atingido caído = 1 falha
+OK    1440px: ajuda = sucesso, levanta
+OK    1440px: rolou 2 = 1 falha, segue vivo
+OK    1440px: segunda falha (atingido): morre
+OK    1440px: Desfazer desfaz a morte
+OK    1440px: curar fecha queda
+OK    1440px: sessão restaurada
+OK    1440px: registro na lateral
+OK    1440px: sair volta à ficha e limpa sessão
+OK    1440px: 8 classes × níveis 1 e 3 — []
+OK    1440px: console limpo
+
+0 falha(s).

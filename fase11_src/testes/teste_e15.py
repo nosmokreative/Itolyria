@@ -59,15 +59,15 @@ with sync_playwright() as pw:
 
         # ── Passo 6: bônus racial ──
         pg.click('#btn-entrar-combate'); pg.wait_for_timeout(80)
-        clk('[data-v=ataque]'); dado(4); clk('[data-c=exec]'); clk('[data-c=acertou]')
+        clk('[data-v=ataque]'); dado(4); clk('[data-c=usarHab]'); clk('[data-c=acertou]')
         check(f'{P} ataque: Elfo nv1 +1 contra Demônio depois da Defesa', 'Se o alvo for Demônio: +1 de dano depois da Defesa' in txt(), txt()[-400:])
         log = ev("turnoState.log.map(e => e.msg).join(' | ')")
         check(f'{P} registro com o bônus racial', 'contra Demônio +1 depois da Defesa' in log)
         clk('[data-c=encerrar]')
-        clk('[data-v=soldado_pressao_marcial]'); clk('[data-c=exec]'); clk('[data-c=acertou]')
+        clk('[data-v=soldado_pressao_marcial]'); clk('[data-c=usarHab]'); clk('[data-c=acertou]')
         check(f'{P} habilidade também leva o bônus (D83)', 'Se o alvo for Demônio: +1' in txt())
         clk('[data-c=encerrar]')
-        clk('[data-v=soldado_contra_posicao]'); clk('[data-c=exec]')
+        clk('[data-v=soldado_contra_posicao]'); clk('[data-c=usarHab]')
         c = ev("turnoState.conds.find(c => c.id === 'bonus_defesa')")
         check(f'{P} buff de defesa vale da rodada seguinte (D69)', c and c['apartir'] == ev("turnoState.turno") + 1, str(c))
         ev("sairDoCombate()")

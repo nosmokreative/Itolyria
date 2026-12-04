@@ -10,7 +10,8 @@ const PENTA_POS = {        // posições do protótipo (caixa 300×260)
 };
 let fichaAba = 'ficha';
 let fichaLadoAba = 'hab';   // E4: aba da coluna direita na Ficha larga (≥ 1024px)
-let fichaUi = { attrs: false, caminho: 'todos', editando: false, roll: null, folha: null, entrada: '', item: -1 };
+let fichaUi = { attrs: false, caminho: 'todos', editando: false, roll: null, folha: null, entrada: '', item: -1, renomeando: null };
+let persConfirma = null;   // E20: nome com a confirmação de exclusão aberta na folha Personagens
 let notasTimer = null;
 // E11 (autor): subir de nível = +3 raça +4 classe +1d4 rolado pelo jogador; nível máximo 5.
 const NIVEL_MAX = 5;
@@ -47,6 +48,7 @@ function bonusItem(eq) {
 }
 // R4: habilidades travadas enquanto houver combate em andamento deste personagem.
 function emCombateAtivo() {
+  if (!currentChar) return false;
   if (turnoState && turnoState.nomePersonagem === currentChar.nome) return true;
   try {
     const s = JSON.parse(localStorage.getItem(TURNO_STORAGE_KEY));
@@ -89,12 +91,16 @@ function rolarDadoNivel() {
 function confirmarNivel() {
   const ch = currentChar, d = ch.dadoNivel;
   if (!d || !podeSubir()) return;
+  const novos = (fichaUi.camNovo || []).filter(c => !caminhosLiberados(ch).includes(c));
+  if (novos.length !== caminhosPendentes(ch, ch.nivel + 1)) return;   // D90: falta escolher o caminho novo
   const ganho = ganhoFixoNivel() + d, soma = CLASSES[ch.cId].somaNivel;
   ch.nivel += 1;
   Object.keys(soma).forEach(k => { ch.attrs[k] += soma[k]; });     // REG-PROG-ATR
   ch.hpMax += ganho; currentHp += ganho;
   ch.vontMax = calcVontMax(ch.nivel); currentVont += 1;
-  ch.pontosCaminho = 4 + 2 * ch.nivel;
+  ch.pontosCaminho = pontosCaminhoDe(ch.nivel);
+  ch.caminhosLib = [...caminhosLiberados(ch), ...novos];      // D90: caminho(s) novo(s) escolhido(s) no popup
+  fichaUi.camNovo = [];
   ch.dadosVida = (ch.dadosVida || []).concat(d);
   delete ch.dadoNivel;
   salvarPersonagem();
@@ -103,6 +109,15 @@ function confirmarNivel() {
   renderFicha(); window.scrollTo(0, 0);
   showToast(`Nível ${ch.nivel}. Escolha 2 habilidades.`);
 }
+// D90: botões de caminho (ainda não liberados). acao: 'camNovo' (popup de nível) ou 'liberar' (Editar, ficha antiga).
+function htmlEscolhaCaminho(ch, qtd, sel, acao) {
+  const lib = caminhosLiberados(ch);
+  return `<div class="fc-niv-l"><strong>Caminho novo</strong><span class="suave">Escolha ${qtd === 1 ? '1 caminho' : qtd + ' caminhos'} para liberar.</span>
+    <div class="fc-duas">${Object.keys(CAMINHOS).filter(c => !lib.includes(c)).map(c => {
+      const on = sel.includes(c);
+      return `<button type="button" class="btn${on ? ' btn-cheio' : ''}" data-f="${acao}" data-v="${c}" aria-pressed="${on}">${esc(nomeCaminho(c))}</button>`;
+    }).join('')}</div></div>`;
+}
 function htmlFolhaNivel() {
   const ch = currentChar, n = ch.nivel, d = ch.dadoNivel, fixo = ganhoFixoNivel();
   const atk = Object.entries(CLASSES[ch.cId].somaNivel).map(([k, v]) => `+${v} ${k}`).join(', ');
@@ -110,30 +125,34 @@ function htmlFolhaNivel() {
     ? `<span class="num fc-niv-v">+${fixo + d}</span><span class="suave num">${RACAS[ch.rId].hpNivel} raça + ${HP_CLASSE_NIVEL} classe + 1d4[${d}]. Vida máxima ${ch.hpMax} → ${ch.hpMax + fixo + d}.</span>`
     : `<span class="suave num">${RACAS[ch.rId].hpNivel} raça + ${HP_CLASSE_NIVEL} classe + 1d4.</span>
        <button type="button" class="btn btn-cheio fc-niv-rolar" data-f="rolarNivel">Rolar 1d4 de vida</button>`;
+  const pend = caminhosPendentes(ch, n + 1), sel = (fichaUi.camNovo || []).filter(c => !caminhosLiberados(ch).includes(c));
+  const camOk = sel.length === pend;
   return `<span class="num suave">Nível ${n} → ${n + 1}</span>
     <div class="fc-niv"><div class="fc-niv-l"><strong>Vida</strong>${vida}</div>
       <div class="fc-niv-l"><strong>Atributo de ataque</strong><span class="num">${esc(atk)}</span></div>
       <div class="fc-niv-l"><strong>Vontade máxima</strong><span class="num">${ch.vontMax} → ${calcVontMax(n + 1)}</span></div>
-      <div class="fc-niv-l"><strong>Pontos de caminho</strong><span class="num">${ch.pontosCaminho} → ${4 + 2 * (n + 1)}. Escolha 2 habilidades.</span></div></div>
-    <button type="button" class="fc-ap cura" data-f="confirmarNivel" ${d ? '' : 'disabled'}>${d ? `Confirmar nível ${n + 1}` : 'Role o dado de vida'}</button>`;
+      <div class="fc-niv-l"><strong>Pontos de caminho</strong><span class="num">${ch.pontosCaminho} → ${pontosCaminhoDe(n + 1)}. Escolha 2 habilidades.</span></div>
+      ${pend ? htmlEscolhaCaminho(ch, pend, sel, 'camNovo') : ''}</div>
+    <button type="button" class="fc-ap cura" data-f="confirmarNivel" ${d && camOk ? '' : 'disabled'}>${!d ? 'Role o dado de vida' : camOk ? `Confirmar nível ${n + 1}` : 'Escolha o caminho novo'}</button>`;
 }
 function htmlSecNivel() {
   const n = currentChar.nivel, max = n >= NIVEL_MAX, comb = emCombateOuTela();
   const nota = max ? 'Nível máximo.' : comb ? 'Em combate: suba de nível depois de sair.'
-    : `Próximo nível: +${ganhoFixoNivel()} + 1d4 de vida, atributo de ataque e 2 pontos de caminho.`;
+    : `Próximo nível: +${ganhoFixoNivel()} + 1d4 de vida, atributo de ataque e 2 pontos de caminho${caminhosPendentes(currentChar, n + 1) ? ', mais 1 caminho novo' : ''}.`;
   return `<section class="fc-sec fc-nivel"><div class="fc-linha"><h2 class="fc-h2">Nível <span class="num">${n} de ${NIVEL_MAX}</span></h2>
       ${max ? '' : `<button type="button" class="btn fc-subir" data-f="nivel" ${comb ? 'disabled' : ''}>Subir de nível</button>`}</div>
     <p class="suave fc-p">${nota}</p></section>`;
 }
 
-function rolarFicha(rotulo, dado, bonus, det) {
+function rolarFicha(rotulo, dado, bonus, det, tipo) {
   const r = dN(dado), total = r + bonus;
+  const nat = dado === 8 && r === 8 ? '8 natural: sucesso automático.' : (tipo === 'attr' && dado === 4 && r === 4 ? '4 natural: sucesso automático (D89).' : '');  // D89
   const partes = [`1d${dado}[${r}]`].concat(det || [`${bonus}`]);
   let txt = `${rotulo}: ${partes.join(' + ')} = ${total}`;
-  if (dado === 8 && r === 8) txt += '. 8 natural: sucesso automático.';
-  fichaUi.roll = { total: String(total), txt, repetir: { rotulo, dado, bonus, det } };
+  if (nat) txt += '. ' + nat;
+  fichaUi.roll = { total: String(total), txt, repetir: { rotulo, dado, bonus, det, tipo } };
   dadoPop({ rotulo, lados: dado, face: r, bonus: dpPartes(det || [`${bonus}`]), total,
-    nota: dado === 8 && r === 8 ? '8 natural: sucesso automático.' : '' });
+    nota: nat });
   renderRolagemFicha();
 }
 function rolarAtaqueFicha() {
@@ -145,8 +164,8 @@ function rolarAtaqueFicha() {
 function rolarComEfeitos(rotulo, dado, bonus, det, tipo, attr) {
   const m = modsRolagem(tipo, attr);
   if (m.det.length) salvarEfeitos();
-  rolarFicha(rotulo, dado, bonus + m.soma, det.concat(m.det.map(x => x.replace(/^\+ /, ''))));
-  if (fichaUi.roll) { fichaUi.roll.repetir = { rotulo, dado, bonus, det }; fichaUi.roll.txt = fichaUi.roll.txt.replace(/ \+ −/g, ' −'); }
+  rolarFicha(rotulo, dado, bonus + m.soma, det.concat(m.det.map(x => x.replace(/^\+ /, ''))), tipo);
+  if (fichaUi.roll) { fichaUi.roll.repetir = { rotulo, dado, bonus, det, tipo }; fichaUi.roll.txt = fichaUi.roll.txt.replace(/ \+ −/g, ' −'); }
   renderFicha();
 }
 function perVal(p) { return Math.floor((attrEfetivo(p.a) + attrEfetivo(p.b)) / 2); }
@@ -186,7 +205,8 @@ function aplicarTeclado(acao) {
 // ── Habilidades ──
 function alternarNo(id) {
   if (emCombateAtivo()) return;
-  currentChar.caminhos = alternarNoLista([...(currentChar.caminhos || [])], id, arvoreClasse(), currentChar.pontosCaminho);
+  if (!Array.isArray(currentChar.caminhosLib)) currentChar.caminhosLib = [...caminhosLiberados(currentChar)];   // D90: ficha antiga fixa os liberados
+  currentChar.caminhos = alternarNoLista([...(currentChar.caminhos || [])], id, arvoreClasse(), currentChar.pontosCaminho, currentChar.caminhosLib);
   salvarPersonagem();
   renderFicha();
 }
@@ -237,7 +257,7 @@ function iniciarFicha() {
 function cliqueFicha(e) {
   const b = e.target.closest('[data-f]');
   if (!b || b.disabled) return;
-  const v = b.dataset.v;
+  const v = b.dataset.v || b.dataset.h;   // E21: data-h = id de habilidade (sem colidir com data-v dos testes)
   switch (b.dataset.f) {
     case 'aba':
       if (layoutAtual() === 'ficha2') { fichaLadoAba = v; fichaUi.editando = false; renderFicha(); return; }
@@ -249,16 +269,31 @@ function cliqueFicha(e) {
     case 'vont': { const a = attrEfetivo('VONT'); rolarComEfeitos('Vontade', DADO_VONTADE, a, [`VONT ${a}`], 'attr', 'VONT'); return; }
     case 'per': { const p = PERICIAS[+v], val = perVal(p);
       rolarComEfeitos(p.nome, 8, val, [`${val}`], 'pericia'); return; }
-    case 'denovo': { const r = fichaUi.roll && fichaUi.roll.repetir; if (r) rolarFicha(r.rotulo, r.dado, r.bonus, r.det); return; }
+    case 'denovo': { const r = fichaUi.roll && fichaUi.roll.repetir; if (r) rolarFicha(r.rotulo, r.dado, r.bonus, r.det, r.tipo); return; }
     case 'fecharRoll': fichaUi.roll = null; renderRolagemFicha(); return;
     case 'caminho': fichaUi.caminho = v; renderFicha(); return;
     case 'editar': if (!emCombateAtivo()) { fichaUi.editando = !fichaUi.editando; renderFicha(); } return;
     case 'no': alternarNo(v); return;
+    case 'liberar': {   // D90/Q2: fora de combate, troca os caminhos liberados (limite do nível); tirar um caminho tira os nós dele
+      if (emCombateAtivo() || !Object.keys(CAMINHOS).includes(v)) return;
+      const lib = caminhosLiberados(currentChar);
+      if (lib.includes(v)) {
+        currentChar.caminhosLib = lib.filter(c => c !== v);
+        currentChar.caminhos = (currentChar.caminhos || []).filter(id => (MAHOU.find(h => h.id === id) || {}).caminho !== v);
+        if (fichaUi.caminho === v) fichaUi.caminho = 'todos';
+      } else if (lib.length < limiteCaminhos(currentChar.nivel)) currentChar.caminhosLib = [...lib, v];
+      else return;
+      salvarPersonagem(); renderFicha(); return;
+    }
+    case 'renomear': fichaUi.renomeando = v; renderFicha(); return;
+    case 'cancelarNome': fichaUi.renomeando = null; renderFicha(); return;
+    case 'salvarNome': salvarNomeHab(v, (document.getElementById('hab-nome-' + v) || {}).value); return;
+    case 'restaurarNome': salvarNomeHab(v, ''); return;
     case 'vida': fichaUi.folha = 'vida'; fichaUi.entrada = ''; renderFolhaFicha(); return;
     case 'moedas': fichaUi.folha = 'moedas'; fichaUi.entrada = ''; renderFolhaFicha(); return;
     case 'item': fichaUi.folha = 'item'; fichaUi.item = +v; renderFolhaFicha(); return;
     case 'addItem': fichaUi.folha = 'add'; renderFolhaFicha(); return;
-    case 'nivel': if (podeSubir()) { fichaUi.folha = 'nivel'; renderFolhaFicha(); } return;
+    case 'nivel': if (podeSubir()) { fichaUi.folha = 'nivel'; fichaUi.camNovo = []; renderFolhaFicha(); } return;
   }
 }
 
@@ -282,6 +317,11 @@ function cliqueFolhaFicha(e) {
     case 'remover': removerItem(fichaUi.item); return;
     case 'usar': usarConsumivelFicha(fichaUi.item); return;
     case 'rolarNivel': rolarDadoNivel(); return;
+    case 'camNovo': {   // D90: escolhe o caminho novo (no máx. o que falta)
+      const pend = caminhosPendentes(currentChar, currentChar.nivel + 1), at = fichaUi.camNovo || [];
+      fichaUi.camNovo = at.includes(v) ? at.filter(c => c !== v) : at.length < pend ? [...at, v] : at;
+      renderFolhaFicha(); return;
+    }
     case 'confirmarNivel': confirmarNivel(); return;
   }
 }
@@ -357,18 +397,19 @@ function htmlAbaFicha() {
 function htmlPentaCaminhos(atual, attr) {
   const botoes = Object.keys(PENTA_POS).map(id => {
     const [x, y] = PENTA_POS[id], on = atual === id;
-    return `<button type="button" class="fc-cam${on ? ' on' : ''}" style="left:${x}px;top:${y}px;--c:var(--${id})" ${attr}="caminho" data-v="${id}" aria-pressed="${on}" title="${nomeCaminho(id)}">${CAMINHOS[id].nome}</button>`;
+    return `<button type="button" class="fc-cam${on ? ' on' : ''}" style="left:${x + 35}px;top:${y + 22}px;--c:var(--${id})" ${attr}="caminho" data-v="${id}" aria-pressed="${on}" title="${nomeCaminho(id)}"><svg class="fc-cam-i" aria-hidden="true" viewBox="0 0 24 24"><use href="#cam-${id}"/></svg><span>${CAMINHOS[id].nome}</span></button>`;
   }).join('');
   const todos = atual === 'todos';
   return `<div class="fc-penta">
       <svg aria-hidden="true" width="300" height="260" viewBox="0 0 300 260">
         <polygon points="150,22 268,108 223,238 77,238 32,108" fill="none" stroke="var(--linha)" stroke-width="1.5"/>
         <polyline points="150,22 223,238 32,108 268,108 77,238 150,22" fill="none" stroke="var(--linha-fraca)" stroke-width="1"/></svg>
-      ${botoes}<button type="button" class="fc-cam fc-todos${todos ? ' on' : ''}" style="left:110px;top:112px;width:80px;--c:var(--tinta)" ${attr}="caminho" data-v="todos" aria-pressed="${todos}">Todos</button></div>`;
+      ${botoes}<button type="button" class="fc-cam fc-todos${todos ? ' on' : ''}" style="left:150px;top:134px;--c:var(--tinta)" ${attr}="caminho" data-v="todos" aria-pressed="${todos}">Todos</button></div>`;
 }
 // nos: nós a mostrar (já filtrados); arv: árvore inteira da classe; sel: ids escolhidos; pts: pontos; acao: atributo do botão.
-function htmlListaNos(nos, arv, sel, pts, acao) {
-  const varios = new Set(nos.map(h => h.caminho)).size > 1;
+// E21: opts.efeito → mostra o efeito de cada nó (passo 23, criação); opts.ch → nomes do personagem (passo 25).
+function htmlListaNos(nos, arv, sel, pts, acao, opts) {
+  const o = opts || {}, varios = new Set(nos.map(h => h.caminho)).size > 1;
   return `<div class="fc-nos">${nos.map((h, i) => {
     const cab = varios && (i === 0 || nos[i - 1].caminho !== h.caminho)
       ? `<h3 class="fc-nos-cam" style="--c:var(--${h.caminho})">${nomeCaminho(h.caminho)}</h3>` : '';
@@ -377,15 +418,31 @@ function htmlListaNos(nos, arv, sel, pts, acao) {
     const marca = on ? 'Escolhida' : (trav ? 'Requer ' + base.nome : (cheio ? 'Sem pontos' : 'Escolher'));
     return `${cab}<button type="button" class="fc-no${on ? ' on' : ''}${base ? ' apr' : ''}" style="--c:var(--${h.caminho})" ${acao} data-v="${h.id}" aria-pressed="${on}" ${dis ? 'disabled' : ''}>
       <span class="fc-no-dot" aria-hidden="true"></span>
-      <span class="fc-no-txt"><strong>${esc(h.nome)}</strong><span class="suave">${tipoHab(h)}${h.formula ? ', causa dano' : ''}</span></span>
+      <span class="fc-no-txt"><strong>${esc(nomeHab(h, o.ch))}</strong><span class="suave">${tipoHab(h)}${h.formula ? ', causa dano' : ''}</span>${o.efeito ? `<span class="fc-no-ef">${efeitoTxt(efeitoRodadas(h.efeito))}</span>` : ''}</span>
       <span class="fc-no-m">${marca}</span></button>`;
   }).join('')}</div>`;
 }
+// E21 (passo 25): grava o nome do jogador (até 40 letras). Vazio ou igual ao canônico = restaura o original.
+function salvarNomeHab(id, texto) {
+  const h = arvoreClasse().find(x => x.id === id);
+  if (!h || !currentChar) return;
+  const t = (texto || '').trim().slice(0, 40), m = { ...(currentChar.nomesHab || {}) };
+  if (!t || t === h.nome) delete m[id]; else m[id] = t;
+  if (Object.keys(m).length) currentChar.nomesHab = m; else delete currentChar.nomesHab;
+  fichaUi.renomeando = null;
+  salvarPersonagem(); renderFicha();
+  showToast(t && t !== h.nome ? 'Nome da habilidade alterado.' : 'Nome original restaurado.');
+}
+// E21 (passo 24): SVG do caminho, símbolo embutido pelo montar_ficha.py (cam-<id>).
+function logoCaminho(id) { return `<svg class="fc-logo" viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-${id}"/></svg>`; }
+
 // Escolha de nó (mesma regra na ficha e na criação): tirar base tira os aprimoramentos dela;
 // aprimoramento exige a base; não passa dos pontos. Devolve a nova lista.
-function alternarNoLista(sel, id, arv, pts) {
+// D90 (Q1 = A): lib = caminhos liberados; só se compra nó cujo caminho de origem (h.caminho) está liberado.
+function alternarNoLista(sel, id, arv, pts, lib) {
   const h = arv.find(x => x.id === id);
   if (!h) return sel;
+  if (lib && !sel.includes(id) && !lib.includes(h.caminho)) return sel;
   if (sel.includes(id)) {
     sel = sel.filter(x => x !== id);
     if (h.tipo === 'base') sel = sel.filter(x => { const m = arv.find(k => k.id === x); return !(m && m.tipo !== 'base' && baseDe(m, arv) === h); });
@@ -409,16 +466,35 @@ function htmlAbaHab() {
       ${travado ? 'Em combate: habilidades travadas até sair do combate.' : 'Troca livre fora de combate. Ao entrar em combate, a escolha trava.'}</p>`;
   let lista;
   if (ed) {
-    lista = htmlListaNos(arv.filter(filtro), arv, esc_, pts, 'data-f="no"');
+    const lib = caminhosLiberados(currentChar), lim = limiteCaminhos(currentChar.nivel);
+    const troca = `<div class="fc-niv-l"><strong>Caminhos liberados</strong><span class="suave num">${lib.length} de ${lim}. Toque para trocar; tirar um caminho tira as habilidades dele.</span>
+      <div class="fc-duas">${Object.keys(CAMINHOS).map(c => { const on = lib.includes(c);
+        return `<button type="button" class="btn${on ? ' btn-cheio' : ''}" data-f="liberar" data-v="${c}" aria-pressed="${on}" ${!on && lib.length >= lim ? 'disabled' : ''}>${esc(nomeCaminho(c))}</button>`; }).join('')}</div></div>`;
+    lista = troca
+      + htmlListaNos(arv.filter(h => lib.includes(h.caminho) && filtro(h)), arv, esc_, pts, 'data-f="no"', { ch: currentChar });   // D90: só caminhos liberados
   } else {
     const habs = arv.filter(h => esc_.includes(h.id) && filtro(h));
     const rec = turnoState && turnoState.rec ? turnoState.rec : {};
-    lista = `<div class="fc-habs">${habs.length ? '' : '<p class="suave">Nenhuma habilidade deste caminho escolhida. Toque em Editar para escolher.</p>'}
-      ${habs.map(h => `<article class="card fc-hab">
-        <div class="fc-hab-topo"><span class="chip ${h.caminho}">${tipoHab(h)}</span><h3>${esc(h.nome)}</h3>
-          <span class="fc-pronta${rec[h.id] > 0 ? ' rec' : ''}">${rec[h.id] > 0 ? `Recarga ${rec[h.id]}` : 'Pronta'}</span></div>
+    // E21 (passo 24): um bloco por caminho, com o SVG do caminho; passo 25: renomear por habilidade.
+    const cartao = h => {
+      const nome = nomeHab(h, currentChar), ren = fichaUi.renomeando === h.id, custom = !!(currentChar.nomesHab && currentChar.nomesHab[h.id]);
+      const pronta = `<span class="fc-pronta${rec[h.id] > 0 ? ' rec' : ''}">${rec[h.id] > 0 ? `Recarga ${rec[h.id]}` : 'Pronta'}</span>`;
+      const cabeca = ren
+        ? `<div class="fc-hab-topo"><span class="chip ${h.caminho}">${tipoHab(h)}</span>
+            <input class="fc-ren" id="hab-nome-${h.id}" type="text" maxlength="40" value="${esc(nome)}" aria-label="Novo nome de ${esc(h.nome)}">
+            <button type="button" class="btn btn-cheio" data-f="salvarNome" data-h="${h.id}">Salvar</button>
+            <button type="button" class="btn" data-f="cancelarNome">Cancelar</button></div>`
+        : `<div class="fc-hab-topo"><span class="chip ${h.caminho}">${tipoHab(h)}</span><h3>${esc(nome)}</h3>${pronta}</div>`;
+      const acoes = ren ? '' : `<div class="fc-ren-acoes"><button type="button" class="btn" data-f="renomear" data-h="${h.id}">Renomear</button>${custom ? ` <button type="button" class="btn" data-f="restaurarNome" data-h="${h.id}">Restaurar nome original</button>` : ''}</div>`;
+      return `<article class="card fc-hab">${cabeca}
         <p class="fc-hab-ef">${efeitoTxt(efeitoRodadas(h.efeito))}</p>
-        <span class="num suave fc-hab-meta">${esc(metaHab(h))}</span></article>`).join('')}
+        <span class="num suave fc-hab-meta">${esc(metaHab(h))}</span>${acoes}</article>`;
+    };
+    const blocos = Object.keys(CAMINHOS).filter(c => habs.some(h => h.caminho === c)).map(c => `
+      <section class="fc-bloco" style="--c:var(--${c})"><header class="fc-bloco-topo">${logoCaminho(c)}<h3>${nomeCaminho(c)}</h3></header>
+        ${habs.filter(h => h.caminho === c).map(cartao).join('')}</section>`).join('');
+    lista = `<div class="fc-habs">${habs.length ? '' : '<p class="suave">Nenhuma habilidade deste caminho escolhida. Toque em Editar para escolher.</p>'}
+      ${blocos}
       ${todos ? htmlRaciais() : ''}</div>`;
   }
   return `<section class="fc-sec"><h2 class="fc-h2">Caminhos</h2>${penta}${topo}${lista}</section>`;
@@ -519,12 +595,18 @@ function abrirPersonagens() {
   fichaUi.folha = null;
   const saves = lerSaves();
   const itens = Object.keys(saves).map(n => {
-    const s = saves[n], ch = s.char, emUso = currentChar && n === currentChar.nome;
+    const s = saves[n], ch = s.char, emUso = currentChar && n === currentChar.nome, enc = encodeURIComponent(n);
+    if (persConfirma === n) return `<div class="card fc-perso fc-perso-conf" role="group" aria-label="Excluir ${esc(n)}">
+      <p class="fc-perso-pergunta"><strong>Excluir ${esc(n)}?</strong> <span class="suave">Não dá para desfazer.</span></p>
+      <div class="fc-perso-acoes"><button type="button" class="btn btn-cheio" data-confirmar="${enc}">Confirmar</button>
+      <button type="button" class="btn" data-cancelar-excluir>Cancelar</button></div></div>`;
     const av = s.photo ? `<img src="${s.photo}" alt="">` : esc(n[0] || '?');
-    return `<button type="button" class="card fc-perso${emUso ? ' uso' : ''}" data-abrir="${encodeURIComponent(n)}">
+    return `<div class="card fc-perso${emUso ? ' uso' : ''}">
+      <button type="button" class="fc-perso-abrir" data-abrir="${enc}">
       <span class="avatar" aria-hidden="true">${av}</span>
       <span class="fc-no-txt"><strong>${esc(n)}</strong><span class="suave">${esc(linhaPersonagem(ch))}</span></span>
-      <span class="fc-no-m">${emUso ? 'Em uso' : 'Abrir'}</span></button>`;
+      <span class="fc-no-m">${emUso ? 'Em uso' : 'Abrir'}</span></button>
+      <button type="button" class="fc-perso-excluir" data-excluir="${enc}" aria-label="Excluir ${esc(n)}">Excluir</button></div>`;
   }).join('');
   const f = document.getElementById('folhas');
   f.dataset.dono = 'pers';
@@ -540,10 +622,30 @@ function abrirPersonagens() {
   f.onclick = e => {
     const abrir = e.target.closest('[data-abrir]');
     if (abrir) {
-      f.innerHTML = ''; fichaUi = { ...fichaUi, roll: null, editando: false, folha: null };
+      f.innerHTML = ''; persConfirma = null; fichaUi = { ...fichaUi, roll: null, editando: false, folha: null };
       carregarPersonagem(decodeURIComponent(abrir.dataset.abrir)); irPara('ficha'); return;
     }
-    if (e.target.closest('[data-novo]')) { f.innerHTML = ''; irPara('criacao'); return; }
-    if (e.target.matches('[data-fechar]') || e.target.closest('button[data-fechar]')) f.innerHTML = '';
+    const ex = e.target.closest('[data-excluir]');
+    if (ex) { persConfirma = decodeURIComponent(ex.dataset.excluir); abrirPersonagens(); f.querySelector('[data-confirmar]')?.focus(); return; }
+    const cf = e.target.closest('[data-confirmar]');
+    if (cf) { confirmarExclusaoPersonagem(decodeURIComponent(cf.dataset.confirmar)); return; }
+    if (e.target.closest('[data-cancelar-excluir]')) { persConfirma = null; abrirPersonagens(); f.querySelector('[data-excluir]')?.focus(); return; }
+    if (e.target.closest('[data-novo]')) { f.innerHTML = ''; persConfirma = null; irPara('criacao'); return; }
+    if (e.target.matches('[data-fechar]') || e.target.closest('button[data-fechar]')) { f.innerHTML = ''; persConfirma = null; }
   };
+}
+
+// E20: depois do "Confirmar". Em uso: abre o restante (ou a criação, se não sobrou nenhum) e fecha a folha.
+// Fora de uso: só atualiza a lista; a ficha aberta segue igual. Toast com atraso: a folha aberta esconde o toast (E8).
+function confirmarExclusaoPersonagem(nome) {
+  const f = document.getElementById('folhas');
+  persConfirma = null;
+  const r = excluirPersonagem(nome);
+  if (!r) { abrirPersonagens(); return; }
+  if (r.eraUso) {
+    f.innerHTML = '';
+    fichaUi = { ...fichaUi, roll: null, editando: false, folha: null };
+    irPara(r.abrir ? 'ficha' : 'criacao');
+  } else abrirPersonagens();
+  setTimeout(() => showToast('Personagem excluído.'), 0);
 }

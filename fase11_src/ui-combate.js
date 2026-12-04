@@ -5,7 +5,8 @@
 // ═══════════════════════════════════════════
 let turnoState = null;
 let combateDesfazer = [];               // pilha de cópias do estado (só em memória)
-let combateUi = { cond: false, sair: false, vida: false, log: false };
+const combateUiVazio = () => ({ cond: false, sair: false, vida: false, log: false, ini: false, hab: null });
+let combateUi = combateUiVazio();
 // E14 (P2 passo 2): campo de duração na folha Adicionar — dados (multiplicador de 1d4) e resultado (rolado ou do mestre).
 let durCampo = { mult: 1, res: null, rol: null };
 const TURNO_STORAGE_KEY = 'd4_sessao_turno';
@@ -228,7 +229,7 @@ function novaSessao() {
   });
   return {
     nomePersonagem: currentChar.nome, turno: 1,
-    slots: { mov: false, acao: false, livre: false },
+    slots: { mov: false, acao: false, livre: false }, vez: 0, foco: null,
     conds, rec: {}, sel: 'ataque', res: null, aviso: null, log: [],
     morte: { suc: 0, meia: 0, face: 0, res: null, morto: false },
     queda: false, renasceu: null,
@@ -246,7 +247,7 @@ function iniciarCombate() {
     logCombate('Combate iniciado.');
   }
   combateDesfazer = [];
-  combateUi = { cond: false, sair: false, vida: false, log: false };
+  combateUi = combateUiVazio();
   salvarCombate();
 }
 
@@ -274,7 +275,7 @@ function logCombate(msg) { turnoState.log.push({ turno: turnoState.turno, msg })
 
 // ── Desfazer: cópia do estado antes de cada ação ──
 function guardarEstado() {
-  combateDesfazer.push(JSON.stringify({ ts: turnoState, hp: currentHp, vont: currentVont, salv: salvacaoUsada }));
+  combateDesfazer.push(JSON.stringify({ ts: turnoState, hp: currentHp, vont: currentVont, salv: salvacaoUsada, inv: inventario }));
   if (combateDesfazer.length > DESFAZER_MAX) combateDesfazer.shift();
 }
 function desfazerCombate() {
@@ -282,6 +283,7 @@ function desfazerCombate() {
   if (!s) return;
   const o = JSON.parse(s);
   turnoState = o.ts; currentHp = o.hp; currentVont = o.vont; salvacaoUsada = o.salv;
+  if (o.inv) inventario = o.inv;
   turnoState.aviso = null;
   salvarCombate();
 }
@@ -295,6 +297,56 @@ function bloqueios() {
   return b;
 }
 
+// E22 (P2 passo 29, regra N2): Livre pode gastar a Ação; Ação nunca gasta a Livre.
+// Devolve o espaço que a opção vai gastar agora ('livre' | 'acao') ou null se não cabe.
+function slotDe(op) {
+  const ts = turnoState, b = bloqueios();
+  const acao = !ts.slots.acao && !b.acao, livre = !ts.slots.livre && !b.livre;
+  if (op.slot === 'acao') return acao ? 'acao' : null;
+  return livre ? 'livre' : (acao ? 'acao' : null);
+}
+
+// ── Mochila (E22): só consumíveis; usar é uma Ação (Inventário §88) ──
+function consumiveisCombate() {
+  return inventario.map((it, i) => (it && EQUIPAMENTOS[it.itemKey] && EQUIPAMENTOS[it.itemKey].consumivel)
+    ? { i, nome: EQUIPAMENTOS[it.itemKey].nome } : null).filter(Boolean);
+}
+function usarConsumivelCombate(i) {
+  const it = inventario[i];
+  if (!it || !EQUIPAMENTOS[it.itemKey] || !EQUIPAMENTOS[it.itemKey].consumivel) return;
+  if (slotDe({ slot: 'acao' }) !== 'acao') return;
+  guardarEstado();
+  const nome = EQUIPAMENTOS[it.itemKey].nome, vig = currentChar.attrs.VIG, r = d4c(), cura = r + vig, max = hpMaxCombate();
+  currentHp = Math.min(max, currentHp + cura);
+  inventario[i] = null;
+  turnoState.slots.acao = true; turnoState.aviso = null;
+  dadoPop({ rotulo: nome, face: r, bonus: [['VIG', vig]], nota: `Vida ${currentHp}/${max}.` });
+  turnoState.res = { titulo: nome, numero: '+' + cura, linhas: [`1d4[${r}] + VIG ${vig} = ${cura}. Vida ${currentHp}/${max}.`], ok: true, key: 'consumivel' };
+  logCombate(`${nome} (Ação): 1d4[${r}] + VIG ${vig} = ${cura}. Vida ${currentHp}/${max}.`);
+  salvarCombate();
+}
+
+// ── Iniciativa (E22): anotação do jogador, salva no personagem (ch.iniciativa) ──
+function listaIni() {
+  if (!Array.isArray(currentChar.iniciativa) || !currentChar.iniciativa.length) currentChar.iniciativa = [{ nome: currentChar.nome, voce: true }];
+  return currentChar.iniciativa;
+}
+function vezIni() { const n = listaIni().length, v = turnoState && turnoState.vez; return v >= 0 && v < n ? v : 0; }
+function addIni(nome) { nome = String(nome || '').trim(); if (!nome) return; listaIni().push({ nome }); salvarPersonagem(); }
+function renIni(i, nome) { nome = String(nome || '').trim(); const l = listaIni(); if (!nome || !l[i]) return; l[i].nome = nome; salvarPersonagem(); }
+function remIni(i) {
+  const l = listaIni(); if (!l[i] || l[i].voce) return;
+  l.splice(i, 1);
+  if (turnoState && turnoState.vez > i) turnoState.vez--;
+  salvarPersonagem();
+}
+function moverIni(i, d) {
+  const l = listaIni(), j = i + d;
+  if (!l[i] || j < 0 || j >= l.length) return;
+  [l[i], l[j]] = [l[j], l[i]];
+  salvarPersonagem();
+}
+
 // ── Opções de "O que fazer" ──
 // Habilidade com fórmula = rola ataque e gasta a Ação; sem fórmula = Ação Livre (protótipo).
 function opcoesCombate() {
@@ -303,7 +355,7 @@ function opcoesCombate() {
   const ops = [{ key: 'ataque', nome: 'Ataque simples', sub: `1d4 + ${attr} ${val}${eqA ? ` + ${eqA}` : ''} contra a Defesa, dano 1d4 + arma ${danoArma()}`, slot: 'acao', cor: 'var(--tinta)', dano: true }];
   const escolhidas = currentChar.caminhos || [];
   arvoreClasse().filter(h => escolhidas.includes(h.id)).forEach(h => {   // E6b: ordem da árvore
-    ops.push({ key: h.id, nome: h.nome, subHtml: `${esc(nomeCaminho(h.caminho))}. ${efeitoTxt(efeitoRodadas(h.efeito))}`,
+    ops.push({ key: h.id, nome: nomeHab(h, currentChar), subHtml: `${esc(nomeCaminho(h.caminho))}. ${efeitoTxt(efeitoRodadas(h.efeito))}`,
       slot: h.formula ? 'acao' : 'livre', cor: `var(--${h.caminho})`, dano: !!h.formula, hab: h });
   });
   const rh = currentChar.r && currentChar.r.habRacial;
@@ -373,12 +425,14 @@ function aplicarRacial(nome, v, linhas) {
 }
 
 function executarCombate() {
-  const ts = turnoState, b = bloqueios();
+  const ts = turnoState;
   const op = opcoesCombate().find(o => o.key === ts.sel);
-  if (!op || ts.rec[op.key] > 0 || ts.slots[op.slot] || b[op.slot]) return;
+  const sl = op && slotDe(op);
+  if (!op || ts.rec[op.key] > 0 || !sl) return;
   guardarEstado();
   if (op.hab || op.racial) ts.rec[op.key] = 3;   // D78: 3 rodadas, a do uso é a 1ª; conta sempre (Encerrar turno avança mesmo com turno perdido)
-  ts.slots[op.slot] = true;
+  ts.slots[sl] = true;
+  const suf = sl !== op.slot ? ' (usou a Ação)' : '';   // N2
   ts.aviso = null;
   if (op.dano) {
     ts.res = rolarAtaqueCombate(op);
@@ -389,12 +443,12 @@ function executarCombate() {
     const linhas = [linha, op.racial.efeito];
     aplicarRacial(op.racial.nome, r + bb, linhas);
     ts.res = { titulo: op.nome, numero: String(r + bb), linhas, ok: true, key: op.key };
-    logCombate(`${op.nome}: ${linhas.slice(0, 1).concat(linhas.slice(2)).join(' ')}.`);
+    logCombate(`${op.nome}${suf}: ${linhas.slice(0, 1).concat(linhas.slice(2)).join(' ')}.`);
   } else {
     const linhas = [];
     aplicarEfeitosHab(op.hab, linhas);
     ts.res = { titulo: op.nome, numero: '', linhas: linhas.length ? linhas : ['Habilidade usada.'], ok: true, key: op.key };
-    logCombate(`${op.nome}: ${linhas.join(' ') || 'usada'}.`);
+    logCombate(`${op.nome}${suf}: ${linhas.join(' ') || 'usada'}.`);
   }
   salvarCombate();
 }
@@ -439,6 +493,7 @@ function encerrarTurnoCombate() {
   Object.keys(ts.rec).forEach(k => { ts.rec[k]--; if (ts.rec[k] <= 0) delete ts.rec[k]; });
   ts.turno++;
   ts.slots = { mov: false, acao: false, livre: false };
+  ts.vez = (vezIni() + 1) % listaIni().length; ts.foco = null;
   ts.res = null;
   logCombate(`Rodada ${ts.turno} iniciada.`);
   // Envenenado e Queimando: 1 de vida no início da rodada, sem absorção (o 1º na rodada seguinte, D66)
@@ -636,8 +691,17 @@ function cliqueCombate(e) {
   const n = () => parseInt(document.getElementById('cb-vida-num').value) || 0;
   const acoes = {
     slot: () => { const b = bloqueios(); if (!b[v]) { guardarEstado(); ts.slots[v] = !ts.slots[v]; salvarCombate(); } },
+    mov: () => { if (!bloqueios().mov) { guardarEstado(); ts.slots.mov = !ts.slots.mov; salvarCombate(); } },
+    foco: () => { ts.foco = ts.foco === v ? null : v; },
+    abrirHab: () => { combateUi.hab = v; },
+    usarHab: () => { const k = combateUi.hab; if (!k) return; ts.sel = k; combateUi.hab = null; executarCombate(); },
+    usarItem: () => usarConsumivelCombate(parseInt(v)),
+    iniEditar: () => { combateUi.ini = true; },
+    iniAdd: () => { const e = document.getElementById('cb-ini-nome'); addIni(e && e.value); },
+    iniRen: () => { const e = document.getElementById('cb-ini-n-' + v); renIni(parseInt(v), e && e.value); },
+    iniRem: () => remIni(parseInt(v)),
+    iniSobe: () => moverIni(parseInt(v), -1), iniDesce: () => moverIni(parseInt(v), 1),
     sel: () => { ts.sel = v; },
-    exec: executarCombate,
     acertou: () => mestreRespondeu(true), errou: () => mestreRespondeu(false),
     encerrar: encerrarTurnoCombate, desfazer: desfazerCombate,
     fecharAviso: () => { ts.aviso = null; },
@@ -661,7 +725,7 @@ function cliqueCombate(e) {
   if (telaAtual === 'combate') renderCombate();
 }
 
-function fecharFolhasCombate() { combateUi = { cond: false, sair: false, vida: false, log: false }; }
+function fecharFolhasCombate() { combateUi = combateUiVazio(); }
 
 function renderCombate() {
   if (!turnoState || turnoState.nomePersonagem !== currentChar.nome) iniciarCombate();
@@ -687,36 +751,51 @@ function renderCombate() {
       ${defNotas.map(t => `<span class="cb-def-nota">${t}</span>`).join('')}</div>
   </div>`;
 
-  // Ações do turno
-  const slots = `<div class="cb-slots" role="group" aria-label="Ações do turno">${SLOTS_COMBATE.map(([id, nome]) => {
-    const usado = ts.slots[id] || !!b[id];
-    return `<button type="button" class="cb-slot${usado ? ' usado' : ''}" data-c="slot" data-v="${id}" aria-pressed="${usado}">
-      <strong>${nome}</strong><span>${b[id] ? 'Bloqueado: ' + esc(b[id]) : (usado ? 'Usado' : 'Disponível')}</span></button>`;
-  }).join('')}</div>`;
+  // E22: iniciativa no topo (chips, marcador na vez)
+  const ini = listaIni(), vez = vezIni();
+  const iniHtml = `<section class="cb-ini" aria-label="Iniciativa">
+    <div class="cb-ini-lista">${ini.map((x, i) => `<span class="cb-ini-chip${i === vez ? ' vez' : ''}">${i === vez ? '▸ ' : ''}${esc(x.nome)}</span>`).join('')}</div>
+    <button type="button" class="btn btn-texto" data-c="iniEditar">Editar</button>
+    <button type="button" class="btn cb-ini-rolar" data-c="iniciativa">Rolar 1d8</button></section>`;
 
-  // O que fazer
+  // Perfil
+  const itens = inventario.filter(it => it && EQUIPAMENTOS[it.itemKey]).map(it => EQUIPAMENTOS[it.itemKey].nome);
+  const perfil = `<section class="cb-perfil"><strong>${esc(currentChar.r.nome)} · ${esc(currentChar.c.nome)} · nível ${currentChar.nivel}</strong>
+    <span class="suave">${itens.length ? esc(itens.join(', ')) : 'Sem itens.'}</span></section>`;
+
+  // Ações do turno: Movimento (caixa) e Ação/Livre (foco)
+  const movUsado = ts.slots.mov || !!b.mov;
+  const stSlot = id => b[id] ? 'Bloqueado: ' + esc(b[id]) : (ts.slots[id] ? 'Usada' : 'Disponível');
+  const acoesHtml = `<section class="cb-acoes" role="group" aria-label="Ações do turno">
+    <label class="cb-mov${movUsado ? ' usado' : ''}"><input type="checkbox" id="cb-mov" data-c="mov" ${movUsado ? 'checked' : ''} ${b.mov ? 'disabled' : ''}>
+      <span><strong>Movimento</strong> <span>${b.mov ? 'Bloqueado: ' + esc(b.mov) : (movUsado ? 'Usado' : 'Disponível')}</span></span></label>
+    ${[['acao', 'Ação'], ['livre', 'Livre']].map(([id, nome]) => `<button type="button" class="cb-slotbtn${ts.slots[id] || b[id] ? ' usado' : ''}${ts.foco === id ? ' on' : ''}" data-c="foco" data-v="${id}" aria-pressed="${ts.foco === id}">
+      <strong>${nome}</strong><span>${stSlot(id)}</span></button>`).join('')}</section>`;
+
+  // Habilidades por caminho
   const ops = opcoesCombate();
-  const emRec = ops.filter(o => ts.rec[o.key] > 0);
-  const disp = ops.filter(o => !(ts.rec[o.key] > 0));
-  if (!disp.some(o => o.key === ts.sel)) ts.sel = 'ataque';
-  const opsHtml = disp.map(o => {
-    const usado = ts.slots[o.slot] || !!b[o.slot];
-    const on = ts.sel === o.key && !usado;
-    const status = b[o.slot] ? 'Bloqueado: ' + esc(b[o.slot]) : (ts.slots[o.slot] ? (o.slot === 'acao' ? 'Ação usada' : 'Livre usada') : (o.slot === 'acao' ? 'Ação' : 'Livre'));
-    return `<button type="button" class="cb-opc${on ? ' on' : ''}" data-c="sel" data-v="${esc(o.key)}" aria-pressed="${on}" ${usado ? 'disabled' : ''}>
-      <span class="cb-dot" style="background:${o.cor}" aria-hidden="true"></span>
-      <span class="cb-opc-txt"><strong>${esc(o.nome)}</strong><span>${o.subHtml || esc(o.sub)}</span></span>
-      <span class="cb-opc-st">${status}</span></button>`;
-  }).join('');
-  const recTxt = emRec.length ? `<p class="suave num cb-rec">Em recarga: ${emRec.map(o => `${esc(o.nome)}, volta na rodada ${ts.turno + ts.rec[o.key]}`).join('; ')}.</p>` : '';
-  const atual = disp.find(o => o.key === ts.sel);
-  const podeExec = atual && !ts.slots[atual.slot] && !b[atual.slot];
-  const oque = `<section class="cb-secao">
-    <div class="cb-secao-topo"><h2>O que fazer</h2><span class="suave">Habilidades travadas até sair</span></div>
-    ${ts.turno === 1 ? '<button type="button" class="btn cb-ini" data-c="iniciativa">Rolar iniciativa (1d8)</button>' : ''}
-    ${previaProximo() ? `<p class="cb-prox num" role="status">${esc(previaProximo())}.</p>` : ''}
-    <div class="cb-opcs">${opsHtml}</div>${recTxt}</section>
-    <button type="button" class="cb-exec" data-c="exec" ${podeExec ? '' : 'disabled'}>${podeExec ? 'Confirmar' : 'Escolha o que fazer'}</button>`;
+  const itemHab = o => {
+    const sl = slotDe(o), rec = ts.rec[o.key] > 0;
+    const apag = rec || !sl || (ts.foco && sl !== ts.foco);
+    return `<button type="button" class="cb-hab${apag ? ' apagado' : ''}" data-c="abrirHab" data-v="${esc(o.key)}">
+      <span class="cb-hab-nome">${esc(o.nome)}</span><span class="cb-hab-slot">${o.slot === 'acao' ? 'Ação' : 'Livre'}</span>
+      ${rec ? `<span class="cb-hab-rec num">volta na rodada ${ts.turno + ts.rec[o.key]}</span>` : ''}</button>`;
+  };
+  const bloco = (cam, titulo, lista, logo) => `<div class="cb-bloco" style="--c:${cam}"><header class="cb-bloco-topo">${logo}<h3>${esc(titulo)}</h3></header>${lista.map(itemHab).join('')}</div>`;
+  const camOrdem = [];
+  ops.filter(o => o.hab).forEach(o => { if (!camOrdem.includes(o.hab.caminho)) camOrdem.push(o.hab.caminho); });
+  const blocosHab = bloco('var(--tinta)', 'Ataque', ops.filter(o => o.key === 'ataque'), '')
+    + camOrdem.map(c => bloco(`var(--${c})`, nomeCaminho(c), ops.filter(o => o.hab && o.hab.caminho === c),
+        `<svg class="cb-logo" viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-${c}"/></svg>`)).join('')
+    + (ops.some(o => o.racial) ? bloco('var(--tinta-suave)', 'Raça', ops.filter(o => o.racial), '') : '');
+  const habs = `<section class="cb-habs"><div class="cb-secao-topo"><h2>Habilidades</h2><span class="suave">Toque para ver e usar</span></div>
+    ${previaProximo() ? `<p class="cb-prox num" role="status">${esc(previaProximo())}.</p>` : ''}${blocosHab}</section>`;
+
+  // Mochila
+  const cons = consumiveisCombate(), podeItem = slotDe({ slot: 'acao' }) === 'acao';
+  const mochila = `<section class="cb-mochila"><div class="cb-secao-topo"><h2>Mochila</h2><span class="suave">Usar gasta a Ação</span></div>
+    ${cons.length ? cons.map(c => `<div class="cb-item"><span>${esc(c.nome)}</span>
+      <button type="button" class="btn" data-c="usarItem" data-v="${c.i}" ${podeItem ? '' : 'disabled'}>Usar</button></div>`).join('') : '<span class="suave">Nada na mochila.</span>'}</section>`;
 
   // Resultado
   const r = ts.res;
@@ -756,7 +835,7 @@ function renderCombate() {
   // Centro (ações) e lateral (vida, condições, registro). No celular as duas caixas somem (display: contents)
   // e a ordem volta à do protótipo: vida, ações, o que fazer, resultado, em você, aviso, registro.
   document.getElementById('combate-corpo').innerHTML =
-    `<div class="cb-centro">${slots + oque + res}</div><div class="cb-lateral">${vital + emVoce + aviso + log + logLado}</div>`;
+    `<div class="cb-centro">${iniHtml + perfil + acoesHtml + res + habs + mochila}</div><div class="cb-lateral">${vital + emVoce + aviso + log + logLado}</div>`;
   const desf = document.getElementById('btn-desfazer');
   desf.disabled = !combateDesfazer.length;
   renderFolhasCombate();
@@ -766,7 +845,7 @@ function renderFolhasCombate() {
   const f = document.getElementById('folhas'), ts = turnoState;
   const folha = (rot, corpo, extra = '') => `<div class="folha-fundo"><div class="folha ${extra}" role="dialog" aria-label="${rot}">${corpo}</div></div>`;
   const topo = (tit, fechar = 'fechar') => `<div class="cb-secao-topo"><h2>${tit}</h2><button type="button" class="btn btn-texto" data-c="${fechar}">Fechar</button></div>`;
-  let h = '';
+  let h = '', op;
   if (ts.renasceu) {
     h = `<div class="folha-fundo cb-ren-fundo"><div class="cb-ren" role="alertdialog" aria-label="${esc(ts.renasceu.titulo)}">
       <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="none" stroke="currentColor" stroke-width="2"/><path d="M36 14v44M22 30l14-16 14 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -830,6 +909,29 @@ function renderFolhasCombate() {
     h = folha('Sair do combate', `${topo('Sair do combate?')}
       <span>Vida, Vontade e condições passam para a ficha. O registro do combate é apagado.</span>
       <div class="cb-duas"><button type="button" class="cb-exec" data-c="sairOk">Sair</button><button type="button" class="cb-fantasma" data-c="fechar">Continuar</button></div>`);
+  } else if (combateUi.ini) {
+    const l = listaIni();
+    h = folha('Iniciativa', `${topo('Iniciativa')}<span class="suave">Anote a ordem da mesa. O marcador ▸ avança ao encerrar o turno.</span>
+      ${l.map((x, i) => `<div class="cb-ini-lin"><input id="cb-ini-n-${i}" class="cb-input" value="${esc(x.nome)}" aria-label="Nome ${i + 1}">
+        <button type="button" class="btn" data-c="iniRen" data-v="${i}">Salvar</button>
+        <button type="button" class="btn btn-icone" data-c="iniSobe" data-v="${i}" aria-label="Subir">↑</button>
+        <button type="button" class="btn btn-icone" data-c="iniDesce" data-v="${i}" aria-label="Descer">↓</button>
+        ${x.voce ? '' : `<button type="button" class="btn btn-icone" data-c="iniRem" data-v="${i}" aria-label="Remover">${X_SVG}</button>`}</div>`).join('')}
+      <div class="cb-ini-lin"><input id="cb-ini-nome" class="cb-input" placeholder="Novo nome" aria-label="Novo nome"><button type="button" class="btn" data-c="iniAdd">Adicionar</button></div>`);
+  } else if (combateUi.hab && (op = opcoesCombate().find(o => o.key === combateUi.hab))) {
+    const sl = slotDe(op), rec = ts.rec[op.key] > 0, cam = op.hab ? op.hab.caminho : null;
+    const logo = cam ? `<svg class="cb-logo cb-logo-g" viewBox="0 0 1080 1080" aria-hidden="true" style="color:var(--${cam})"><use href="#cam-${cam}"/></svg>` : '';
+    const efeito = op.hab ? efeitoTxt(efeitoRodadas(op.hab.efeito)) : esc(op.sub || '');
+    const danoTxt = op.dano ? (op.hab ? `1d4 + ${atkCombate().attr}/3 ${Math.floor(atkCombate().val / 3)}` : `1d4 + arma ${danoArma()}`) : '';
+    const motivo = rec ? `Em recarga: volta na rodada ${ts.turno + ts.rec[op.key]}.` : (!sl ? 'Sem espaço de ação livre neste turno.' : '');
+    h = folha(op.nome, `${topo(esc(op.nome))}
+      <div class="cb-pop-cab">${logo}<strong style="color:${op.cor}">${esc(op.nome)}</strong><span class="suave">${op.slot === 'acao' ? 'Ação' : 'Livre'}${cam ? ' · ' + esc(nomeCaminho(cam)) : ''}</span></div>
+      ${op.hab && op.hab.sabor ? `<p class="suave">${esc(op.hab.sabor)}</p>` : ''}
+      <div class="cb-quadro"><h3>Efeito</h3><span>${efeito}</span></div>
+      ${op.dano ? `<div class="cb-quadro"><h3>Dano</h3><span class="num">${esc(danoTxt)}</span></div>` : ''}
+      ${op.slot === 'livre' && sl === 'acao' ? '<p class="cb-aviso-acao" role="status">Vai gastar sua Ação.</p>' : ''}
+      ${motivo ? `<p class="suave">${esc(motivo)}</p>` : ''}
+      <button type="button" class="cb-exec" data-c="usarHab" ${sl && !rec ? '' : 'disabled'}>Usar</button>`);
   }
   if (!h && f.dataset.dono !== 'combate') return;      // não apaga folha da ficha aberta ao lado (E4)
   f.dataset.dono = h ? 'combate' : '';

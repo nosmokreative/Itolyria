@@ -10,6 +10,8 @@ Regras conferidas (atualizado na E13: rodadas, Compêndio v1.15):
 - raciais aplicam o resultado em você; só a arma de maior dano conta.
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -24,8 +26,8 @@ def check(nome, ok, det=''):
 r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_output=True, text=True)
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 js = re.findall(r'<script>(.*?)</script>', OUT.read_text(encoding='utf8'), re.S)[0]
-Path('/tmp/f11e6.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11e6.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11e6.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11e6.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 
 from playwright.sync_api import sync_playwright
@@ -57,14 +59,14 @@ with sync_playwright() as pw:
         check(f'{P} rodada 3: Enraizado expirou', not ev("temCond('enraizado')"))
 
         # ── Pressão Marcial: acerto dá Bônus de Ataque que vale no próximo ataque, em outro turno ──
-        dado(3); clk('[data-v=soldado_pressao_marcial]'); clk('[data-c=exec]'); clk('[data-c=acertou]')
+        dado(3); clk('[data-v=soldado_pressao_marcial]'); clk('[data-c=usarHab]'); clk('[data-c=acertou]')
         check(f'{P} Pressão Marcial dá Bônus de Ataque (rodada seguinte)', ev("turnoState.conds.some(c => c.id === 'bonus_ataque')") and not ev("temCond('bonus_ataque')"))
         clk('[data-c=encerrar]')
         check(f'{P} prévia do próximo ataque', 'Próximo ataque: +1d4 Bônus de Ataque' in txt())
         clk('[data-c=encerrar]')
         check(f'{P} Bônus de Ataque sobrevive 2 rodadas', ev("temCond('bonus_ataque')") and 'até usar ou' in txt())
         forv = ev("attrEfetivo('FOR')"); eqa = ev("calcEquipBonuses().ataque")
-        dado(2); clk('[data-v=ataque]'); clk('[data-c=exec]')
+        dado(2); clk('[data-v=ataque]'); clk('[data-c=usarHab]')
         check(f'{P} próximo ataque soma o bônus', f'= {2 + forv + eqa + 2}' in txt() and 'Bônus de Ataque[2]' in txt(), txt()[-300:])
         check(f'{P} bônus consumido', not ev("temCond('bonus_ataque')"))
         clk('[data-c=errou]')
@@ -72,7 +74,7 @@ with sync_playwright() as pw:
         # ── Bônus de Dano: próximo dano em outro turno ──
         ev("porCond('bonus_dano', 'ficha'); salvarCombate(); renderCombate()")
         clk('[data-c=encerrar]')
-        dado(3); clk('[data-v=ataque]'); clk('[data-c=exec]'); dado(1); clk('[data-c=acertou]')
+        dado(3); clk('[data-v=ataque]'); clk('[data-c=usarHab]'); dado(1); clk('[data-c=acertou]')
         arma = ev("danoArma()")
         check(f'{P} próximo dano soma o bônus (outro turno)', f'{1 + arma + 1} de dano' in txt() and 'Bônus de Dano[1]' in txt(), txt()[-300:])
 
@@ -109,7 +111,7 @@ with sync_playwright() as pw:
         # ── Raciais ──
         novo('mago', 'elfo'); pg.click('#btn-entrar-combate'); pg.wait_for_timeout(80)
         base = ev("currentChar.defesa + calcEquipBonuses().defesa")
-        dado(4); clk('[data-v="racial_Fluxo Arcano"]'); clk('[data-c=exec]')
+        dado(4); clk('[data-v="racial_Fluxo Arcano"]'); clk('[data-c=usarHab]')
         bonus = ev("turnoState.conds.find(c => c.id === 'bonus_defesa').val")
         check(f'{P} Fluxo Arcano: move agora, Enraizado na rodada 2', not ev("temCond('enraizado')") and 'a partir da rodada 2' in txt())
         clk('[data-c=encerrar]')
@@ -119,7 +121,7 @@ with sync_playwright() as pw:
         check(f'{P} rodada 6: Enraizado acabou', not ev("temCond('enraizado')"))
 
         novo('soldado', 'anao'); pg.click('#btn-entrar-combate'); pg.wait_for_timeout(80)
-        dado(1); clk('[data-v="racial_Forja Interna"]'); clk('[data-c=exec]')
+        dado(1); clk('[data-v="racial_Forja Interna"]'); clk('[data-c=usarHab]')
         check(f'{P} Forja Interna: próximo dano +mínimo 2 e Vulnerável',
               ev("turnoState.conds.find(c => c.id === 'bonus_dano').val") >= 2 and ev("turnoState.conds.some(c => c.id === 'vulneravel')"))
 

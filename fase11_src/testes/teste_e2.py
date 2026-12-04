@@ -6,6 +6,8 @@ Monta a ficha, valida e roda os fluxos da Ficha no navegador (Playwright), 390px
 Capturas: testes/capturas/e2_*.png
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -24,8 +26,8 @@ r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_outpu
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 H = OUT.read_text(encoding='utf8')
 js = re.findall(r'<script>(.*?)</script>', H, re.S)[0]
-Path('/tmp/f11.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 r = subprocess.run([sys.executable, '-I', str(VALID), str(OUT), str(COMP)], capture_output=True, text=True)
 check('validar_ficha.py 0 falhas', r.returncode == 0, r.stdout.strip().split('\n')[-1])
@@ -80,7 +82,7 @@ with sync_playwright() as pw:
         check(f'{P} atributos abertos: 5, INT com faixa Ataque', pg.locator('.fc-attr').count() == 5
               and pg.locator('.fc-attr.atk[data-v=INT] .fc-attr-tag').count() == 1)
         dado(4, 4); clk('[data-f=attr][data-v=FOR]')
-        check(f'{P} E10: atributo 1d4 + valor, sem "natural"', f"1d4[4] + FOR {A['FOR']}" in roll() and 'natural' not in roll(), roll())
+        check(f'{P} E10/D89: atributo 1d4 + valor; 4 natural = sucesso automático', f"1d4[4] + FOR {A['FOR']}" in roll() and '4 natural: sucesso automático' in roll(), roll())
         check(f'{P} E10: rótulo 1d4', 'Rolar FOR, 1d4' in (pg.get_attribute('[data-f=attr][data-v=FOR]', 'aria-label') or ''))
         clk('[data-f=attrs]')
         check(f'{P} atributos recolhem', pg.locator('.fc-attr').count() == 0)
@@ -114,32 +116,45 @@ with sync_playwright() as pw:
         # Habilidades
         clk('[data-f=aba][data-v=hab]')
         check(f'{P} pentagrama 5 + Todos', pg.locator('.fc-cam').count() == 6)
-        check(f'{P} 5 bases, 6 pontos', pg.locator('.fc-hab').count() == 5 + 2 and '5 de 6 pontos de caminho' in txt())
+        check(f'{P} D90: Ilwen 4 de 4 pontos, 2 caminhos', pg.locator('.fc-hab').count() == 4 + 2 and '4 de 4 pontos de caminho' in txt()
+              and ev("currentChar.caminhosLib.join()") == 'chama,mares')
         check(f'{P} raciais em "Da raça"', 'Da raça' in txt() and 'Fluxo Arcano' in txt())
         check(f'{P} efeito com nome legível', '`' not in pg.inner_text('#ficha-corpo'))
         clk('[data-f=caminho][data-v=mares]')
-        check(f'{P} filtro Marés', pg.locator('.fc-hab').count() == 1 and 'Vetor de Pressão' in txt() and 'Da raça' not in txt())
+        check(f'{P} filtro Marés', pg.locator('.fc-hab').count() == 2 and 'Vetor de Pressão' in txt() and 'Da raça' not in txt())
         pg.screenshot(path=str(CAPT / f'e2_{w}_hab.png'), full_page=True)
         clk('[data-f=editar]')
         check(f'{P} editar Marés: 5 nós', pg.locator('.fc-no').count() == 5)
         clk('[data-f=caminho][data-v=todos]')
-        check(f'{P} editar Todos: 25 nós', pg.locator('.fc-no').count() == 25)
+        check(f'{P} D90 editar Todos: 10 nós (só os 2 caminhos liberados)', pg.locator('.fc-no').count() == 10)
+        check(f'{P} D90 caminho não liberado fora da árvore', pg.locator('[data-f=no][data-v=mago_distribuicao_de_impacto]').count() == 0)
         pg.screenshot(path=str(CAPT / f'e2_{w}_arvore.png'), full_page=True)
-        apr = ev("MAHOU.find(h => h.classe === 'mago' && h.caminho === 'mares' && h.tipo !== 'base').id")
-        apr2 = ev("MAHOU.filter(h => h.classe === 'mago' && h.caminho === 'chama' && h.tipo !== 'base')[0].id")
+        apr0 = ev("MAHOU.filter(h => h.classe === 'mago' && h.caminho === 'mares' && h.tipo !== 'base')[0].id")
+        apr = ev("MAHOU.filter(h => h.classe === 'mago' && h.caminho === 'mares' && h.tipo !== 'base')[1].id")
+        check(f'{P} sem pontos trava o resto (4/4)', pg.locator(f'[data-f=no][data-v={apr}]').is_disabled() and 'Sem pontos' in txt())
+        clk(f'[data-f=no][data-v={apr0}]')
+        check(f'{P} tirar aprimoramento: 3 de 4', '3 de 4' in txt() and apr0 not in ev("currentChar.caminhos"))
         clk(f'[data-f=no][data-v={apr}]')
-        check(f'{P} escolhe aprimoramento (6/6)', '6 de 6' in txt() and apr in ev("currentChar.caminhos"))
-        check(f'{P} sem pontos trava o resto', pg.locator(f'[data-f=no][data-v={apr2}]').is_disabled() and 'Sem pontos' in txt())
+        check(f'{P} escolhe outro aprimoramento (4/4)', '4 de 4' in txt() and apr in ev("currentChar.caminhos"))
         clk('[data-f=no][data-v=mago_vetor_de_pressao]')
         cs = ev("currentChar.caminhos")
-        check(f'{P} remover base remove dependente', 'mago_vetor_de_pressao' not in cs and apr not in cs and len(cs) == 4, str(cs))
+        check(f'{P} remover base remove dependente', 'mago_vetor_de_pressao' not in cs and apr not in cs and len(cs) == 2, str(cs))
         check(f'{P} aprimoramento travado sem base', pg.locator(f'[data-f=no][data-v={apr}]').is_disabled() and 'Requer Vetor de Pressão' in txt())
-        clk('[data-f=no][data-v=mago_vetor_de_pressao]'); clk('[data-f=editar]')
-        check(f'{P} concluir volta aos cards', pg.locator('.fc-no').count() == 0 and pg.locator('.fc-hab').count() == 7)
+        # D90/Q2: trocar caminhos liberados fora de combate
+        check(f'{P} Q2: 3º caminho bloqueado (limite 2)', pg.locator('[data-f=liberar][data-v=sopro]').is_disabled())
+        clk('[data-f=liberar][data-v=mares]')
+        check(f'{P} Q2: tirar caminho tira os nós e libera o ponto', ev("currentChar.caminhosLib.join()") == 'chama' and len(ev("currentChar.caminhos")) == 2
+              and ev("currentChar.caminhos.every(id => MAHOU.find(h => h.id === id).caminho === 'chama')") is True)
+        clk('[data-f=liberar][data-v=sopro]')
+        check(f'{P} Q2: libera outro caminho', ev("currentChar.caminhosLib.join()") == 'chama,sopro' and pg.locator('[data-f=no][data-v=mago_dissolucao_de_padrao]').count() == 1)
+        clk('[data-f=liberar][data-v=sopro]'); clk('[data-f=liberar][data-v=mares]')
+        check(f'{P} Q2: voltou a chama,mares', ev("currentChar.caminhosLib.join()") == 'chama,mares')
+        clk('[data-f=no][data-v=mago_vetor_de_pressao]'); clk(f'[data-f=no][data-v={apr}]'); clk('[data-f=editar]')
+        check(f'{P} concluir volta aos cards', pg.locator('.fc-no').count() == 0 and pg.locator('.fc-hab').count() == 6)
 
         # Trava em combate (R4)
         clk('#btn-entrar-combate'); pg.wait_for_timeout(80)
-        check(f'{P} habilidades da ficha chegam ao combate', pg.locator('.cb-opc').count() == 8)
+        check(f'{P} habilidades da ficha chegam ao combate', pg.locator('.cb-hab').count() == 7)
         ev("fichaAba = 'hab'; irPara('ficha')"); pg.wait_for_timeout(60)
         check(f'{P} em combate: Editar travado', pg.locator('[data-f=editar]').is_disabled() and 'travadas até sair' in txt())
         ev("irPara('combate')"); clk('#btn-sair-combate'); clk('[data-c=sairOk]')
@@ -179,7 +194,7 @@ with sync_playwright() as pw:
         # Recarregar: tudo persiste
         pg.reload(); pg.wait_for_timeout(200)
         check(f'{P} recarregar mantém notas, moedas, itens', ev("notasTexto").startswith('Encontramos') and ev("moedas") == 10
-              and ev("calcEquipBonuses().dano") == 0 and len(ev("currentChar.caminhos")) == 5)
+              and ev("calcEquipBonuses().dano") == 0 and len(ev("currentChar.caminhos")) == 4)
 
         # Personagens
         clk('#btn-personagens')
@@ -196,14 +211,15 @@ with sync_playwright() as pw:
         r8 = ev("""(() => { const out = [];
           for (const cId of Object.keys(CLASSES)) for (const nv of [1, 3]) {
             const ch = montarPersonagem({ nome: 'T' + cId + nv, rId: 'humano', cId, hId: Object.keys(HISTORICOS)[0], assocId: 'none', nivel: nv,
-              rolls: { raca: 1, idade: 1, pf: 1 }, caminhos: MAHOU.filter(h => h.classe === cId && h.tipo === 'base').map(h => h.id) });
+              rolls: { raca: 1, idade: 1, pf: 1 }, caminhosLib: CR_CAMINHOS.slice(0, limiteCaminhos(nv)),
+              caminhos: MAHOU.filter(h => h.classe === cId && h.tipo === 'base' && CR_CAMINHOS.slice(0, limiteCaminhos(nv)).includes(h.caminho)).map(h => h.id) });
             usarNovoPersonagem(ch); fichaAba = 'hab'; fichaUi.editando = true; fichaUi.caminho = 'todos'; irPara('ficha');
             const nos = document.querySelectorAll('.fc-no').length;
             const pts = document.querySelector('.fc-pontos').textContent;
             fichaUi.editando = false; renderFicha();
             out.push([cId, nv, nos, pts, document.querySelectorAll('.fc-hab').length]);
           } return out; })()""")
-        ruins = [x for x in r8 if x[2] != 25 or x[3] != f'5 de {4 + 2 * x[1]} pontos de caminho' or x[4] < 5]
+        ruins = [x for x in r8 if x[2] != 5 * (1 + (x[1] > 2)) + 5 or x[3] != f'{1 + (x[1] > 2) + 1} de {2 + 2 * x[1]} pontos de caminho' or x[4] < 2]
         check(f'{P} 8 classes × níveis 1 e 3', not ruins and len(r8) == 16, str(ruins or r8[:2]))
         check(f'{P} console limpo', not erros, '; '.join(erros[:3]))
         ctx.close()

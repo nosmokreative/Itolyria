@@ -1,0 +1,161 @@
+OK    montar_ficha.py roda — ficha_d4_v4.html: 4955 linhas, 1857 KB, selo 7c109821d7
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px: abre Ficha
+OK    390px: faixa: Vida, Ataque INT, Vontade
+OK    390px: Defesa na faixa da ficha (E6)
+OK    390px: sem texto provisório
+OK    390px: atributos sempre abertos (v4), sem resumo
+OK    390px: 10 perícias
+OK    390px: toque mínimo 44px (ficha) — []
+OK    390px: ataque 1d4 + INT — Número
+7
+Resultado da rolagem
+Ataque INT: 1d4[3] + INT 4 = 7
+Rolar de novo
+OK    390px: rolar de novo — Número
+6
+Resultado da rolagem
+Ataque INT: 1d4[2] + INT 4 = 6
+Rolar de novo
+OK    390px: Vontade 1d4 + VONT — Número
+3
+Resultado da rolagem
+Vontade: 1d4[1] + VONT 2 = 3
+Rolar de novo
+OK    390px: fechar resultado
+OK    390px: atributos abertos: 5, INT com faixa Ataque
+OK    390px: E10/D89: atributo 1d4 + valor; 4 natural = sucesso automático — Número
+6
+Resultado da rolagem
+FOR: 1d4[4] + FOR 2 = 6. 4 natural: sucesso automático (D89).
+Rolar de novo
+OK    390px: E10: rótulo 1d4
+OK    390px: atributos seguem abertos (v4: sempre abertos)
+OK    390px: perícia 1d8 + valor — Número
+8
+Resultado da rolagem
+Arcanismo: 1d8[5] + 3 = 8
+Rolar de novo
+OK    390px: teclado de vida
+OK    390px: toque mínimo 44px (teclado) — []
+OK    390px: dano 3 → vida 2
+OK    390px: cura limita ao máximo
+OK    390px: Redução de Dano desconta e é consumida — Número
+−1
+Resultado da rolagem
+Dano recebido. Redução de Dano 1d4[2] absorveu 2. Vida 4/5
+OK    390px: Absorção Total anula
+OK    390px: vida para em 0
+OK    390px: pentagrama 5 + Todos
+OK    390px: D90: Ilwen 4 de 4 pontos, 2 caminhos
+OK    390px: raciais em "Da raça"
+OK    390px: efeito com nome legível
+OK    390px: filtro Marés
+OK    390px: editar Marés: 5 nós
+OK    390px: D90 editar Todos: 10 nós (só os 2 caminhos liberados)
+OK    390px: D90 caminho não liberado fora da árvore
+OK    390px: sem pontos trava o resto (4/4)
+OK    390px: tirar aprimoramento: 3 de 4
+OK    390px: escolhe outro aprimoramento (4/4)
+OK    390px: remover base remove dependente — ['mago_calculo_incendiario', 'mago_reacao_em_cadeia']
+OK    390px: aprimoramento travado sem base
+OK    390px: Q2: 3º caminho bloqueado (limite 2)
+OK    390px: Q2: tirar caminho tira os nós e libera o ponto
+OK    390px: Q2: libera outro caminho
+OK    390px: Q2: voltou a chama,mares
+OK    390px: concluir volta aos cards
+OK    390px: habilidades da ficha chegam ao combate
+OK    390px: em combate: Editar travado
+OK    390px: fora de combate: Editar livre
+OK    390px: kit inicial e slots
+OK    390px: folha adicionar
+OK    390px: poção adicionada
+OK    390px: usar poção cura 1d4 + VIG e consome
+OK    390px: remover item
+OK    390px: moedas gastar
+OK    390px: notas salvas sozinhas
+OK    390px: recarregar mantém notas, moedas, itens
+OK    390px: folha Personagens
+OK    390px: 8 classes × níveis 1 e 3 — [['soldado', 1, 10, '2 de 4 pontos de caminho', 4], ['soldado', 3, 15, '3 de 8 pontos de caminho', 5]]
+OK    390px: console limpo
+OK    1440px: abre Ficha
+OK    1440px: faixa: Vida, Ataque INT, Vontade
+OK    1440px: Defesa na faixa da ficha (E6)
+OK    1440px: sem texto provisório
+OK    1440px: atributos sempre abertos (v4), sem resumo
+OK    1440px: 10 perícias
+OK    1440px: toque mínimo 44px (ficha) — []
+OK    1440px: ataque 1d4 + INT — Número
+7
+Resultado da rolagem
+Ataque INT: 1d4[3] + INT 4 = 7
+Rolar de novo
+OK    1440px: rolar de novo — Número
+6
+Resultado da rolagem
+Ataque INT: 1d4[2] + INT 4 = 6
+Rolar de novo
+OK    1440px: Vontade 1d4 + VONT — Número
+3
+Resultado da rolagem
+Vontade: 1d4[1] + VONT 2 = 3
+Rolar de novo
+OK    1440px: fechar resultado
+OK    1440px: atributos abertos: 5, INT com faixa Ataque
+OK    1440px: E10/D89: atributo 1d4 + valor; 4 natural = sucesso automático — Número
+6
+Resultado da rolagem
+FOR: 1d4[4] + FOR 2 = 6. 4 natural: sucesso automático (D89).
+Rolar de novo
+OK    1440px: E10: rótulo 1d4
+OK    1440px: atributos seguem abertos (v4: sempre abertos)
+OK    1440px: perícia 1d8 + valor — Número
+8
+Resultado da rolagem
+Arcanismo: 1d8[5] + 3 = 8
+Rolar de novo
+OK    1440px: teclado de vida
+OK    1440px: toque mínimo 44px (teclado) — []
+OK    1440px: dano 3 → vida 2
+OK    1440px: cura limita ao máximo
+OK    1440px: Redução de Dano desconta e é consumida — Número
+−1
+Resultado da rolagem
+Dano recebido. Redução de Dano 1d4[2] absorveu 2. Vida 4/5
+OK    1440px: Absorção Total anula
+OK    1440px: vida para em 0
+OK    1440px: pentagrama 5 + Todos
+OK    1440px: D90: Ilwen 4 de 4 pontos, 2 caminhos
+OK    1440px: raciais em "Da raça"
+OK    1440px: efeito com nome legível
+OK    1440px: filtro Marés
+OK    1440px: editar Marés: 5 nós
+OK    1440px: D90 editar Todos: 10 nós (só os 2 caminhos liberados)
+OK    1440px: D90 caminho não liberado fora da árvore
+OK    1440px: sem pontos trava o resto (4/4)
+OK    1440px: tirar aprimoramento: 3 de 4
+OK    1440px: escolhe outro aprimoramento (4/4)
+OK    1440px: remover base remove dependente — ['mago_calculo_incendiario', 'mago_reacao_em_cadeia']
+OK    1440px: aprimoramento travado sem base
+OK    1440px: Q2: 3º caminho bloqueado (limite 2)
+OK    1440px: Q2: tirar caminho tira os nós e libera o ponto
+OK    1440px: Q2: libera outro caminho
+OK    1440px: Q2: voltou a chama,mares
+OK    1440px: concluir volta aos cards
+OK    1440px: habilidades da ficha chegam ao combate
+OK    1440px: em combate: Editar travado
+OK    1440px: fora de combate: Editar livre
+OK    1440px: kit inicial e slots
+OK    1440px: folha adicionar
+OK    1440px: poção adicionada
+OK    1440px: usar poção cura 1d4 + VIG e consome
+OK    1440px: remover item
+OK    1440px: moedas gastar
+OK    1440px: notas salvas sozinhas
+OK    1440px: recarregar mantém notas, moedas, itens
+OK    1440px: folha Personagens
+OK    1440px: 8 classes × níveis 1 e 3 — [['soldado', 1, 10, '2 de 4 pontos de caminho', 4], ['soldado', 3, 15, '3 de 8 pontos de caminho', 5]]
+OK    1440px: console limpo
+
+0 falha(s).

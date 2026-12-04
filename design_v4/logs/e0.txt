@@ -1,0 +1,61 @@
+OK    dados.js existe
+OK    dados.js idêntico às linhas da fase 10 — 1 trechos, 402 linhas
+OK    calculo.js existe
+OK    calculo.js idêntico às linhas da fase 10 — 3 trechos, 112 linhas
+OK    E17: Mercantes sem exceção de classe
+OK    E9: nenhum Enraizado de 1d4 turnos
+OK    montar_ficha.py roda — ficha_d4_v4.html: 4955 linhas, 1857 KB, selo 7c109821d7
+OK    sem placeholder sobrando
+OK    um único <script> — 1
+OK    sintaxe JS (new Function)
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    token #F8F6FD
+OK    token #FFFFFF
+OK    token #1A1530
+OK    token #5E5680
+OK    token #DED7F0
+OK    token #5A3FD0
+OK    token #EFEAFB
+OK    token #CFC4F0
+OK    token #A87A00
+OK    token #C8303F
+OK    token #12826A
+OK    token #DDF1EA
+OK    token #D2541F
+OK    token #1F6FC8
+OK    token #2B8A55
+OK    token #625D8E
+OK    token #9C7710
+OK    token #110E1E
+OK    token #1A1630
+OK    token #EEEAFB
+OK    390px: sem personagem abre Criação — tela-criacao
+OK    390px: exemplo abre Ficha — tela-ficha
+OK    390px: linha do personagem sem quebra — 18
+OK    390px: Ficha mostra nome e linha
+OK    390px: exemplo calculado pela fase 10 — [4, 5, 2, 4]
+OK    390px: Entrar em combate — tela-combate
+OK    390px: Combate mostra turno e nome
+OK    390px: Sair do combate — tela-ficha
+OK    390px: tema noite liga — noite rgb(17, 14, 30)
+OK    390px: recarregar mantém tema e personagem — noite tela-ficha
+OK    390px: tema dia volta — dia rgb(248, 246, 253)
+OK    390px: salvo em d4_chars — ['Ilwen']
+OK    390px: toque mínimo 44px — []
+OK    390px: console limpo — []
+OK    1440px: sem personagem abre Criação — tela-criacao
+OK    1440px: exemplo abre Ficha — tela-ficha
+OK    1440px: linha do personagem sem quebra — 18
+OK    1440px: Ficha mostra nome e linha
+OK    1440px: exemplo calculado pela fase 10 — [4, 5, 2, 4]
+OK    1440px: Entrar em combate — tela-combate
+OK    1440px: Combate mostra turno e nome
+OK    1440px: Sair do combate — tela-ficha
+OK    1440px: tema noite liga — noite rgb(17, 14, 30)
+OK    1440px: recarregar mantém tema e personagem — noite tela-ficha
+OK    1440px: tema dia volta — dia rgb(248, 246, 253)
+OK    1440px: salvo em d4_chars — ['Ilwen']
+OK    1440px: toque mínimo 44px — []
+OK    1440px: console limpo — []
+
+0 falha(s).

@@ -1,0 +1,125 @@
+OK    montar_ficha.py roda — ficha_d4_v4.html: 4955 linhas, 1857 KB, selo 7c109821d7
+OK    sintaxe JS
+OK    390px: Subir de nível no ⋯ (1 → 2)
+OK    390px: fora do combate: botão ativo
+OK    390px: popup: 3 raça + 4 classe + 1d4 — Subir de nível
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+4 → 6. Escolha 2 habilidades.
+Role o dado de vida
+OK    390px: popup: FOR +3, Vontade, pontos — Subir de nível
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+4 → 6. Escolha 2 habilidades.
+Role o dado de vida
+OK    390px: confirmar travado sem dado
+OK    390px: dado 2 → +9 — Subir de nível
+Fechar
+Nível 1 → 2
+Vida
++9
+3 raça + 4 classe + 1d4[2]. Vida máxima 5 → 14.
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+4 → 6. Escolha 2 habilidades.
+Confirmar nível 2
+OK    390px: rola uma vez
+OK    390px: reabrir mantém o dado
+OK    390px: nível 2
+OK    390px: vida máx e atual +9 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 6, 'dv': [2], 'dn': None}
+OK    390px: FOR +3, Vontade +1, pontos 6 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 6, 'dv': [2], 'dn': None}
+OK    390px: dado guardado, pendente limpo
+OK    390px: abre Habilidades em Editar
+OK    390px: salvo
+OK    390px: nível 2→3: popup pede caminho novo
+OK    390px: nível 3: 3 caminhos liberados, 8 pontos
+OK    390px: nível 3→4: popup pede caminho novo
+OK    390px: nível 4: 4 caminhos liberados, 10 pontos
+OK    390px: nível 4→5: popup pede caminho novo
+OK    390px: nível 5: 5 caminhos liberados, 12 pontos
+OK    390px: nível 5: máximo
+OK    390px: vida 5 + 4×7 + (2+1+4+3) — 43
+OK    390px: podeSubir falso no 5
+OK    390px: sem erros no console
+OK    1440px: Subir de nível no ⋯ (1 → 2)
+OK    1440px: em combate: botão desabilitado
+OK    1440px: fora do combate: botão ativo
+OK    1440px: popup: 3 raça + 4 classe + 1d4 — Subir de nível
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+4 → 6. Escolha 2 habilidades.
+Role o dado de vida
+OK    1440px: popup: FOR +3, Vontade, pontos — Subir de nível
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+4 → 6. Escolha 2 habilidades.
+Role o dado de vida
+OK    1440px: confirmar travado sem dado
+OK    1440px: dado 2 → +9 — Subir de nível
+Fechar
+Nível 1 → 2
+Vida
++9
+3 raça + 4 classe + 1d4[2]. Vida máxima 5 → 14.
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+4 → 6. Escolha 2 habilidades.
+Confirmar nível 2
+OK    1440px: rola uma vez
+OK    1440px: reabrir mantém o dado
+OK    1440px: nível 2
+OK    1440px: vida máx e atual +9 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 6, 'dv': [2], 'dn': None}
+OK    1440px: FOR +3, Vontade +1, pontos 6 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 6, 'dv': [2], 'dn': None}
+OK    1440px: dado guardado, pendente limpo
+OK    1440px: abre Habilidades em Editar
+OK    1440px: salvo
+OK    1440px: nível 2→3: popup pede caminho novo
+OK    1440px: nível 3: 3 caminhos liberados, 8 pontos
+OK    1440px: nível 3→4: popup pede caminho novo
+OK    1440px: nível 4: 4 caminhos liberados, 10 pontos
+OK    1440px: nível 4→5: popup pede caminho novo
+OK    1440px: nível 5: 5 caminhos liberados, 12 pontos
+OK    1440px: nível 5: máximo
+OK    1440px: vida 5 + 4×7 + (2+1+4+3) — 43
+OK    1440px: podeSubir falso no 5
+OK    1440px: sem erros no console
+
+0 falha(s).

@@ -12,6 +12,8 @@ Regras conferidas:
 - debuff da habilidade no alvo: a ficha rola o 1d4 do atacante (D67), uma rolagem por efeito.
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -26,8 +28,8 @@ def check(nome, ok, det=''):
 r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_output=True, text=True)
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 js = re.findall(r'<script>(.*?)</script>', OUT.read_text(encoding='utf8'), re.S)[0]
-Path('/tmp/f11e13.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11e13.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11e13.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11e13.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 check('E6 "em qualquer turno" saiu do combate', 'em qualquer turno' not in (SRC / 'ui-combate.js').read_text(encoding='utf8'))
 
@@ -120,7 +122,7 @@ with sync_playwright() as pw:
         hab = ev("""(() => { const o = opcoesCombate().find(o => o.hab && (o.hab.efeitos || []).some(id => DEBUFFS[id] && id !== 'surpreso')); return o ? o.key : null; })()""")
         check(f'{P} mago tem habilidade com debuff', hab is not None)
         if hab:
-            dado(3); clk(f'[data-v="{hab}"]'); clk('[data-c=exec]')
+            dado(3); clk(f'[data-v="{hab}"]'); clk('[data-c=usarHab]')
             if ev("turnoState.res && turnoState.res.pend"): clk('[data-c=acertou]')
             t = txt()
             check(f'{P} "No alvo" mostra 1d4 rolado e as rodadas', 'No alvo:' in t and '1d4[3]' in t and 'rodadas 1 a 4' in t, t[-400:])

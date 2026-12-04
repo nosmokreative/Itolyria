@@ -1,0 +1,789 @@
+<title>Ficha D4 v4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Tenor+Sans&display=swap">
+<style>
+/* Layout: palco central com a ficha numa moldura de celular (390) ou de computador (1280, escalada). Direção: arcano moderno: céu de tinta índigo, traço fino de astrolábio, os 5 caminhos como luz. Ficha em 2 blocos (Perfil, Perícias); o brilho fica para o que é forte ou escolhido. */
+@property --giro { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+:root {
+  --bg:#0B0914; --app:#110E1E; --sup:#1A1630; --sup2:#221C3B; --linha:#2E2752; --linha-forte:#4A3F7A;
+  --tinta:#EEEAFB; --suave:#A39CC4; --brilho:#B7A3FF; --sobre:#120E22; --nebula:rgba(124,92,255,.22); --sombra:rgba(0,0,0,.5); --scrim:rgba(5,3,12,.62);
+  --vida:#F0606A; --vont:#4FD1A5; --pronta:#6FD69A; --ouro:#F2CF6B;
+  --chama:#FF7A45; --mares:#4FA3FF; --raiz:#5FCB86; --sopro:#B8B4D8; --veu:#E6C36A;
+  --f-tit:'Tenor Sans', Optima, 'Segoe UI', sans-serif;
+  --f-ui:'Manrope', system-ui, sans-serif;
+  --f-num:'Cormorant Garamond', Georgia, serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg:#E6E2F2; --app:#F8F6FD; --sup:#FFFFFF; --sup2:#F1EDFB; --linha:#DED7F0; --linha-forte:#B9ACDF;
+  --tinta:#1A1530; --suave:#5E5680; --brilho:#5A3FD0; --sobre:#FFFFFF; --nebula:rgba(90,63,208,.12); --sombra:rgba(40,30,80,.2); --scrim:rgba(20,14,40,.42);
+  --vida:#C8303F; --vont:#12826A; --pronta:#1E8A4F; --ouro:#A87A00;
+  --chama:#D2541F; --mares:#1F6FC8; --raiz:#2B8A55; --sopro:#625D8E; --veu:#9C7710;
+  color-scheme: light; } }
+:root[data-theme="light"] {
+  --bg:#E6E2F2; --app:#F8F6FD; --sup:#FFFFFF; --sup2:#F1EDFB; --linha:#DED7F0; --linha-forte:#B9ACDF;
+  --tinta:#1A1530; --suave:#5E5680; --brilho:#5A3FD0; --sobre:#FFFFFF; --nebula:rgba(90,63,208,.12); --sombra:rgba(40,30,80,.2); --scrim:rgba(20,14,40,.42);
+  --vida:#C8303F; --vont:#12826A; --pronta:#1E8A4F; --ouro:#A87A00;
+  --chama:#D2541F; --mares:#1F6FC8; --raiz:#2B8A55; --sopro:#625D8E; --veu:#9C7710;
+  color-scheme: light; }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--tinta); font: 15px/1.5 var(--f-ui); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit }
+button:disabled { cursor: default }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--brilho); outline-offset: 2px }
+.cam-f { fill: currentColor }
+
+/* Página */
+.pagina { max-width: 1360px; margin: 0 auto; padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+.topo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between }
+.topo h1 { font: 400 24px/1.1 var(--f-tit); letter-spacing: .14em; margin: 0; text-transform: uppercase }
+.topo p { margin: 6px 0 0; color: var(--suave); max-width: 62ch; font-size: 14px }
+.seg { display: inline-flex; border: 1px solid var(--linha-forte); border-radius: 999px; padding: 3px; gap: 2px }
+.seg button { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--suave) }
+.seg button[aria-pressed="true"] { background: var(--sup2); color: var(--tinta) }
+.escala { width: 100%; overflow: hidden; display: grid; justify-items: center }
+.moldura { position: relative; width: 390px; max-width: 100%; height: 844px; border-radius: 36px; border: 1px solid var(--linha-forte);
+  overflow: hidden; box-shadow: 0 30px 80px var(--sombra); background: var(--app) }
+.moldura.pc { width: 1280px; max-width: none; height: 800px; border-radius: 18px; transform-origin: top center }
+.legenda { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0; padding: 0; list-style: none }
+.legenda li { border: 1px solid var(--linha); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--suave) }
+.legenda b { color: var(--brilho); margin-right: 4px }
+
+/* App */
+.app { position: absolute; inset: 0; display: flex; flex-direction: column; color: var(--tinta);
+  background: radial-gradient(120% 55% at 90% -8%, var(--nebula), transparent 62%), var(--app) }
+#corpo { flex: 1; min-height: 0; display: flex }
+.rolo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 28px; display: grid; gap: 24px; align-content: start }
+.rolo.fixo { overflow: hidden; padding: 0; display: block; position: relative }
+.pc #corpo { display: grid; grid-template-columns: 400px 1fr }
+.pc .lado { border-right: 1px solid var(--linha); display: flex; min-height: 0 }
+.pc .painel { display: flex; flex-direction: column; min-height: 0 }
+.pc .painel .rolo:not(.fixo) { padding: 22px 28px 28px }
+
+.btn { border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 13px; border: 1px solid var(--linha-forte); white-space: nowrap; text-align: center }
+.btn.pri { background: var(--brilho); color: var(--sobre); border-color: var(--brilho) }
+.btn.peq { padding: 6px 12px; font-size: 12px }
+.ic-btn { width: 38px; height: 38px; flex: none; border-radius: 50%; border: 1px solid var(--linha); display: grid; place-items: center; color: var(--suave) }
+.ic-btn svg { width: 18px; height: 18px }
+.sec { display: grid; gap: 10px }
+.sec-tit { display: flex; align-items: center; gap: 9px; margin: 0; font: 400 12.5px/1 var(--f-tit); letter-spacing: .24em; text-transform: uppercase; color: var(--suave) }
+.sec-tit i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--brilho); flex: none }
+.nota { font-size: 12px; color: var(--suave); margin: 0 }
+
+/* Bloco 1: Perfil */
+.perfil-card { border: 1px solid var(--linha); background: var(--sup); border-radius: 22px; padding: 16px 14px 14px; display: grid; gap: 14px; position: relative }
+.cab { display: flex; align-items: center; gap: 12px }
+.selo { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 700 26px/1 var(--f-num); color: var(--brilho);
+  border: 1px solid var(--linha-forte); box-shadow: inset 0 0 0 4px var(--sup), inset 0 0 0 5px var(--linha-forte) }
+.selo.peq { width: 38px; height: 38px; font-size: 19px }
+.cab-nome { flex: 1; min-width: 0 }
+.cab-nome h2 { font: 700 30px/1 var(--f-num); margin: 0 }
+.cab-nome span { color: var(--suave); font-size: 13px }
+.id-seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--sup2); border-radius: 12px; padding: 3px }
+.id-seg button { padding: 6px 0; border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--suave); text-align: center }
+.id-seg button[aria-pressed="true"] { background: var(--sup); color: var(--tinta); box-shadow: 0 1px 4px var(--sombra) }
+.ids { display: flex; flex-wrap: wrap; gap: 6px }
+.id { display: inline-flex; gap: 5px; align-items: baseline; border: 1px solid var(--linha); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 700 }
+.id small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); font-weight: 800 }
+.id[aria-expanded="true"] { border-color: var(--brilho); background: color-mix(in srgb, var(--brilho) 10%, var(--sup)) }
+.id-txt { margin: 0; font-size: 13px; color: var(--suave); border-left: 2px solid var(--brilho); padding: 2px 0 2px 10px }
+.cronica { margin: 0; font: 600 17px/1.45 var(--f-num); color: var(--tinta) }
+.vitais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+.vt { border-radius: 14px; background: var(--sup2); padding: 9px 2px 8px; display: grid; justify-items: center; gap: 4px; line-height: 1; text-align: center; position: relative; overflow: hidden }
+.vt b { font: 700 30px/1 var(--f-num) }
+.vt b span { font-size: 17px; opacity: .6 }
+.vt small { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--suave) }
+.vt.vida b { color: var(--vida) }
+.vt.vida::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--vida) var(--pct), var(--linha) var(--pct)) }
+.vt.atk b { color: var(--brilho) }
+.vt.vont b { color: var(--vont) }
+.attrs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+.attr { border: 1px solid var(--linha); border-radius: 12px; padding: 7px 0 6px; display: grid; justify-items: center; gap: 3px; line-height: 1 }
+.attr small { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--suave) }
+.attr b { font: 700 24px/1 var(--f-num) }
+.attr.atk { border-color: var(--brilho) }
+.attr.atk small, .attr.atk b { color: var(--brilho) }
+.vt, .attr, .per, .cb-hab, .acao { transition: transform .12s }
+.vt:active, .attr:active, .per:active, .cb-hab:active, .acao:active { transform: scale(.96) }
+.mais-menu { position: absolute; top: 60px; right: 12px; z-index: 4; min-width: 200px; background: var(--sup2); border: 1px solid var(--linha-forte); border-radius: 14px; padding: 6px; box-shadow: 0 16px 40px var(--sombra); display: grid; animation: surge .18s ease-out }
+.mais-menu button { padding: 10px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 12px }
+.mais-menu button:hover { background: var(--sup) }
+.mais-menu small { color: var(--suave); font-weight: 500 }
+
+/* Bloco 2: Perícias */
+.pers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.per { display: flex; align-items: center; gap: 8px; border-radius: 14px; padding: 8px 12px; min-height: 46px; background: var(--sup) }
+.per span { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; overflow-wrap: anywhere }
+.per b { font: 700 21px/1 var(--f-num); color: var(--suave) }
+.per.forte { border: 1px solid var(--brilho); background: color-mix(in srgb, var(--brilho) 9%, var(--sup)); min-height: 54px }
+.per.forte b { color: var(--brilho); font-size: 24px }
+.per.forte svg { width: 20px; height: 20px; color: var(--brilho); flex: none; filter: drop-shadow(0 0 5px var(--brilho)) }
+.sub-tit { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 4px 0 -2px }
+
+.nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--linha); background: var(--app); padding: 6px 4px 14px; position: relative; z-index: 3 }
+.nav button { display: grid; justify-items: center; gap: 3px; padding: 6px 0; font-size: 11px; font-weight: 700; color: var(--suave); position: relative; text-align: center }
+.nav svg { width: 23px; height: 23px }
+.nav button[aria-current="page"] { color: var(--tinta) }
+.nav button[aria-current="page"] svg { color: var(--brilho) }
+.nav button.cb svg { color: var(--vida) }
+.pulso { position: absolute; top: 3px; left: calc(50% + 9px); width: 8px; height: 8px; border-radius: 50%; background: var(--vida); animation: pulso 1.6s infinite }
+.pc .nav { display: none }
+.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--linha); padding: 0 20px; flex: none }
+.abas button { padding: 16px 14px 13px; font-weight: 700; color: var(--suave); border-bottom: 2px solid transparent; display: flex; gap: 8px; align-items: center; position: relative }
+.abas svg { width: 18px; height: 18px }
+.abas button[aria-current="page"] { color: var(--tinta); border-color: var(--brilho) }
+.abas .pulso { top: 10px; left: 26px }
+
+/* Habilidades: roda + gaveta */
+.hv { position: absolute; inset: 0 }
+.hv-roda { padding-top: 22px }
+.roda { --r: 112px; position: relative; width: 300px; height: 300px; margin: 0 auto; transition: --giro 1.1s cubic-bezier(.65, .05, .2, 1) }
+.anel { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--linha-forte); animation: gira 180s linear infinite }
+.linhas { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(var(--giro)) }
+.linhas line { stroke: var(--linha-forte); stroke-width: 1; transition: opacity .4s }
+.roda.sel .linhas line { opacity: .22 }
+.linhas line.on, .roda.sel .linhas line.on { opacity: 1; stroke: var(--c); stroke-width: 2; stroke-dasharray: 230; animation: traca 1s ease-out both; filter: drop-shadow(0 0 4px var(--c)) }
+.no { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; color: var(--c);
+  transform: rotate(calc(var(--a) + var(--giro))) translateY(calc(-1 * var(--r))) rotate(calc(-1 * (var(--a) + var(--giro)))) }
+.disco { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--app); border: 1px solid var(--linha-forte);
+  transition: box-shadow .5s, border-color .5s, transform .4s, opacity .4s }
+.disco svg { width: 46px; height: 46px }
+.no-rot { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-size: 12px; font-weight: 800; white-space: nowrap }
+.no-n { position: absolute; top: -3px; right: -3px; min-width: 21px; height: 21px; border-radius: 11px; background: var(--c); color: var(--sobre); font-size: 11px; font-weight: 800; display: grid; place-items: center; padding: 0 5px }
+.no[aria-pressed="true"] .disco { border-color: var(--c); transform: scale(1.14);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 0 30px color-mix(in srgb, var(--c) 60%, transparent) }
+.roda.sel .no[aria-pressed="false"] .disco { opacity: .5 }
+.centro { position: absolute; left: 50%; top: 50%; width: 116px; height: 116px; margin: -58px 0 0 -58px; border-radius: 50%; display: grid; place-content: center; text-align: center; gap: 3px;
+  border: 1px dashed var(--linha-forte); background: radial-gradient(circle, var(--nebula), transparent 72%) }
+.centro b { font: 700 24px/1 var(--f-num); color: var(--c, var(--tinta)) }
+.centro small { font-size: 11px; color: var(--suave); line-height: 1.25 }
+.gaveta { position: absolute; left: 0; right: 0; bottom: 0; top: 340px; z-index: 2; display: flex; flex-direction: column; background: var(--sup);
+  border: 1px solid var(--linha-forte); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: 0 -14px 40px var(--sombra); transition: top .35s cubic-bezier(.3, .7, .2, 1) }
+.gaveta.alta { top: 8px }
+.gav-cab { padding: 8px 16px 10px; display: grid; gap: 10px; cursor: grab; touch-action: none; user-select: none; flex: none }
+.alca { justify-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--linha-forte) }
+.gav-linha { display: flex; align-items: center; gap: 10px }
+.gav-linha h3 { flex: 1; margin: 0; display: flex; align-items: center; gap: 8px; font: 400 13px/1 var(--f-tit); letter-spacing: .2em; text-transform: uppercase; color: var(--c, var(--tinta)) }
+.gav-linha h3 svg { width: 24px; height: 24px }
+.gav-linha h3 small { font: 700 12px var(--f-ui); letter-spacing: 0; text-transform: none; color: var(--suave) }
+.gav-lista { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 16px 24px; display: grid; gap: 10px; align-content: start }
+.pc .hv { display: grid; grid-template-columns: 380px 1fr }
+.pc .hv-roda { padding-top: 60px; border-right: 1px solid var(--linha) }
+.pc .gaveta { position: static; border: 0; border-radius: 0; box-shadow: none; background: transparent; min-height: 0 }
+.pc .gav-cab { cursor: default; padding: 18px 24px 12px }
+.pc .alca { display: none }
+.pc .gav-lista { padding: 2px 24px 24px; grid-template-columns: 1fr 1fr; align-items: start }
+.orbes { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--suave) }
+.orbe { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--brilho) }
+.orbe.on { background: var(--brilho); box-shadow: 0 0 10px var(--brilho) }
+.orbes span:last-child { margin-left: 4px }
+.trava { font-size: 12px; color: var(--suave); margin: 0; display: flex; gap: 6px; align-items: center }
+.trava svg { width: 14px; height: 14px; flex: none }
+
+.hab { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 12px; border: 1px solid var(--linha); background: var(--app); border-radius: 16px; padding: 12px 12px 12px 10px; overflow: hidden }
+.hab::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 110% at 0% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 65%) }
+.hab-ic { width: 46px; height: 46px; color: var(--c); position: relative; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 45%, transparent)) }
+.hab-ic svg { width: 100%; height: 100% }
+.hab-corpo { min-width: 0; display: grid; gap: 4px; position: relative }
+.hab-nome { display: flex; align-items: center; gap: 8px }
+.hab-nome strong { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.25 }
+.lapis { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--suave); border: 1px solid var(--linha) }
+.lapis svg { width: 14px; height: 14px }
+.tipo { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 4px; flex-wrap: wrap }
+.tipo svg { width: 15px; height: 15px }
+.hab p { margin: 0; font-size: 13.5px; line-height: 1.45 }
+.meta { font-size: 12px; color: var(--suave); display: flex; flex-wrap: wrap; gap: 2px 10px }
+.pronta { color: var(--pronta); font-weight: 800 }
+.ren { font: inherit; font-weight: 700; font-size: 15px; background: var(--sup2); border: 1px solid var(--brilho); border-radius: 8px; padding: 3px 8px; color: var(--tinta); flex: 1; min-width: 0 }
+.ed-item { display: flex; align-items: center; gap: 10px; border: 1px solid var(--linha); background: var(--app); border-radius: 14px; padding: 8px 10px; transition: border-color .3s, background .3s }
+.ed-item > svg { width: 36px; height: 36px; color: var(--c); flex: none }
+.ed-item div { flex: 1; min-width: 0 }
+.ed-item strong { display: block; font-size: 14px }
+.ed-item small { font-size: 11px; color: var(--suave) }
+.ed-item.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--app)) }
+.ed-item.trancada { opacity: .55 }
+.tog { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 7px 12px; border: 1px solid var(--linha-forte); flex: none }
+.on .tog { background: var(--c); color: var(--sobre); border-color: var(--c) }
+
+/* Combate */
+.cb-topo { display: flex; align-items: center; gap: 10px }
+.cb-topo h3 { flex: 1; margin: 0; font: 400 19px/1 var(--f-tit); letter-spacing: .2em; text-transform: uppercase }
+.perfil { display: flex; align-items: center; gap: 10px; border: 1px solid var(--linha); background: var(--sup); border-radius: 14px; padding: 8px 8px 8px 10px }
+.perfil div { flex: 1; min-width: 0 }
+.perfil strong { font-size: 14px }
+.perfil small { display: block; font-size: 12px; color: var(--suave) }
+.cb-vida { display: grid; grid-template-columns: 1fr 80px; gap: 8px }
+.faixa { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; gap: 10px; background: var(--sup); border: 1px solid color-mix(in srgb, var(--vida) 55%, var(--linha)); border-radius: 16px; padding: 8px }
+.faixa button { height: 50px; border-radius: 12px; border: 1px solid var(--linha-forte); font: 700 22px/1 var(--f-num); text-align: center; color: var(--vida) }
+.faixa-meio { display: grid; gap: 7px }
+.faixa-meio div { display: flex; justify-content: space-between; align-items: baseline }
+.faixa-meio small { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--suave) }
+.faixa-meio b { font: 700 30px/1 var(--f-num); color: var(--vida) }
+.faixa-meio b span { font-size: 17px; opacity: .6 }
+.barra { height: 6px; border-radius: 3px; background: var(--linha) }
+.barra i { display: block; height: 100%; border-radius: inherit; background: var(--vida); box-shadow: 0 0 8px var(--vida); transition: width .3s }
+.def { border: 1px solid var(--linha); background: var(--sup); border-radius: 16px; display: grid; place-content: center; text-align: center; line-height: 1; gap: 4px }
+.def b { font: 700 32px/1 var(--f-num) }
+.def small { font-size: 10.5px; color: var(--suave); font-weight: 800; text-transform: uppercase; letter-spacing: .08em }
+.acoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+.acao { border: 1px solid var(--linha); background: var(--sup); border-radius: 12px; padding: 8px 4px; display: grid; justify-items: center; line-height: 1.25; text-align: center }
+.acao strong { font-size: 13px }
+.acao small { font-size: 11px; color: var(--pronta); font-weight: 700 }
+.acao.gasta { opacity: .5 } .acao.gasta small { color: var(--suave) }
+.cb-lista { display: grid; gap: 8px }
+.pc .cb-lista { grid-template-columns: 1fr 1fr }
+.cb-hab { display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid var(--linha); background: var(--sup); border-radius: 14px; padding: 7px 12px 7px 7px }
+.cb-hab svg { width: 36px; height: 36px; color: var(--c); flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 45%, transparent)) }
+.cb-hab strong { flex: 1; min-width: 0; font-size: 14px }
+.cb-hab small { font-size: 12px; color: var(--pronta); font-weight: 800 }
+.cb-hab.rec { opacity: .55 } .cb-hab.rec small { color: var(--suave) }
+.cb-barra { position: sticky; bottom: -28px; margin: 0 -16px -28px; padding: 18px 16px 14px; display: grid; grid-template-columns: 1fr 2fr; gap: 8px;
+  background: linear-gradient(transparent, var(--app) 35%) }
+.pc .cb-barra { margin: 0 -28px -28px; padding-inline: 28px }
+.cb-barra .btn { padding-block: 12px }
+
+/* Itens */
+.resumo { display: flex; flex-wrap: wrap; gap: 6px }
+.resumo span { border: 1px solid var(--linha); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 700 }
+.resumo small { color: var(--suave); font-weight: 600; margin-right: 4px }
+.itens { display: grid; gap: 10px }
+.pc .itens { grid-template-columns: 1fr 1fr; align-items: start }
+.item { display: grid; grid-template-columns: 44px 1fr; gap: 12px; border: 1px solid var(--linha); background: var(--sup); border-radius: 16px; padding: 12px }
+.item.eq { border-color: color-mix(in srgb, var(--brilho) 60%, var(--linha)) }
+.item-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--sup2); display: grid; place-items: center; color: var(--brilho) }
+.item-ic svg { width: 24px; height: 24px }
+.item-corpo { min-width: 0; display: grid; gap: 6px }
+.item-tipo { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--suave) }
+.stats { display: flex; flex-wrap: wrap; gap: 6px }
+.stat { border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 700; background: var(--sup2) }
+.stat.forte { color: var(--brilho) }
+.stat.cura { color: var(--pronta) }
+.item-acoes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+.item-acoes .btn[aria-pressed="true"] { border-color: var(--brilho); color: var(--brilho) }
+textarea { width: 100%; min-height: 260px; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 14px; color: var(--tinta); font: inherit; resize: vertical }
+
+/* Camadas: dado, aviso e folha */
+.dado-fundo { position: absolute; inset: 0; z-index: 7; background: var(--scrim); display: grid; place-items: center; padding: 16px; animation: aparece .15s ease-out }
+.dp { width: min(300px, 100%); background: var(--sup); border: 1px solid var(--linha-forte); border-radius: 24px; padding: 18px 18px 14px; display: grid; justify-items: center; gap: 10px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brilho) 25%, transparent), 0 30px 60px var(--sombra); animation: entra .22s ease-out }
+.dp-rot { margin: 0; font: 400 13px/1.2 var(--f-tit); letter-spacing: .2em; text-transform: uppercase; color: var(--suave); text-align: center }
+.dp-dado { position: relative; width: 140px; height: 140px; display: grid; place-items: center }
+.dp-dado svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .3s }
+.dp-dado path { fill: var(--brilho) }
+.dp.rolando .dp-dado svg { animation: dp-gira .7s cubic-bezier(.2, .7, .2, 1); filter: drop-shadow(0 0 14px var(--brilho)) }
+.dp.pronto .dp-dado svg { opacity: .14 }
+.dp-total { position: relative; font: 700 64px/1 var(--f-num) }
+.dp.rolando .dp-total { visibility: hidden }
+.dp.pronto .dp-total { animation: dp-bate .25s ease-out; text-shadow: 0 0 22px color-mix(in srgb, var(--brilho) 60%, transparent) }
+.dp.alto.pronto .dp-dado path { fill: var(--ouro) }
+.dp.alto.pronto .dp-total { color: var(--ouro); text-shadow: 0 0 26px var(--ouro) }
+.dp.baixo.pronto .dp-total { color: var(--vida) }
+.dp-faixa { margin: 0; display: flex; gap: 18px; font-size: 13px; color: var(--suave) }
+.dp-faixa b { color: var(--tinta) }
+.dp-det { list-style: none; margin: 0; padding: 8px 0 0; width: 100%; border-top: 1px solid var(--linha); display: grid; gap: 3px; transition: opacity .2s }
+.dp-det li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px }
+.dp.rolando .dp-det, .dp.rolando .dp-nota { opacity: 0 }
+.dp-nota { margin: 0; font-size: 13px; font-weight: 700; color: var(--pronta); text-align: center; transition: opacity .2s }
+.dp-dica { margin: 0; font-size: 11px; color: var(--suave) }
+.aviso { position: absolute; left: 14px; right: 14px; bottom: 86px; z-index: 5; display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--linha-forte); background: var(--sup2); border-radius: 16px; padding: 10px 8px 10px 14px; box-shadow: 0 18px 44px var(--sombra); animation: surge .25s ease-out }
+.pc .aviso { left: auto; right: 24px; bottom: 24px; width: 380px }
+.aviso > svg { width: 22px; height: 22px; color: var(--brilho); flex: none }
+.aviso div { flex: 1; min-width: 0 }
+.aviso strong { display: block; font-size: 14px }
+.aviso small { color: var(--suave); font-size: 12.5px }
+.aviso .ic-btn { width: 32px; height: 32px; border: 0 }
+.fundo { position: absolute; inset: 0; z-index: 6; background: var(--scrim); display: flex; align-items: flex-end }
+.folha { width: 100%; background: var(--sup); border-radius: 22px 22px 0 0; border-top: 1px solid var(--linha-forte); padding: 20px 16px 26px; display: grid; gap: 14px; animation: surge .25s ease-out }
+.pc .fundo { align-items: center; justify-content: center }
+.pc .folha { width: 420px; border-radius: 22px; border: 1px solid var(--linha-forte) }
+.folha h3 { margin: 0; font: 400 14px/1 var(--f-tit); letter-spacing: .22em; text-transform: uppercase; color: var(--suave) }
+.folha .grande { font: 700 56px/1 var(--f-num); text-align: center; color: var(--vida) }
+.folha .grande span { font-size: 28px; opacity: .6 }
+.folha .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.folha .dois .btn { padding-block: 14px; font-size: 15px }
+
+@keyframes traca { from { stroke-dashoffset: 230 } to { stroke-dashoffset: 0 } }
+@keyframes gira { to { transform: rotate(360deg) } }
+@keyframes pulso { 50% { opacity: .25 } }
+@keyframes surge { from { transform: translateY(12px); opacity: 0 } }
+@keyframes aparece { from { opacity: 0 } }
+@keyframes entra { from { transform: scale(.92); opacity: 0 } }
+@keyframes dp-gira { from { transform: rotate(-360deg) scale(.55) } }
+@keyframes dp-bate { from { transform: scale(1.4) } }
+@media (prefers-reduced-motion: reduce) {
+  .roda, .gaveta { transition: none }
+  .anel, .pulso, .linhas line.on, .aviso, .folha, .dp, .dp *, .dado-fundo, .mais-menu { animation: none !important }
+}
+</style>
+
+<!--SPRITE-->
+
+<main class="pagina">
+  <header class="topo">
+    <div>
+      <h1>Ficha D4 · v4</h1>
+      <p>Simulação navegável. Role atributos e perícias, abra o "mais" do perfil, gire a roda em Habilidades e puxe a lista para cima, renomeie itens e entre em combate. Personagem de exemplo: Ilwen, elfo mago de nível 1.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Tamanho da tela">
+      <button type="button" id="modo-cel" data-modo="cel" aria-pressed="true">Celular</button>
+      <button type="button" id="modo-pc" data-modo="pc" aria-pressed="false">Computador</button>
+    </div>
+  </header>
+
+  <div class="escala" id="escala">
+    <div class="moldura" id="moldura">
+      <div class="app" id="app">
+        <div id="corpo"></div>
+        <nav class="nav" id="nav" aria-label="Seções da ficha"></nav>
+        <div id="camada"></div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="legenda" aria-label="O que mudou">
+    <li><b>1</b>Ficha em 2 blocos: Perfil e Perícias</li>
+    <li><b>2</b>Perícias fortes em destaque</li>
+    <li><b>3</b>Dado animado</li>
+    <li><b>4</b>Subir de nível no "mais"</li>
+    <li><b>5</b>Roda dos caminhos em Habilidades</li>
+    <li><b>6</b>Lista que desliza para cima</li>
+    <li><b>7</b>Itens com regras e renomear</li>
+    <li><b>8</b>Combate no menu</li>
+  </ul>
+</main>
+
+<script>
+const D20 = '__D20__';
+const CAM = {
+  chama: { n: 'Chama', v: 'amplificar', a: 0 },
+  mares: { n: 'Marés', v: 'controlar posição', a: 72 },
+  raiz:  { n: 'Raiz',  v: 'sustentar', a: 144 },
+  sopro: { n: 'Sopro', v: 'desestabilizar', a: 216 },
+  veu:   { n: 'Véu',   v: 'inverter', a: 288 },
+};
+const ORD = Object.keys(CAM);
+const ATTR = [['FOR', 2], ['VIG', 2], ['AGI', 2], ['INT', 4], ['VONT', 2]];
+const ATK = 'INT', VIG = 2;
+const PER = [['Atletismo', 2], ['Acrobacia', 2], ['Tática', 3], ['Bravura', 2], ['Sobrevivência', 2], ['Medicina', 3], ['Liderança', 2], ['Percepção', 3], ['Furtividade', 2], ['Arcanismo', 3]];
+const IDS = [
+  ['Raça', 'Elfo', 'Precisão e fluxo. Sua magia corre contínua, como água achando o menor caminho.'],
+  ['Ofício', 'Mago', 'Ataca com INT. Caminhos: Chama, Marés, Raiz, Sopro e Véu.'],
+  ['Origem', 'Sábio', 'Cresceu em uma torre cercado de velhos ranzinzas que adoravam livros.'],
+  ['Fase', 'Aprendendo', 'Ainda descobrindo do que é capaz, com tudo a provar.'],
+  ['Lealdade', 'Nenhuma', 'Não deve nada a ninguém, e ninguém deve nada a você.'],
+  ['Move', 'Decifrar uma magia', 'Decifrar uma magia que ninguém compreende.'],
+  ['Fraqueza', 'Isolamento', 'Dificuldade em pedir ajuda ou confiar.'],
+  ['Racial', 'Fluxo Arcano', 'Si. Soma o resultado na Defesa ou na iniciativa. Na rodada seguinte não pode mover.'],
+];
+const CRONICA = 'Ilwen é um elfo criado entre livros, ainda aprendendo. Não deve lealdade a ninguém. Quer decifrar uma magia que ninguém compreende, mas tem dificuldade em pedir ajuda ou confiar.';
+const HAB = [
+  { id: 'calc', n: 'Cálculo Incendiário', c: 'chama', alvo: 'Alvo', dano: 1, ef: 'Dano + Bônus Ataque no próximo roll contra o mesmo alvo.' },
+  { id: 'reacao', n: 'Reação em Cadeia', c: 'chama', para: 'mares', pre: 'calc', alvo: 'Alvo', dano: 1, ef: 'Dano + Enraizado (1 turno).' },
+  { id: 'regen', n: 'Fórmula Regenerativa', c: 'chama', para: 'raiz', pre: 'calc', alvo: 'Alvo', dano: 1, ef: 'Dano + Mago ganha Regeneração.' },
+  { id: 'entropia', n: 'Entropia Acelerada', c: 'chama', para: 'sopro', pre: 'calc', alvo: 'Alvo', dano: 1, ef: 'Dano + Amedrontado (1 turno).' },
+  { id: 'combustao', n: 'Combustão Calculada', c: 'chama', para: 'veu', pre: 'calc', alvo: 'Alvo', dano: 1, ef: 'Dano + Bônus Defesa até o próximo turno + Bônus Dano no próximo ataque.' },
+  { id: 'vetor', n: 'Vetor de Pressão', c: 'mares', alvo: 'Alvo', ef: 'Enraizado (1 turno).' },
+  { id: 'vinc', n: 'Vetor Incendiário', c: 'mares', para: 'chama', pre: 'vetor', alvo: 'Alvo', dano: 1, ef: 'Enraizado (1 turno) + dano. Se o alvo já estiver Enraizado, ganha Bônus Dano.' },
+  { id: 'campo', n: 'Campo Gravitacional', c: 'mares', para: 'raiz', pre: 'vetor', alvo: 'Área', ef: 'Lentidão (1 turno) a inimigos na área 2×2. Mago ganha Redução de Dano enquanto na área.' },
+  { id: 'onda', n: 'Onda de Choque', c: 'mares', para: 'sopro', pre: 'vetor', alvo: 'Alvo', dano: 1, ef: 'Lentidão + Desorientado. Se Enraizado estiver ativo, ambos duram 1d4+1.' },
+  { id: 'reflexo', n: 'Reflexo Vetorial', c: 'mares', para: 'veu', pre: 'vetor', alvo: 'Si', ef: 'Bônus Defesa. Se houver inimigo adjacente ao fim, Enraizado (1 turno) nele.' },
+  { id: 'distrib', n: 'Distribuição de Impacto', c: 'raiz', alvo: 'Si', ef: 'Redução de Dano. Se o Teste de Efeito for maior que o do atacante, ganha Bônus Defesa também.' },
+  { id: 'absorcao', n: 'Absorção Total Calculada', c: 'raiz', para: 'chama', pre: 'distrib', alvo: 'Alvo', dano: 1, ef: 'Absorção Total (1×/combate) + dano. Só ativa se tiver sofrido dano neste combate.' },
+  { id: 'dissol', n: 'Dissolução de Padrão', c: 'sopro', alvo: 'Alvo', ef: 'Desorientado. Teste ≥5 adiciona Amedrontado (1 turno).' },
+  { id: 'leitura', n: 'Leitura de Fórmula', c: 'veu', alvo: 'Si', ef: 'Bônus Defesa + Bônus Ataque no próximo roll.' },
+  { id: 'devol', n: 'Devolução Corrigida', c: 'veu', para: 'chama', pre: 'leitura', alvo: 'Alvo', dano: 1, ef: 'Se o inimigo errar com Leitura ativa, contra-ataque com dano + Vulnerável (1×/turno).' },
+];
+const H = Object.fromEntries(HAB.map(h => [h.id, h]));
+const ITENS = [
+  { id: 'cajado', n: 'Cajado de freixo', base: 'Arma Média', tipo: 'Arma', ic: 'espada', stats: [['Dano +2', 'forte'], ['1 slot', '']], eq: true },
+  { id: 'manto', n: 'Manto de viagem', base: 'Armadura Leve', tipo: 'Armadura', ic: 'escudo', stats: [['Defesa +1', 'forte'], ['1 slot', '']], eq: true },
+  { id: 'pocao', n: 'Poção de Cura', base: 'Poção de Cura', tipo: 'Consumível', ic: 'frasco', stats: [[`Cura 1d4 + VIG ${VIG}`, 'cura'], ['1 slot cada', '']], qtd: 2 },
+];
+const IT = Object.fromEntries(ITENS.map(i => [i.id, i]));
+const PONTOS = 6;
+
+const S = {
+  modo: 'cel', tab: 'ficha', vida: 5, max: 5, idAba: 'id', idAberto: null, mais: false,
+  esc: new Set(['calc', 'reacao', 'vetor', 'vinc', 'leitura']),
+  ed: false, sel: null, giro: 0, gav: false, nomes: {}, ren: null,
+  cb: { on: false, rod: 1, mov: false, acao: false, livre: false, rec: {} }, hist: [],
+  folha: null, aviso: null, dado: null,
+};
+
+const sv = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  d8: sv('<path d="M12 2.5l8.5 9.5-8.5 9.5L3.5 12z"/><path d="M3.5 12h17M12 2.5 8.6 12 12 21.5 15.4 12z"/>'),
+  ficha: sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+  hab: sv('<circle cx="12" cy="12" r="9.5"/><path d="M12 3 17.3 19.3 3.4 9.2h17.2L6.7 19.3z"/>'),
+  cb: sv('<path d="M5 3l11 11M19 3 8 14M14 16l4-4M10 16l-4-4M17 17l3 3M7 17l-3 3"/>'),
+  itens: sv('<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>'),
+  notas: sv('<path d="M20 4c-6 0-11 5-12 12l-2 4"/><path d="M8 16c5 0 9-3 10-8"/>'),
+  lapis: sv('<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'),
+  mais: sv('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>'),
+  lua: sv('<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>'),
+  sol: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'),
+  cadeado: sv('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  x: sv('<path d="M6 6l12 12M18 6 6 18"/>'),
+  espada: sv('<path d="M19 3l-9 9M19 3h-4M19 3v4M8 14l2 2M6 12l6 6M7 17l-3 3"/>'),
+  escudo: sv('<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/>'),
+  frasco: sv('<path d="M10 3h4M10.5 3v5L6 16a3.5 3.5 0 0 0 3 5h6a3.5 3.5 0 0 0 3-5l-4.5-8V3"/><path d="M7.5 14h9"/>'),
+  info: sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+};
+const ic = id => `<svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-${id}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const nome = h => S.nomes['h:' + h.id] || h.n;
+const nomeIt = i => S.nomes['i:' + i.id] || i.n;
+const baseDe = k => k[0] === 'h' ? H[k.slice(2)].n : IT[k.slice(2)].n;
+const tipo = h => h.para
+  ? `<span class="tipo">${CAM[h.c].n} <span aria-hidden="true">→</span> <span style="color:var(--${h.para})">${ic(h.para)}</span><span style="color:var(--${h.para})">${CAM[h.para].n}</span></span>`
+  : `<span class="tipo">Base de ${CAM[h.c].n}</span>`;
+const temaAtual = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+const $ = s => document.querySelector(s);
+const campoNome = (k, atual) => `<input class="ren" id="ren-${k.replace(':', '-')}" data-ren="${k}" value="${esc(atual)}" aria-label="Novo nome para ${esc(baseDe(k))}">`;
+
+/* ---------- Ficha: Perfil + Perícias ---------- */
+function vFicha() {
+  const ids = S.idAba === 'id'
+    ? `<div class="ids">${IDS.map(([r, v], i) => `<button type="button" class="id" data-a="idChip" data-v="${i}" aria-expanded="${S.idAberto === i}"><small>${r}</small>${v}</button>`).join('')}</div>
+       ${S.idAberto != null ? `<p class="id-txt">${IDS[S.idAberto][2]}</p>` : ''}`
+    : `<p class="cronica">${CRONICA}</p>`;
+  const fortes = PER.filter(p => p[1] === 3), demais = PER.filter(p => p[1] < 3);
+  const per = ([n, v], forte) => `<button type="button" class="per${forte ? ' forte' : ''}" data-a="pericia" data-r="${n}|8|${v}" aria-label="Rolar ${n}, 1d8 mais ${v}"><span>${n}</span><b>+${v}</b>${forte ? I.d8 : ''}</button>`;
+  return `
+  <section class="perfil-card" aria-label="Perfil">
+    <header class="cab">
+      <div class="selo" aria-hidden="true">I</div>
+      <div class="cab-nome"><h2>Ilwen</h2><span>Elfo mago · nível 1</span></div>
+      <button type="button" class="ic-btn" data-a="tema" aria-label="Alternar dia e noite">${temaAtual() === 'dark' ? I.sol : I.lua}</button>
+      <button type="button" class="ic-btn" data-a="mais" aria-label="Mais opções" aria-expanded="${S.mais}">${I.mais}</button>
+    </header>
+    ${S.mais ? `<div class="mais-menu" role="menu">
+      <button type="button" role="menuitem" data-a="aviso" data-v="Subir de nível: o fluxo não muda.">Subir de nível <small>1 → 2</small></button>
+      <button type="button" role="menuitem" data-a="aviso" data-v="Personagens: a tela não muda.">Personagens</button></div>` : ''}
+    <div class="id-seg" role="group" aria-label="Identificação">
+      <button type="button" data-a="idAba" data-v="id" aria-pressed="${S.idAba === 'id'}">Identidade</button>
+      <button type="button" data-a="idAba" data-v="cron" aria-pressed="${S.idAba === 'cron'}">Crônica</button>
+    </div>
+    ${ids}
+    <div class="vitais">
+      <button type="button" class="vt vida" style="--pct:${S.vida / S.max * 100}%" data-a="folhaVida" aria-label="Vida ${S.vida} de ${S.max}, ajustar"><b>${S.vida}<span>/${S.max}</span></b><small>Vida</small></button>
+      <button type="button" class="vt atk" data-a="rolar" data-r="Ataque|4|4|INT" aria-label="Rolar ataque, 1d4 mais INT 4"><b>4</b><small>Ataque INT</small></button>
+      <button type="button" class="vt vont" data-a="rolar" data-r="Vontade|4|2|VONT" aria-label="Rolar Vontade, 1d4 mais VONT 2"><b>2</b><small>Vontade</small></button>
+      <div class="vt"><b>3</b><small>Defesa</small></div>
+    </div>
+    <div class="attrs">${ATTR.map(([k, v]) => `<button type="button" class="attr${k === ATK ? ' atk' : ''}" data-a="rolar" data-r="${k}|4|${v}|${k}" aria-label="Rolar ${k}, 1d4 mais ${v}"><small>${k}</small><b>${v}</b></button>`).join('')}</div>
+  </section>
+  <section class="sec" aria-label="Perícias">
+    <h3 class="sec-tit"><i></i>Perícias</h3>
+    <div class="pers">${fortes.map(p => per(p, true)).join('')}</div>
+    <div class="pers">${demais.map(p => per(p, false)).join('')}</div>
+    <p class="nota">Toque rola 1d8 + o valor. Só fora de combate. Atributos rolam 1d4 + o valor.</p>
+  </section>`;
+}
+
+/* ---------- Habilidades: roda + gaveta ---------- */
+const XY = id => { const a = CAM[id].a * Math.PI / 180; return [150 + 112 * Math.sin(a), 150 - 112 * Math.cos(a)]; };
+function linhas() {
+  let s = '';
+  ORD.forEach((p, i) => ORD.slice(i + 1).forEach(q => {
+    const [x1, y1] = XY(p), [x2, y2] = XY(q);
+    const on = S.sel && (p === S.sel || q === S.sel);
+    s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"${on ? ' class="on"' : ''}/>`;
+  }));
+  return s;
+}
+const conta = id => HAB.filter(h => h.c === id && S.esc.has(h.id)).length;
+const no = id => { const n = conta(id); return `<button type="button" class="no" style="--a:${CAM[id].a}deg;--c:var(--${id})" data-a="sel" data-v="${id}" aria-pressed="${S.sel === id}" aria-label="${CAM[id].n}, ${n} escolhidas"><span class="disco">${ic(id)}</span>${n ? `<span class="no-n">${n}</span>` : ''}<span class="no-rot">${CAM[id].n}</span></button>`; };
+const centro = () => S.sel
+  ? `<b>${CAM[S.sel].n}</b><small>${CAM[S.sel].v}</small>`
+  : `<b>Todos</b><small>toque um caminho</small>`;
+function roda() {
+  return `<div class="roda${S.sel ? ' sel' : ''}" id="roda" style="--giro:${S.giro}deg;${S.sel ? `--c:var(--${S.sel})` : ''}">
+    <svg class="anel" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="147" fill="none" stroke="currentColor"/><circle cx="150" cy="150" r="139" fill="none" stroke="currentColor" stroke-dasharray="1 6"/><circle cx="150" cy="150" r="58" fill="none" stroke="currentColor" stroke-dasharray="2 4"/></svg>
+    <svg class="linhas" id="linhas" viewBox="0 0 300 300" aria-hidden="true">${linhas()}</svg>
+    ${ORD.map(no).join('')}
+    <button type="button" class="centro" id="centro" data-a="sel" data-v="" aria-label="Mostrar todos os caminhos">${centro()}</button>
+  </div>`;
+}
+function card(h) {
+  const r = S.cb.rec[h.id], k = 'h:' + h.id;
+  return `<article class="hab" style="--c:var(--${h.c})">
+    <div class="hab-ic">${ic(h.c)}</div>
+    <div class="hab-corpo">
+      <div class="hab-nome">${S.ren === k ? campoNome(k, nome(h)) : `<strong>${esc(nome(h))}</strong>`}<button type="button" class="lapis" data-a="renomear" data-v="${k}" aria-label="Renomear">${I.lapis}</button></div>
+      ${tipo(h)}
+      <p>${h.ef}</p>
+      <div class="meta">${h.dano ? '<span>Dano 1d4 + 1</span>' : ''}<span>Ação</span><span>Alvo: ${h.alvo}</span><span>Recarga 3 rodadas</span><span class="${r ? '' : 'pronta'}">${r ? 'Faltam ' + r : 'Pronta'}</span></div>
+    </div></article>`;
+}
+function edItem(h) {
+  const on = S.esc.has(h.id), tr = h.pre && !S.esc.has(h.pre) && !on;
+  return `<div class="ed-item${on ? ' on' : ''}${tr ? ' trancada' : ''}" style="--c:var(--${h.c})">${ic(h.c)}<div><strong>${esc(nome(h))}</strong><small>${tr ? 'Requer ' + H[h.pre].n : tipo(h)}</small></div><button type="button" class="tog" data-a="esc" data-v="${h.id}" aria-pressed="${on}"${tr ? ' disabled' : ''}>${on ? 'Escolhida' : 'Escolher'}</button></div>`;
+}
+function gavLista() {
+  if (S.ed) return HAB.filter(h => !S.sel || h.c === S.sel).map(edItem).join('');
+  const l = HAB.filter(h => S.esc.has(h.id) && (!S.sel || h.c === S.sel));
+  return l.map(card).join('') || '<p class="nota">Nenhuma habilidade escolhida neste caminho. Toque em Editar.</p>';
+}
+function gavCab() {
+  const n = HAB.filter(h => S.esc.has(h.id) && (!S.sel || h.c === S.sel)).length, p = S.esc.size;
+  return `<span class="alca" aria-hidden="true"></span>
+    <div class="gav-linha"><h3 style="${S.sel ? `--c:var(--${S.sel})` : ''}">${S.sel ? ic(S.sel) + CAM[S.sel].n : 'Todas'} <small>${n} escolhidas</small></h3>
+      <button type="button" class="btn peq${S.ed ? ' pri' : ''}" data-a="editar">${S.ed ? 'Concluir' : 'Editar'}</button></div>
+    ${S.ed ? `<div class="orbes" aria-label="${p} de ${PONTOS} pontos de caminho">${Array.from({ length: PONTOS }, (_, i) => `<span class="orbe${i < p ? ' on' : ''}"></span>`).join('')}<span>${p} de ${PONTOS} pontos de caminho</span></div>
+      <p class="trava">${I.cadeado}Troca livre fora de combate. Ao entrar em combate, a escolha trava.</p>` : ''}`;
+}
+function vHab() {
+  return `<div class="hv">
+    <div class="hv-roda">${roda()}</div>
+    <section class="gaveta${S.gav ? ' alta' : ''}" id="gaveta" aria-label="Lista de habilidades">
+      <div class="gav-cab" id="gavCab">${gavCab()}</div>
+      <div class="gav-lista" id="gavLista">${gavLista()}</div>
+    </section></div>`;
+}
+function selecionar(id) {
+  S.sel = id || null;
+  if (id) { const alvo = -CAM[id].a; S.giro = alvo + 360 * Math.round((S.giro - alvo) / 360); }
+  const r = $('#roda'); if (!r) return render();
+  r.style.setProperty('--giro', S.giro + 'deg');
+  r.classList.toggle('sel', !!S.sel);
+  if (S.sel) r.style.setProperty('--c', `var(--${S.sel})`); else r.style.removeProperty('--c');
+  r.querySelectorAll('.no').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.sel)));
+  $('#linhas').innerHTML = linhas();
+  $('#centro').innerHTML = centro();
+  $('#gavCab').innerHTML = gavCab();
+  $('#gavLista').innerHTML = gavLista(); $('#gavLista').scrollTop = 0;
+}
+
+/* ---------- Combate ---------- */
+function vCombate() {
+  const c = S.cb;
+  let lista = `<button type="button" class="cb-hab" style="--c:var(--tinta)" data-a="usar" data-v="ataque">${I.espada}<strong>Ataque simples</strong><small>Ação</small></button>`;
+  for (const h of HAB.filter(h => S.esc.has(h.id))) {
+    const r = c.rec[h.id];
+    lista += `<button type="button" class="cb-hab${r ? ' rec' : ''}" style="--c:var(--${h.c})" data-a="usar" data-v="${h.id}">${ic(h.c)}<strong>${esc(nome(h))}</strong><small>${r ? 'Faltam ' + r : 'Ação'}</small></button>`;
+  }
+  return `
+  <div class="cb-topo"><h3>Rodada ${c.rod}</h3><button type="button" class="btn" data-a="sair">Sair do combate</button></div>
+  <div class="perfil"><div class="selo peq" aria-hidden="true">I</div><div><strong>Ilwen · Elfo · Mago · nível 1</strong><small>${esc(nomeIt(IT.manto))}, ${esc(nomeIt(IT.cajado))}</small></div><button type="button" class="btn peq" data-a="rolar" data-r="Iniciativa|8|0|">Rolar 1d8</button></div>
+  <div class="cb-vida">
+    <div class="faixa">
+      <button type="button" data-a="vida" data-v="-1" aria-label="Menos 1 de vida">−1</button>
+      <div class="faixa-meio"><div><small>Vida</small><b>${S.vida}<span>/${S.max}</span></b></div><div class="barra"><i style="width:${S.vida / S.max * 100}%"></i></div></div>
+      <button type="button" data-a="vida" data-v="1" aria-label="Mais 1 de vida">+1</button>
+    </div>
+    <div class="def"><b>3</b><small>Defesa</small></div>
+  </div>
+  <div class="acoes">${[['mov', 'Movimento'], ['acao', 'Ação'], ['livre', 'Livre']].map(([k, n]) => `<button type="button" class="acao${c[k] ? ' gasta' : ''}" data-a="gasta" data-v="${k}" aria-pressed="${c[k]}"><strong>${n}</strong><small>${c[k] ? 'Usada' : 'Disponível'}</small></button>`).join('')}</div>
+  <section class="sec"><h3 class="sec-tit"><i></i>Habilidades</h3><div class="cb-lista">${lista}</div></section>
+  <div class="cb-barra"><button type="button" class="btn" data-a="desfazer"${S.hist.length ? '' : ' disabled style="opacity:.45"'}>Desfazer</button><button type="button" class="btn pri" data-a="turno">Encerrar turno</button></div>`;
+}
+
+/* ---------- Itens e notas ---------- */
+function vItens() {
+  const lista = ITENS.map(i => {
+    const k = 'i:' + i.id, eq = !!i.eq;
+    const acoes = i.qtd != null
+      ? `<button type="button" class="btn peq pri" data-a="usarItem" data-v="${i.id}"${i.qtd ? '' : ' disabled style="opacity:.45"'}>Usar</button><span class="nota">Restam ${i.qtd}</span>`
+      : `<button type="button" class="btn peq" data-a="equipar" data-v="${i.id}" aria-pressed="${eq}">${eq ? 'Equipado' : 'Equipar'}</button>`;
+    return `<article class="item${eq ? ' eq' : ''}">
+      <div class="item-ic">${I[i.ic]}</div>
+      <div class="item-corpo">
+        <div class="hab-nome">${S.ren === k ? campoNome(k, nomeIt(i)) : `<strong>${esc(nomeIt(i))}${i.qtd != null ? ` ×${i.qtd}` : ''}</strong>`}<button type="button" class="lapis" data-a="renomear" data-v="${k}" aria-label="Renomear">${I.lapis}</button></div>
+        <span class="item-tipo">${i.tipo}${i.base !== nomeIt(i) ? ' · ' + i.base : ''}</span>
+        <div class="stats">${i.stats.map(([t, c]) => `<span class="stat ${c}">${t}</span>`).join('')}</div>
+        <div class="item-acoes">${acoes}</div>
+      </div></article>`;
+  }).join('');
+  const slots = 2 + (IT.pocao.qtd || 0);
+  return `<h3 class="sec-tit"><i></i>Itens</h3>
+    <div class="resumo"><span><small>Equipado</small>Dano +2 · Defesa +1</span><span><small>Slots</small>${slots}</span></div>
+    <div class="itens">${lista}</div>`;
+}
+function vNotas() {
+  return `<h3 class="sec-tit"><i></i>Notas</h3><textarea id="notas" aria-label="Notas">Devo um favor ao barqueiro de Nagaflu.\nO selo da torre reage a Chama.</textarea>`;
+}
+const VIEW = { ficha: vFicha, hab: vHab, cb: vCombate, itens: vItens, notas: vNotas };
+
+/* ---------- Montagem ---------- */
+const ABAS = [['ficha', 'Ficha', I.ficha], ['hab', 'Habilidades', I.hab], ['cb', 'Combate', I.cb], ['itens', 'Itens', I.itens], ['notas', 'Notas', I.notas]];
+function botaoAba([id, txt, svg], atual) {
+  return `<button type="button" class="${id === 'cb' ? 'cb' : ''}" data-a="aba" data-v="${id}"${id === atual ? ' aria-current="page"' : ''}>${svg}<span>${txt}</span>${id === 'cb' && S.cb.on ? '<i class="pulso" aria-label="em combate"></i>' : ''}</button>`;
+}
+const rolagem = {};
+function render() {
+  document.querySelectorAll('[data-k]').forEach(r => { rolagem[r.dataset.k] = r.scrollTop; });
+  const gl = $('#gavLista'); if (gl) rolagem.gav = gl.scrollTop;
+  $('#app').classList.toggle('pc', S.modo === 'pc');
+  const painel = S.modo === 'pc' && S.tab === 'ficha' ? 'hab' : S.tab;
+  const rolo = id => `<div class="rolo${id === 'hab' ? ' fixo' : ''}" data-k="${id}">${VIEW[id]()}</div>`;
+  $('#corpo').innerHTML = S.modo === 'pc'
+    ? `<aside class="lado">${rolo('ficha').replace('data-k="ficha"', 'data-k="lado"')}</aside>
+       <section class="painel"><div class="abas">${ABAS.slice(1).map(a => botaoAba(a, painel)).join('')}</div>${rolo(painel)}</section>`
+    : rolo(S.tab);
+  $('#nav').innerHTML = ABAS.map(a => botaoAba(a, S.tab)).join('');
+  document.querySelectorAll('[data-k]').forEach(r => { r.scrollTop = rolagem[r.dataset.k] || 0; });
+  const gl2 = $('#gavLista'); if (gl2) gl2.scrollTop = rolagem.gav || 0;
+  if (S.ren) { const i = document.getElementById('ren-' + S.ren.replace(':', '-')); if (i) { i.focus(); i.select(); } }
+  camada();
+}
+function camada() {
+  let h = '';
+  if (S.folha === 'vida') h += `<div class="fundo" data-a="fechaFolha"><div class="folha" role="dialog" aria-label="Vida">
+    <h3>Vida</h3><div class="grande">${S.vida}<span>/${S.max}</span></div>
+    <div class="dois"><button type="button" class="btn" data-a="vida" data-v="-1">Dano −1</button><button type="button" class="btn" data-a="vida" data-v="1">Cura +1</button></div>
+    <button type="button" class="btn pri" data-a="fechaFolha">Pronto</button></div></div>`;
+  if (S.aviso) h += `<div class="aviso" role="status">${I.info}<div><strong>${S.aviso.t}</strong>${S.aviso.d ? `<small>${S.aviso.d}</small>` : ''}</div><button type="button" class="ic-btn" data-a="fechaAviso" aria-label="Fechar">${I.x}</button></div>`;
+  if (S.dado) { const o = S.dado;
+    h += `<div class="dado-fundo" data-a="fechaDado"><div class="dp ${o.ponta} ${o.fase}" role="dialog" aria-label="Resultado: ${o.total}">
+      <p class="dp-rot">${esc(o.rot)}</p>
+      <div class="dp-dado"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="${D20}"/></svg><strong class="dp-total">${o.total}</strong></div>
+      <p class="dp-faixa"><span>mín <b>${o.min}</b></span><span>máx <b>${o.max}</b></span></p>
+      <ul class="dp-det"><li><span>1d${o.lados}</span><b>${o.face}</b></li>${o.bonus.map(([n, v]) => `<li><span>${esc(n)}</span><b>+${v}</b></li>`).join('')}</ul>
+      ${o.nota ? `<p class="dp-nota">${o.nota}</p>` : ''}
+      <p class="dp-dica">Toque para fechar</p></div></div>`; }
+  $('#camada').innerHTML = h;
+}
+
+/* ---------- Ações ---------- */
+let tAviso, tGiro;
+const semMov = matchMedia('(prefers-reduced-motion: reduce)');
+function aviso(t, d) { S.aviso = { t, d: d || '' }; camada(); clearTimeout(tAviso); tAviso = setTimeout(() => { S.aviso = null; camada(); }, 4200); }
+function dado(rot, lados, bonus, nota) {
+  const face = 1 + Math.floor(Math.random() * lados), soma = bonus.reduce((a, b) => a + b[1], 0);
+  S.dado = { rot, lados, face, bonus, nota: typeof nota === 'function' ? nota(face + soma) : nota, total: face + soma, min: 1 + soma, max: lados + soma,
+    ponta: face === lados ? 'alto' : face === 1 ? 'baixo' : '', fase: semMov.matches ? 'pronto' : 'rolando' };
+  S.aviso = null; camada(); clearTimeout(tGiro);
+  if (!semMov.matches) tGiro = setTimeout(() => { if (S.dado) { S.dado.fase = 'pronto'; camada(); } }, 700);
+  return face + soma;
+}
+const salvaHist = () => { S.hist.push(JSON.stringify({ cb: S.cb, vida: S.vida })); if (S.hist.length > 30) S.hist.shift(); };
+function usar(id) {
+  const c = S.cb;
+  if (c.acao) return aviso('A Ação desta rodada já foi usada.');
+  if (c.rec[id]) return aviso(`${nome(H[id])} está em recarga.`, `Faltam ${c.rec[id]} rodadas.`);
+  salvaHist(); c.acao = true;
+  if (id === 'ataque') { render(); return dado('Ataque simples', 4, [['INT', 4]]); }
+  const h = H[id]; c.rec[id] = 3; render();
+  if (h.dano) dado(`${nome(h)} · dano`, 4, [['INT ÷ 3', 1]], h.ef.replace(/^Dano \+ /, '')); else aviso(nome(h), h.ef);
+}
+function salvaNome(k, v) {
+  v = (v || '').trim();
+  if (v && v !== baseDe(k)) S.nomes[k] = v; else delete S.nomes[k];
+  S.ren = null; render();
+}
+
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (S.mais && !(b && (b.dataset.a === 'mais' || b.closest('.mais-menu')))) { S.mais = false; render(); if (!b) return; }
+  if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if ((a === 'fechaFolha') && e.target !== b && !e.target.closest('.btn')) return;
+  switch (a) {
+    case 'aba':
+      if (v === 'cb' && !S.cb.on) S.cb.on = true;
+      S.tab = v; render(); break;
+    case 'rolar': { const [t, d, m, k] = b.dataset.r.split('|'); dado(t, +d, +m || k ? [[k || 'Bônus', +m]] : []); break; }
+    case 'pericia': { if (S.cb.on) return aviso('Perícias só rolam fora de combate.'); const [t, d, m] = b.dataset.r.split('|'); dado(t, +d, [[t, +m]]); break; }
+    case 'aviso': S.mais = false; render(); aviso(v); break;
+    case 'mais': S.mais = !S.mais; render(); break;
+    case 'idAba': S.idAba = v; render(); break;
+    case 'idChip': S.idAberto = S.idAberto === +v ? null : +v; render(); break;
+    case 'tema': document.documentElement.dataset.theme = temaAtual() === 'dark' ? 'light' : 'dark'; render(); break;
+    case 'folhaVida': S.folha = 'vida'; camada(); break;
+    case 'fechaFolha': S.folha = null; camada(); break;
+    case 'fechaAviso': S.aviso = null; camada(); break;
+    case 'fechaDado': S.dado = null; camada(); break;
+    case 'vida': if (S.cb.on) salvaHist(); S.vida = Math.max(0, Math.min(S.max, S.vida + +v)); render(); break;
+    case 'renomear': if (S.ren === v) { const i = document.getElementById('ren-' + v.replace(':', '-')); salvaNome(v, i && i.value); } else { S.ren = v; render(); } break;
+    case 'editar': S.ed = !S.ed; if (S.ed) S.gav = true; render(); break;
+    case 'sel': selecionar(v); break;
+    case 'esc': {
+      if (S.cb.on) return aviso('Em combate a escolha de caminhos trava.');
+      const h = H[v];
+      if (S.esc.has(v)) {
+        const dep = HAB.filter(x => x.pre === v && S.esc.has(x.id));
+        if (dep.length) return aviso('Tire antes o aprimoramento.', dep.map(x => x.n).join(', '));
+        S.esc.delete(v);
+      } else {
+        if (S.esc.size >= PONTOS) return aviso('Sem pontos de caminho livres.');
+        if (h.pre && !S.esc.has(h.pre)) return;
+        S.esc.add(v);
+      }
+      render(); break;
+    }
+    case 'equipar': IT[v].eq = !IT[v].eq; render(); break;
+    case 'usarItem': {
+      const it = IT[v]; if (!it.qtd) return;
+      const ant = S.vida; let fim = ant;
+      dado(nomeIt(it), 4, [['VIG', VIG]], t => { fim = Math.min(S.max, ant + t); return `Vida ${ant} → ${fim}/${S.max}`; });
+      it.qtd--; S.vida = fim; render(); break;
+    }
+    case 'gasta': salvaHist(); S.cb[v] = !S.cb[v]; render(); break;
+    case 'usar': usar(v); break;
+    case 'turno': {
+      salvaHist(); const c = S.cb; c.rod++; c.mov = c.acao = c.livre = false;
+      for (const k in c.rec) { if (--c.rec[k] <= 0) delete c.rec[k]; }
+      render(); aviso(`Rodada ${c.rod}`, 'Ações renovadas, recargas andaram 1.'); break;
+    }
+    case 'desfazer': { const p = S.hist.pop(); if (!p) return; const o = JSON.parse(p); S.cb = o.cb; S.vida = o.vida; render(); break; }
+    case 'sair': S.cb = { on: false, rod: 1, mov: false, acao: false, livre: false, rec: {} }; S.hist = []; S.tab = 'ficha'; render(); break;
+  }
+});
+$('#app').addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.dado) { S.dado = null; camada(); return; }
+  const i = e.target.closest('[data-ren]'); if (!i) return;
+  if (e.key === 'Enter') salvaNome(i.dataset.ren, i.value);
+  if (e.key === 'Escape') { S.ren = null; render(); }
+});
+$('#app').addEventListener('focusout', e => {
+  const i = e.target.closest('[data-ren]'); if (!i || !S.ren) return;
+  if (e.relatedTarget && e.relatedTarget.dataset.a === 'renomear') return;
+  salvaNome(i.dataset.ren, i.value);
+});
+
+/* Gaveta: arrastar a lista para cima ou para baixo (toque no cabeçalho alterna) */
+let arr = null;
+$('#app').addEventListener('pointerdown', e => {
+  const cab = e.target.closest('#gavCab'); if (!cab || S.modo === 'pc' || e.target.closest('button')) return;
+  const g = $('#gaveta'); arr = { y: e.clientY, top: g.offsetTop, g, mov: 0 };
+  g.style.transition = 'none'; cab.setPointerCapture(e.pointerId);
+});
+$('#app').addEventListener('pointermove', e => {
+  if (!arr) return;
+  const dy = e.clientY - arr.y; arr.mov = Math.max(arr.mov, Math.abs(dy));
+  arr.g.style.top = Math.max(8, Math.min(340, arr.top + dy)) + 'px';
+});
+const solta = () => {
+  if (!arr) return;
+  const { g, mov } = arr, top = g.offsetTop; arr = null;
+  g.style.transition = ''; g.style.top = '';
+  S.gav = mov < 6 ? !S.gav : top < 174;
+  g.classList.toggle('alta', S.gav);
+};
+$('#app').addEventListener('pointerup', solta);
+$('#app').addEventListener('pointercancel', solta);
+
+/* Moldura: celular ou computador */
+const moldura = $('#moldura'), escala = $('#escala');
+function ajusta() {
+  if (S.modo !== 'pc') { moldura.style.transform = ''; escala.style.height = ''; return; }
+  const s = Math.min(1, escala.clientWidth / 1280);
+  moldura.style.transform = `scale(${s})`; escala.style.height = (800 * s) + 'px';
+}
+document.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
+  S.modo = b.dataset.modo;
+  document.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  moldura.classList.toggle('pc', S.modo === 'pc');
+  render(); ajusta();
+}));
+new ResizeObserver(ajusta).observe(escala);
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', render);
+render();
+</script>

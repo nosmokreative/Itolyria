@@ -1,0 +1,1432 @@
+===== e0 =====
+OK    dados.js existe
+OK    dados.js idêntico às linhas da fase 10 — 1 trechos, 402 linhas
+OK    calculo.js existe
+OK    calculo.js idêntico às linhas da fase 10 — 3 trechos, 112 linhas
+OK    E17: Mercantes sem exceção de classe
+OK    E9: nenhum Enraizado de 1d4 turnos
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sem placeholder sobrando
+OK    um único <script> — 1
+OK    sintaxe JS (new Function)
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    token #F3ECDD
+OK    token #FBF7EF
+OK    token #2A231D
+OK    token #5A524A
+OK    token #D9CFB8
+OK    token #8B2E10
+OK    token #F1DDD1
+OK    token #DDB9A6
+OK    token #8A6A1A
+OK    token #6A1A1A
+OK    token #4E7D5B
+OK    token #DCE7D5
+OK    token #B0401C
+OK    token #2F5D8A
+OK    token #3F6B3A
+OK    token #5F5853
+OK    token #7E5F12
+OK    token #1E1A16
+OK    token #2A241E
+OK    token #EDE3D0
+OK    390px: sem personagem abre Criação — tela-criacao
+OK    390px: exemplo abre Ficha — tela-ficha
+OK    390px: linha do personagem sem quebra — 21
+FALHA 390px: Ficha mostra nome e linha
+OK    390px: exemplo calculado pela fase 10 — [4, 5, 2, 5]
+OK    390px: Entrar em combate — tela-combate
+FALHA 390px: Combate mostra turno e nome
+OK    390px: Sair do combate — tela-ficha
+FALHA 390px: tema noite liga — noite rgb(12, 15, 20)
+OK    390px: recarregar mantém tema e personagem — noite tela-ficha
+FALHA 390px: tema dia volta — dia rgb(232, 229, 221)
+OK    390px: salvo em d4_chars — ['Ilwen']
+OK    390px: toque mínimo 44px — []
+OK    390px: console limpo — []
+OK    1440px: sem personagem abre Criação — tela-criacao
+OK    1440px: exemplo abre Ficha — tela-ficha
+OK    1440px: linha do personagem sem quebra — 21
+FALHA 1440px: Ficha mostra nome e linha
+OK    1440px: exemplo calculado pela fase 10 — [4, 5, 2, 5]
+OK    1440px: Entrar em combate — tela-combate
+FALHA 1440px: Combate mostra turno e nome
+OK    1440px: Sair do combate — tela-ficha
+FALHA 1440px: tema noite liga — noite rgb(12, 15, 20)
+OK    1440px: recarregar mantém tema e personagem — noite tela-ficha
+FALHA 1440px: tema dia volta — dia rgb(232, 229, 221)
+OK    1440px: salvo em d4_chars — ['Ilwen']
+OK    1440px: toque mínimo 44px — []
+OK    1440px: console limpo — []
+
+8 falha(s).
+===== e1 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px: abre Combate
+FALHA 390px: topo, vida, defesa
+OK    390px: sem Defesa do alvo (R5)
+OK    390px: 3 ações (Movimento, Ação, Livre)
+OK    390px: ataque + 5 bases + 2 raciais — 8
+OK    390px: toque mínimo 44px — []
+OK    390px: ataque mostra total e pergunta
+OK    390px: ação marcada como usada
+OK    390px: Acertou rola dano bruto 1d4 + arma 2 — fer/Aralufa
+Dissolução de Padrão
+Livre
+Véu/Kashiwir/Kashitiefer/Makosetz
+Leitura de Fórmula
+Livre
+Raça
+Fluxo Arcano
+Livre
+Amarras de Luz
+Ação
+Mochila
+Usar gasta a Ação
+Nada na mochila.
+Vida
+5 / 5
+−1
++1
+3
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro do combate (3)
+Desfazer
+Encerrar turno
+OK    390px: Vetor: alvo Enraizado (só texto)
+OK    390px: Vetor em recarga some da lista
+OK    390px: Livre usada
+OK    390px: Desfazer volta a habilidade
+OK    390px: Enraizado bloqueia Movimento
+OK    390px: origem "Aplicado pela ficha"
+OK    390px: repetir soma rodadas (E13, D65)
+OK    390px: Leitura aplica bônus em você
+OK    390px: Rodada 2
+OK    390px: Enraizado da rodada 1 vale na rodada 2 — [{"id":"enraizado","dur":2,"t":1,"origem":"ficha","rol":[1,1],"apartir":1},{"id":"bonus_defesa","dur":1,"t":1,"origem":"hab","rol":[1],"val":1,"apartir":2},{"id":"bonus_ataque","dur":1,"t":1,"origem":"hab","rol":[1],"apartir":2}]
+OK    390px: Bônus de Ataque: até usar ou fim
+OK    390px: recarga 3 → 2
+OK    390px: Envenenado tira 1
+OK    390px: Redução desconta 1d4
+OK    390px: Absorção anula
+OK    390px: vida 0 abre queda
+OK    390px: morte sem pedras de Vontade (D76)
+OK    390px: Salvação: renasceu com 1/3
+OK    390px: sem Salvação mostra teste
+OK    390px: rolar não gasta Vontade
+OK    390px: atingido caído = 1 falha
+OK    390px: ajuda = sucesso, levanta
+OK    390px: rolou 2 = 1 falha, segue vivo
+OK    390px: segunda falha (atingido): morre
+OK    390px: Desfazer desfaz a morte
+OK    390px: curar fecha queda
+FALHA 390px: sessão restaurada
+OK    390px: registro tem entradas
+OK    390px: sair volta à ficha e limpa sessão
+OK    390px: 8 classes × níveis 1 e 3 — []
+OK    390px: console limpo
+OK    1440px: abre Combate
+FALHA 1440px: topo, vida, defesa
+OK    1440px: sem Defesa do alvo (R5)
+OK    1440px: 3 ações (Movimento, Ação, Livre)
+OK    1440px: ataque + 5 bases + 2 raciais — 8
+OK    1440px: toque mínimo 44px — []
+OK    1440px: ataque mostra total e pergunta
+OK    1440px: ação marcada como usada
+OK    1440px: Acertou rola dano bruto 1d4 + arma 2 — asta a Ação
+Nada na mochila.
+Vida
+5 / 5
+−1
++1
+3
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro
+Exportar .txt
+R1
+Ataque simples: acertou, dano 1d4[2] + arma 2 = 4; contra Demônio +1 depois da Defesa.
+R1
+Ataque simples: ataque 1d4[3] + INT 4 = 7.
+R1
+Combate iniciado.
+Desfazer
+Encerrar turno
+OK    1440px: Vetor: alvo Enraizado (só texto)
+OK    1440px: Vetor em recarga some da lista
+OK    1440px: Livre usada
+OK    1440px: Desfazer volta a habilidade
+OK    1440px: Enraizado bloqueia Movimento
+OK    1440px: origem "Aplicado pela ficha"
+OK    1440px: repetir soma rodadas (E13, D65)
+OK    1440px: Leitura aplica bônus em você
+OK    1440px: Rodada 2
+OK    1440px: Enraizado da rodada 1 vale na rodada 2 — [{"id":"enraizado","dur":2,"t":1,"origem":"ficha","rol":[1,1],"apartir":1},{"id":"bonus_defesa","dur":1,"t":1,"origem":"hab","rol":[1],"val":1,"apartir":2},{"id":"bonus_ataque","dur":1,"t":1,"origem":"hab","rol":[1],"apartir":2}]
+OK    1440px: Bônus de Ataque: até usar ou fim
+OK    1440px: recarga 3 → 2
+OK    1440px: Envenenado tira 1
+OK    1440px: Redução desconta 1d4
+OK    1440px: Absorção anula
+OK    1440px: vida 0 abre queda
+OK    1440px: morte sem pedras de Vontade (D76)
+OK    1440px: Salvação: renasceu com 1/3
+OK    1440px: sem Salvação mostra teste
+OK    1440px: rolar não gasta Vontade
+OK    1440px: atingido caído = 1 falha
+OK    1440px: ajuda = sucesso, levanta
+OK    1440px: rolou 2 = 1 falha, segue vivo
+OK    1440px: segunda falha (atingido): morre
+OK    1440px: Desfazer desfaz a morte
+OK    1440px: curar fecha queda
+FALHA 1440px: sessão restaurada
+OK    1440px: registro na lateral
+OK    1440px: sair volta à ficha e limpa sessão
+OK    1440px: 8 classes × níveis 1 e 3 — []
+OK    1440px: console limpo
+
+4 falha(s).
+===== e2 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px: abre Ficha
+FALHA 390px: faixa: Vida, Ataque INT, Vontade
+FALHA 390px: Defesa na faixa da ficha (E6)
+OK    390px: sem texto provisório
+OK    390px: atributos fechados mostram resumo
+OK    390px: 10 perícias
+OK    390px: toque mínimo 44px (ficha) — []
+OK    390px: ataque 1d4 + INT — Número
+7
+Resultado da rolagem
+Ataque INT: 1d4[3] + INT 4 = 7
+Rolar de novo
+OK    390px: rolar de novo — Número
+6
+Resultado da rolagem
+Ataque INT: 1d4[2] + INT 4 = 6
+Rolar de novo
+OK    390px: Vontade 1d4 + VONT — Número
+3
+Resultado da rolagem
+Vontade: 1d4[1] + VONT 2 = 3
+Rolar de novo
+OK    390px: fechar resultado
+OK    390px: atributos abertos: 5, INT com faixa Ataque
+FALHA 390px: E10: atributo 1d4 + valor, sem "natural" — Número
+6
+Resultado da rolagem
+FOR: 1d4[4] + FOR 2 = 6. 4 natural: sucesso automático (D89).
+Rolar de novo
+OK    390px: E10: rótulo 1d4
+OK    390px: atributos recolhem
+OK    390px: perícia 1d8 + valor — Número
+8
+Resultado da rolagem
+Arcanismo: 1d8[5] + 3 = 8
+Rolar de novo
+OK    390px: teclado de vida
+OK    390px: toque mínimo 44px (teclado) — []
+OK    390px: dano 3 → vida 2
+OK    390px: cura limita ao máximo
+OK    390px: Redução de Dano desconta e é consumida — Número
+−1
+Resultado da rolagem
+Dano recebido. Redução de Dano 1d4[2] absorveu 2. Vida 4/5
+OK    390px: Absorção Total anula
+OK    390px: vida para em 0
+OK    390px: pentagrama 5 + Todos
+OK    390px: 5 bases, 6 pontos
+OK    390px: raciais em "Da raça"
+OK    390px: efeito com nome legível
+Traceback (most recent call last):
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e2.py", line 123, in <module>
+    clk('[data-f=caminho][data-v=mares]')
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e2.py", line 52, in clk
+    pg.click(sel); pg.wait_for_timeout(40)
+    ^^^^^^^^^^^^^
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e2.py", line 42, in <lambda>
+    pg.click = lambda *a, **k: (pg.keyboard.press('Escape'), _clique(*a, **k))[1]
+                                                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py", line 16300, in click
+    self._sync(
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\page.py", line 1125, in click
+    return await self._main_frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-f=caminho][data-v=mares]")
+    - locator resolved to <button type="button" tabindex="-1" class="fc-cam" data-v="mares" data-f="caminho" aria-pressed="false" title="Marés/Nagamerer/Nagaflu">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <polygon fill="none" stroke-width="1.5" stroke="var(--linha)" points="150,22 268,108 223,238 77,238 32,108"></polygon> from <svg width="300" tabindex="0" height="260" role="button" data-f="pentaToggle" aria-expanded="false" viewBox="0 0 300 260" aria-label="Pentagrama dos caminhos: abrir filtro e habilidades">…</svg> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <polygon fill="none" stroke-width="1.5" stroke="var(--linha)" points="150,22 268,108 223,238 77,238 32,108"></polygon> from <svg width="300" tabindex="0" height="260" role="button" data-f="pentaToggle" aria-expanded="false" viewBox="0 0 300 260" aria-label="Pentagrama dos caminhos: abrir filtro e habilidades">…</svg> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <polygon fill="none" stroke-width="1.5" stroke="var(--linha)" points="150,22 268,108 223,238 77,238 32,108"></polygon> from <svg width="300" tabindex="0" height="260" role="button" data-f="pentaToggle" aria-expanded="false" viewBox="0 0 300 260" aria-label="Pentagrama dos caminhos: abrir filtro e habilidades">…</svg> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+===== e3 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    sem atalho provisório do exemplo
+OK    dados: 22 campos narrativa: — 22
+OK    dados: 22 campos frase: — 22
+OK    390px: abre na Criação
+FALHA 390px: 4 etapas
+OK    390px: Cancelar oculto sem personagem
+OK    390px: prévia sem números antes de Ofício
+OK    390px: sem nome não avança
+OK    390px: etapas futuras travadas
+OK    390px: com nome ainda faltam as escolhas — FOR
+—
+VIG
+—
+AGI
+—
+INT
+—
+VONT
+—
+Vida —
+Defesa —
+Falta: raça, fase da vida
+FALHA 390px: tela 1: 2 perguntas
+OK    390px: sem pré-seleção
+OK    390px: outras raças esmaecem
+OK    390px: esmaecido ~45% — 0.45
+OK    390px: E19: antes de Ofício, sem painel de efeito
+OK    390px: E7c: card sem texto lúdico
+OK    390px: falta a fase da vida
+OK    390px: rolagens 1: sem texto de história — Adicionar foto
+Nome do personagem
+ROLE OS DADOS DE ORIGEM
+Atributos base: 1d4 em cada
+FOR
+Rolar
+VIG
+Rolar
+AGI
+Rolar
+INT
+Rolar
+VONT
+Rolar
+Dado de idade (Velha Gu
+OK    390px: E16: 6 dados (5 de base + idade)
+OK    390px: Continuar travado sem dados
+OK    390px: base VIG 2
+OK    390px: E7d: anúncio só do dado, sem aria-live na tela
+OK    390px: rola uma vez (R6)
+OK    390px: falta 1 dado
+OK    390px: Voltar retorna às escolhas
+OK    390px: frase da crônica não aparece nos cards
+OK    390px: dados rolados: segue direto para a tela 2
+OK    390px: faltam 2 perguntas — FOR
+—
+VIG
+—
+AGI
+—
+INT
+—
+VONT
+—
+Vida —
+Defesa —
+Voltar
+Falta: onde cresceu, lealdade
+FALHA 390px: Personalidade
+OK    390px: 10 motivações
+OK    390px: fraqueza vem da motivação
+OK    390px: rolagens 2: só o peso da fraqueza, sem texto
+OK    390px: peso da fraqueza com piso 1 (D80) — {'FOR': 1, 'VIG': 1, 'AGI': 2, 'INT': 5, 'VONT': 1}
+OK    390px: depois de Ofício: painel de efeito
+OK    390px: E7e: painel sem aria-live, anúncio do efeito — Anão: +1 VIG e Defesa 2.
+OK    390px: E17: Mercantes +1 AGI, sem exceção
+OK    390px: depois de Ofício: peso da fraqueza à vista
+OK    390px: E7e: motivação anuncia fraqueza — Decifrar uma magia que ninguém compreende: +1 INT; fraqueza −3 VIG (dado 4).
+OK    390px: voltar e avançar não reabre rolagens
+OK    390px: 8 ofícios
+OK    390px: Criar travado sem ofício
+OK    390px: E17: Mercantes +1 AGI no Bardo
+OK    390px: árvore inteira: 5 bases + 20 aprimoramentos
+OK    390px: aprimoramento travado sem base
+OK    390px: atributo de ataque sublinhado
+OK    390px: Defesa = raça + classe + armadura do kit
+OK    390px: 5 de 6 pontos
+OK    390px: desmarcar base
+OK    390px: aprimoramento na criação
+OK    390px: 6 de 6: o resto bloqueia
+OK    390px: tirar base tira os aprimoramentos dela — dep 2
+OK    390px: filtro do pentagrama
+OK    390px: frase do ofício não aparece na escolha
+OK    390px: E7b: frases sem gênero
+OK    390px: crônica: título e 1º parágrafo com nome — B
+Crônica de Brisa
+
+Brisa veio do sangue dos anões, gente talhada na pedra da montanha; onde pisa, o chão aprende a não ceder. Cresceu no alto de uma torre, entre pergaminhos amarelados e velhos ranzi
+OK    390px: crônica: 3 capítulos + selo
+OK    390px: crônica: botão Criar
+FALHA 390px: Voltar da crônica → Ofício
+OK    390px: Criar abre a Ficha
+OK    390px: personagem montado — {'a': {'FOR': 1, 'VIG': 1, 'AGI': 2, 'INT': 5, 'VONT': 1}, 'n': 1, 'c': 4, 'hp': 5, 'd': 3, 'cid': 'bardo', 'r': {'FOR': 1, 'VIG': 2, 'AGI': 1, 'INT': 1, 'VONT': 1, 'idade': 2, 'pf': 4}}
+FALHA 390px: Ficha mostra nome e linha
+OK    390px: kit inicial
+OK    390px: salvo
+OK    390px: crônica nas Notas
+OK    390px: Criar novo zera a criação
+OK    390px: Cancelar visível com personagem
+OK    390px: Cancelar volta à Ficha
+OK    390px: Gerar aleatório preenche tudo — {'etapa': 4, 'historia': False, 'cronica': False, 'viuOficio': True, 'nome': 'Brisa', 'foto': None, 'fotoOrig': None, 'rId': 'elfo', 'hId': 'sabio', 'idadeId': 'jovem', 'assocId': 'none', 'estId': 'an
+OK    390px: aleatório → Ofício, pronto para a crônica
+OK    390px: aleatório → crônica completa — B
+Crônica de Brisa
+
+Brisa veio do sangue dos elfos, e a magia lhe corre nas veias como regato de degelo: mansa, contínua, sem nunca secar. Cresceu no alto de uma torre, entre pergaminhos amarelados e 
+OK    390px: nome repetido bloqueado
+OK    390px: etapa direta pelo topo
+OK    390px: segundo personagem criado
+OK    390px: toque mínimo 44px — []
+OK    390px: sem rolagem horizontal
+OK    390px: console limpo — []
+OK    1440px: abre na Criação
+FALHA 1440px: 4 etapas
+OK    1440px: Cancelar oculto sem personagem
+OK    1440px: prévia sem números antes de Ofício
+OK    1440px: sem nome não avança
+OK    1440px: etapas futuras travadas
+OK    1440px: com nome ainda faltam as escolhas — FOR
+—
+VIG
+—
+AGI
+—
+INT
+—
+VONT
+—
+Vida —
+Defesa —
+Falta: raça, fase da vida
+FALHA 1440px: tela 1: 2 perguntas
+OK    1440px: sem pré-seleção
+OK    1440px: outras raças esmaecem
+OK    1440px: esmaecido ~45% — 0.45
+OK    1440px: E19: antes de Ofício, sem painel de efeito
+OK    1440px: E7c: card sem texto lúdico
+OK    1440px: falta a fase da vida
+OK    1440px: rolagens 1: sem texto de história — Adicionar foto
+Nome do personagem
+ROLE OS DADOS DE ORIGEM
+Atributos base: 1d4 em cada
+FOR
+Rolar
+VIG
+Rolar
+AGI
+Rolar
+INT
+Rolar
+VONT
+Rolar
+Dado de idade (Velha Gu
+OK    1440px: E16: 6 dados (5 de base + idade)
+OK    1440px: Continuar travado sem dados
+OK    1440px: base VIG 2
+OK    1440px: E7d: anúncio só do dado, sem aria-live na tela
+OK    1440px: rola uma vez (R6)
+OK    1440px: falta 1 dado
+OK    1440px: Voltar retorna às escolhas
+OK    1440px: frase da crônica não aparece nos cards
+OK    1440px: dados rolados: segue direto para a tela 2
+OK    1440px: faltam 2 perguntas — FOR
+—
+VIG
+—
+AGI
+—
+INT
+—
+VONT
+—
+Vida —
+Defesa —
+Voltar
+Falta: onde cresceu, lealdade
+FALHA 1440px: Personalidade
+OK    1440px: 10 motivações
+OK    1440px: fraqueza vem da motivação
+OK    1440px: rolagens 2: só o peso da fraqueza, sem texto
+OK    1440px: peso da fraqueza com piso 1 (D80) — {'FOR': 1, 'VIG': 1, 'AGI': 2, 'INT': 5, 'VONT': 1}
+OK    1440px: depois de Ofício: painel de efeito
+OK    1440px: E7e: painel sem aria-live, anúncio do efeito — Anão: +1 VIG e Defesa 2.
+OK    1440px: E17: Mercantes +1 AGI, sem exceção
+OK    1440px: depois de Ofício: peso da fraqueza à vista
+OK    1440px: E7e: motivação anuncia fraqueza — Decifrar uma magia que ninguém compreende: +1 INT; fraqueza −3 VIG (dado 4).
+OK    1440px: voltar e avançar não reabre rolagens
+OK    1440px: 8 ofícios
+OK    1440px: Criar travado sem ofício
+OK    1440px: E17: Mercantes +1 AGI no Bardo
+OK    1440px: árvore inteira: 5 bases + 20 aprimoramentos
+OK    1440px: aprimoramento travado sem base
+OK    1440px: atributo de ataque sublinhado
+OK    1440px: Defesa = raça + classe + armadura do kit
+OK    1440px: 5 de 6 pontos
+OK    1440px: desmarcar base
+OK    1440px: aprimoramento na criação
+OK    1440px: 6 de 6: o resto bloqueia
+OK    1440px: tirar base tira os aprimoramentos dela — dep 2
+OK    1440px: filtro do pentagrama
+OK    1440px: frase do ofício não aparece na escolha
+OK    1440px: E7b: frases sem gênero
+OK    1440px: crônica: título e 1º parágrafo com nome — B
+Crônica de Brisa
+
+Brisa veio do sangue dos anões, gente talhada na pedra da montanha; onde pisa, o chão aprende a não ceder. Cresceu no alto de uma torre, entre pergaminhos amarelados e velhos ranzi
+OK    1440px: crônica: 3 capítulos + selo
+OK    1440px: crônica: botão Criar
+FALHA 1440px: Voltar da crônica → Ofício
+OK    1440px: Criar abre a Ficha
+OK    1440px: personagem montado — {'a': {'FOR': 1, 'VIG': 1, 'AGI': 2, 'INT': 5, 'VONT': 1}, 'n': 1, 'c': 4, 'hp': 5, 'd': 3, 'cid': 'bardo', 'r': {'FOR': 1, 'VIG': 2, 'AGI': 1, 'INT': 1, 'VONT': 1, 'idade': 2, 'pf': 4}}
+FALHA 1440px: Ficha mostra nome e linha
+OK    1440px: kit inicial
+OK    1440px: salvo
+OK    1440px: crônica nas Notas
+OK    1440px: Criar novo zera a criação
+OK    1440px: Cancelar visível com personagem
+OK    1440px: Cancelar volta à Ficha
+OK    1440px: Gerar aleatório preenche tudo — {'etapa': 4, 'historia': False, 'cronica': False, 'viuOficio': True, 'nome': 'Brisa', 'foto': None, 'fotoOrig': None, 'rId': 'elfo', 'hId': 'sabio', 'idadeId': 'jovem', 'assocId': 'none', 'estId': 'an
+OK    1440px: aleatório → Ofício, pronto para a crônica
+OK    1440px: aleatório → crônica completa — B
+Crônica de Brisa
+
+Brisa veio do sangue dos elfos, e a magia lhe corre nas veias como regato de degelo: mansa, contínua, sem nunca secar. Cresceu no alto de uma torre, entre pergaminhos amarelados e 
+OK    1440px: nome repetido bloqueado
+OK    1440px: etapa direta pelo topo
+OK    1440px: segundo personagem criado
+OK    1440px: toque mínimo 44px — []
+OK    1440px: sem rolagem horizontal
+OK    1440px: console limpo — []
+
+10 falha(s).
+===== e4 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px: layout da criação — estreito
+OK    390px: criação: prévia no rodapé — {'x': 0, 'y': 709.8125, 'w': 390, 'h': 134.1875}
+OK    390px: toque mínimo 44px (criação) — []
+OK    390px: sem rolagem horizontal (criação) — [390, 390]
+OK    390px: criou
+OK    390px: layout da ficha — estreito
+OK    390px: ficha: navegação inferior
+OK    390px: folha sobe do rodapé — {'x': 0, 'y': 458.453125, 'w': 390, 'h': 385.546875}
+OK    390px: toque mínimo 44px (ficha) — []
+OK    390px: sem rolagem horizontal (ficha) — [390, 390]
+OK    390px: layout do combate — estreito
+OK    390px: tela ativa = combate
+OK    390px: uma coluna: ficha oculta, registro em botão
+OK    390px: ordem do protótipo no celular — ['cb-vital', 'cb-perfil', 'cb-acoes', 'cb-habs', 'cb-mochila', 'cb-box']
+OK    390px: toque mínimo 44px (combate) — []
+OK    390px: sem rolagem horizontal (combate) — [390, 390]
+OK    390px: sair do combate volta ao layout da ficha — estreito
+OK    390px: console limpo — []
+OK    800px: layout da criação — estreito
+OK    800px: criação: prévia no rodapé — {'x': 0, 'y': 865.8125, 'w': 800, 'h': 134.1875}
+OK    800px: ofícios em 3 colunas
+OK    800px: toque mínimo 44px (criação) — []
+OK    800px: sem rolagem horizontal (criação) — [800, 800]
+OK    800px: criou
+OK    800px: layout da ficha — estreito
+OK    800px: ficha: navegação inferior
+OK    800px: perícias em 3 colunas
+OK    800px: folha vira janela central — {'x': 140, 'y': 323.40625, 'w': 520, 'h': 353.1875}
+OK    800px: toque mínimo 44px (ficha) — []
+OK    800px: sem rolagem horizontal (ficha) — [800, 800]
+OK    800px: layout do combate — estreito
+OK    800px: tela ativa = combate
+OK    800px: uma coluna: ficha oculta, registro em botão
+OK    800px: ordem do protótipo no celular — ['cb-vital', 'cb-perfil', 'cb-acoes', 'cb-habs', 'cb-mochila', 'cb-box']
+OK    800px: toque mínimo 44px (combate) — []
+OK    800px: sem rolagem horizontal (combate) — [800, 800]
+OK    800px: sair do combate volta ao layout da ficha — estreito
+OK    800px: console limpo — []
+OK    1024px: layout da criação — largo
+OK    1024px: criação: escolhas ≤ 640px — 640
+OK    1024px: criação: prévia à direita — {'x': 702, 'y': 168, 'w': 300, 'h': 277.1875}
+OK    1024px: toque mínimo 44px (criação) — []
+OK    1024px: sem rolagem horizontal (criação) — [1024, 1024]
+OK    1024px: criou
+OK    1024px: layout da ficha — ficha2
+FALHA 1024px: ficha: coluna esquerda ~420px — 460
+OK    1024px: ficha: lado direito com abas
+OK    1024px: ficha: sem navegação inferior
+FALHA 1024px: ficha: perícias à esquerda, habilidades à direita
+OK    1024px: aba Itens à direita, Ficha fica
+OK    1024px: notas salvas pelo lado
+OK    1024px: folha vira janela central — {'x': 252, 'y': 207.40625, 'w': 520, 'h': 353.1875}
+OK    1024px: toque mínimo 44px (ficha) — []
+OK    1024px: sem rolagem horizontal (ficha) — [1024, 1024]
+OK    1024px: layout do combate — duplo
+OK    1024px: tela ativa = combate
+OK    1024px: ficha ~420px à esquerda do combate — {'x': 0, 'y': 0, 'w': 420, 'h': 768} {'x': 420, 'y': 0, 'w': 604, 'h': 768}
+OK    1024px: combate em foco, ficha esmaecida
+OK    1024px: ficha ao lado sem faixa vital nem botão de combate
+OK    1024px: E12: combate em uma coluna, Vida em cima — {'x': 444, 'y': 447.796875, 'w': 556, 'h': 813.375} {'x': 444, 'y': 90, 'w': 556, 'h': 333.796875}
+OK    1024px: E12: nada estoura no combate — 0
+OK    1024px: rodapé só na coluna do combate — {'x': 420, 'y': 691, 'w': 604, 'h': 77}
+OK    1024px: clique na ficha: ficha em foco
+OK    1024px: abas da ficha ao lado do combate
+OK    1024px: poção da ficha atualiza vida do combate — 5 5
+OK    1024px: clique no combate: combate em foco
+OK    1024px: folha de condição abre
+OK    1024px: toque mínimo 44px (combate) — []
+OK    1024px: sem rolagem horizontal (combate) — [1024, 1024]
+OK    1024px: R rola (iniciativa no turno 1)
+OK    1024px: Enter confirma (ataque, no popup)
+OK    1024px: E encerra o turno
+OK    1024px: atalho não age com folha aberta
+OK    1024px: sair do combate volta ao layout da ficha — ficha2
+OK    1024px: console limpo — []
+OK    1440px: layout da criação — largo
+OK    1440px: criação: escolhas ≤ 640px — 640
+OK    1440px: criação: prévia à direita — {'x': 910, 'y': 168, 'w': 300, 'h': 277.1875}
+OK    1440px: toque mínimo 44px (criação) — []
+OK    1440px: sem rolagem horizontal (criação) — [1440, 1440]
+OK    1440px: criou
+OK    1440px: layout da ficha — ficha2
+FALHA 1440px: ficha: coluna esquerda ~420px — 460
+OK    1440px: ficha: lado direito com abas
+OK    1440px: ficha: sem navegação inferior
+FALHA 1440px: ficha: perícias à esquerda, habilidades à direita
+OK    1440px: aba Itens à direita, Ficha fica
+OK    1440px: notas salvas pelo lado
+OK    1440px: conteúdo centrado, máx. 1360px — {'x': 40, 'y': 0, 'w': 1360, 'h': 900}
+OK    1440px: folha vira janela central — {'x': 460, 'y': 273.40625, 'w': 520, 'h': 353.1875}
+OK    1440px: toque mínimo 44px (ficha) — []
+OK    1440px: sem rolagem horizontal (ficha) — [1440, 1440]
+OK    1440px: layout do combate — duplo
+OK    1440px: tela ativa = combate
+OK    1440px: ficha ~420px à esquerda do combate — {'x': 40, 'y': 0, 'w': 420, 'h': 900} {'x': 460, 'y': 0, 'w': 940, 'h': 900}
+OK    1440px: combate em foco, ficha esmaecida
+OK    1440px: ficha ao lado sem faixa vital nem botão de combate
+OK    1440px: combate: centro e lateral — {'x': 484, 'y': 90, 'w': 488, 'h': 813.375} {'x': 996, 'y': 90, 'w': 380, 'h': 393.390625}
+OK    1440px: E12: nada estoura no combate — 0
+OK    1440px: rodapé só na coluna do combate — {'x': 460, 'y': 823, 'w': 940, 'h': 77}
+OK    1440px: clique na ficha: ficha em foco
+OK    1440px: abas da ficha ao lado do combate
+OK    1440px: poção da ficha atualiza vida do combate — 5 5
+OK    1440px: clique no combate: combate em foco
+OK    1440px: folha de condição abre
+OK    1440px: toque mínimo 44px (combate) — []
+OK    1440px: sem rolagem horizontal (combate) — [1440, 1440]
+OK    1440px: R rola (iniciativa no turno 1)
+OK    1440px: Enter confirma (ataque, no popup)
+OK    1440px: E encerra o turno
+OK    1440px: atalho não age com folha aberta
+OK    1440px: sair do combate volta ao layout da ficha — ficha2
+OK    1440px: encolher para 800 sai do duplo
+OK    1440px: voltar a 1440 retoma o duplo
+OK    1440px: console limpo — []
+OK    1920px: layout da criação — largo
+OK    1920px: criação: escolhas ≤ 640px — 640
+OK    1920px: criação: prévia à direita — {'x': 1150, 'y': 168, 'w': 300, 'h': 277.1875}
+OK    1920px: toque mínimo 44px (criação) — []
+OK    1920px: sem rolagem horizontal (criação) — [1920, 1920]
+OK    1920px: criou
+OK    1920px: layout da ficha — ficha2
+FALHA 1920px: ficha: coluna esquerda ~420px — 460
+OK    1920px: ficha: lado direito com abas
+OK    1920px: ficha: sem navegação inferior
+FALHA 1920px: ficha: perícias à esquerda, habilidades à direita
+OK    1920px: aba Itens à direita, Ficha fica
+OK    1920px: notas salvas pelo lado
+OK    1920px: conteúdo centrado, máx. 1360px — {'x': 280, 'y': 0, 'w': 1360, 'h': 1080}
+OK    1920px: folha vira janela central — {'x': 700, 'y': 363.40625, 'w': 520, 'h': 353.1875}
+OK    1920px: toque mínimo 44px (ficha) — []
+OK    1920px: sem rolagem horizontal (ficha) — [1920, 1920]
+OK    1920px: layout do combate — duplo
+OK    1920px: tela ativa = combate
+OK    1920px: ficha ~420px à esquerda do combate — {'x': 280, 'y': 0, 'w': 420, 'h': 1080} {'x': 700, 'y': 0, 'w': 940, 'h': 1080}
+OK    1920px: combate em foco, ficha esmaecida
+OK    1920px: ficha ao lado sem faixa vital nem botão de combate
+OK    1920px: combate: centro e lateral — {'x': 724, 'y': 90, 'w': 488, 'h': 813.375} {'x': 1236, 'y': 90, 'w': 380, 'h': 393.390625}
+OK    1920px: E12: nada estoura no combate — 0
+OK    1920px: rodapé só na coluna do combate — {'x': 700, 'y': 1003, 'w': 940, 'h': 77}
+OK    1920px: clique na ficha: ficha em foco
+OK    1920px: abas da ficha ao lado do combate
+OK    1920px: poção da ficha atualiza vida do combate — 5 5
+OK    1920px: clique no combate: combate em foco
+OK    1920px: folha de condição abre
+OK    1920px: toque mínimo 44px (combate) — []
+OK    1920px: sem rolagem horizontal (combate) — [1920, 1920]
+OK    1920px: R rola (iniciativa no turno 1)
+OK    1920px: Enter confirma (ataque, no popup)
+OK    1920px: E encerra o turno
+OK    1920px: atalho não age com folha aberta
+OK    1920px: sair do combate volta ao layout da ficha — ficha2
+OK    1920px: console limpo — []
+
+6 falha(s).
+===== e5 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px 8 classes — ['soldado', 'monge', 'pastor', 'barbaro', 'bardo', 'cacador', 'mago', 'xama']
+OK    390px soldado nv1: raça elfo mantém dados rolados
+OK    390px soldado nv1: 5 bases + 1 aprimoramento na criação
+OK    390px soldado nv1: criou e abriu a ficha — ficha 1
+OK    390px soldado nv1: linha da ficha
+OK    390px soldado nv1: 6 pontos, Vontade 2 — {'hp': 5, 'v': 2, 'p': 6, 'at': 'FOR'}
+Traceback (most recent call last):
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e5.py", line 117, in <module>
+    aba_hab()
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e5.py", line 67, in aba_hab
+    clk('[data-f=caminho][data-v=todos]')
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e5.py", line 63, in clk
+    pg.click(sel); pg.wait_for_timeout(30)
+    ^^^^^^^^^^^^^
+  File "G:\Meu Drive\Obsidian\05 - Ficha D4\design_v2\src\testes\teste_e5.py", line 52, in <lambda>
+    pg.click = lambda *a, **k: (pg.keyboard.press('Escape'), _clique(*a, **k))[1]
+                                                             ^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py", line 16300, in click
+    self._sync(
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\page.py", line 1125, in click
+    return await self._main_frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Siqueira\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-f=caminho][data-v=todos]")
+    - locator resolved to <button type="button" tabindex="-1" data-v="todos" data-f="caminho" aria-pressed="true" class="fc-cam fc-todos on">Todos</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+===== e6 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    390px: Enraizado (rodada 1) mostra fim na rodada 2
+OK    390px: rodada 2: Enraizado ainda bloqueia
+OK    390px: rodada 3: Enraizado expirou
+OK    390px: Pressão Marcial dá Bônus de Ataque (rodada seguinte)
+OK    390px: prévia do próximo ataque
+OK    390px: Bônus de Ataque sobrevive 2 rodadas
+OK    390px: próximo ataque soma o bônus — fer/Aralufa
+Postura Ameaçadora
+Livre
+Véu/Kashiwir/Kashitiefer/Makosetz
+Antecipação Treinada
+Livre
+Raça
+Fluxo Arcano
+Livre
+Amarras de Luz
+Ação
+Mochila
+Usar gasta a Ação
+Nada na mochila.
+Vida
+5 / 5
+−1
++1
+4
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro do combate (9)
+Desfazer
+Encerrar turno
+OK    390px: bônus consumido
+OK    390px: próximo dano soma o bônus (outro turno) — er/Aralufa
+Postura Ameaçadora
+Livre
+Véu/Kashiwir/Kashitiefer/Makosetz
+Antecipação Treinada
+Livre
+Raça
+Fluxo Arcano
+Livre
+Amarras de Luz
+Ação
+Mochila
+Usar gasta a Ação
+Nada na mochila.
+Vida
+5 / 5
+−1
++1
+4
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro do combate (13)
+Desfazer
+Encerrar turno
+OK    390px: Bônus de Defesa espera a rodada seguinte — 4
+OK    390px: Bônus de Defesa soma no número — 7
+OK    390px: Vulnerável desconta 1 — 6
+OK    390px: Bônus de FOR fixo no atributo
+OK    390px: duas armas: conta a maior
+FALHA 390px: ficha mostra Defesa
+OK    390px: ficha mostra efeitos
+OK    390px: perícia consome Bônus de Teste
+OK    390px: Fluxo Arcano: move agora, Enraizado na rodada 2
+OK    390px: Fluxo Arcano soma na Defesa (rodada 2) — 8 vs 3+5
+OK    390px: rodada 2: Enraizado vale, 1d4[4] até a 5
+OK    390px: rodada 6: Enraizado acabou
+OK    390px: Forja Interna: próximo dano +mínimo 2 e Vulnerável
+OK    390px: árvore agrupada por caminho de origem — ['chama:base', 'chama:chama', 'chama:chama', 'chama:chama', 'chama:chama', 'mares:base', 'mares:mares', 'mares:mares', 'mares:mares', 'mares:mares', 'raiz:base', 'raiz:raiz', 'raiz:raiz', 'raiz:raiz', 'raiz:raiz', 'sopro:base', 'sopro:sopro', 'sopro:sopro', 'sopro:sopro', 'sopro:sopro', 'veu:base', 'veu:veu', 'veu:veu', 'veu:veu', 'veu:veu']
+OK    390px: filtro Chama sem "Marés para Chama"
+OK    390px: Fluxo Ardente no caminho Marés
+OK    390px: Todos: cabeçalho por caminho (nomes sinalizados, E15) — ['Chama/Akauger', 'Marés/Nagamerer/Nagaflu', 'Raiz/Okiberger/Okiberga', 'Sopro/Aralufer/Aralufa', 'Véu/Kashiwir/Kashitiefer/Makosetz']
+OK    390px: sem erro de console
+OK    1440px: Enraizado (rodada 1) mostra fim na rodada 2
+OK    1440px: rodada 2: Enraizado ainda bloqueia
+OK    1440px: rodada 3: Enraizado expirou
+OK    1440px: Pressão Marcial dá Bônus de Ataque (rodada seguinte)
+OK    1440px: prévia do próximo ataque
+OK    1440px: Bônus de Ataque sobrevive 2 rodadas
+OK    1440px: próximo ataque soma o bônus —  iniciada.
+R3
+Pressão Marcial: acertou, dano 1d4[3] + FOR/3 0 = 3; contra Demônio +1 depois da Defesa.
+R3
+Pressão Marcial: ataque 1d4[3] + FOR 2 = 5.
+R3
+Rodada 3 iniciada.
+R2
+Rodada 2 iniciada.
+R1
+Enraizado aplicada, 1d4[1] rodadas. Até o fim da rodada 2.
+R1
+Combate iniciado.
+Desfazer
+Encerrar turno
+OK    1440px: bônus consumido
+OK    1440px: próximo dano soma o bônus (outro turno) — iniciada.
+R4
+Rodada 4 iniciada.
+R3
+Pressão Marcial: acertou, dano 1d4[3] + FOR/3 0 = 3; contra Demônio +1 depois da Defesa.
+R3
+Pressão Marcial: ataque 1d4[3] + FOR 2 = 5.
+R3
+Rodada 3 iniciada.
+R2
+Rodada 2 iniciada.
+R1
+Enraizado aplicada, 1d4[1] rodadas. Até o fim da rodada 2.
+Desfazer
+Encerrar turno
+OK    1440px: Bônus de Defesa espera a rodada seguinte — 4
+OK    1440px: Bônus de Defesa soma no número — 7
+OK    1440px: Vulnerável desconta 1 — 6
+OK    1440px: Bônus de FOR fixo no atributo
+OK    1440px: duas armas: conta a maior
+FALHA 1440px: ficha mostra Defesa
+OK    1440px: ficha mostra efeitos
+OK    1440px: perícia consome Bônus de Teste
+OK    1440px: Fluxo Arcano: move agora, Enraizado na rodada 2
+OK    1440px: Fluxo Arcano soma na Defesa (rodada 2) — 8 vs 3+5
+OK    1440px: rodada 2: Enraizado vale, 1d4[4] até a 5
+OK    1440px: rodada 6: Enraizado acabou
+OK    1440px: Forja Interna: próximo dano +mínimo 2 e Vulnerável
+OK    1440px: árvore agrupada por caminho de origem — ['chama:base', 'chama:chama', 'chama:chama', 'chama:chama', 'chama:chama', 'mares:base', 'mares:mares', 'mares:mares', 'mares:mares', 'mares:mares', 'raiz:base', 'raiz:raiz', 'raiz:raiz', 'raiz:raiz', 'raiz:raiz', 'sopro:base', 'sopro:sopro', 'sopro:sopro', 'sopro:sopro', 'sopro:sopro', 'veu:base', 'veu:veu', 'veu:veu', 'veu:veu', 'veu:veu']
+OK    1440px: filtro Chama sem "Marés para Chama"
+OK    1440px: Fluxo Ardente no caminho Marés
+OK    1440px: Todos: cabeçalho por caminho (nomes sinalizados, E15) — ['Chama/Akauger', 'Marés/Nagamerer/Nagaflu', 'Raiz/Okiberger/Okiberga', 'Sopro/Aralufer/Aralufa', 'Véu/Kashiwir/Kashitiefer/Makosetz']
+OK    1440px: sem erro de console
+
+2 falha(s)
+===== e11 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+FALHA 390px: seção Nível 1 de 5
+OK    390px: fora do combate: botão ativo
+FALHA 390px: popup: 3 raça + 4 classe + 1d4 — SUBIR DE NÍVEL
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+6 → 8. Escolha 2 habilidades.
+Role o dado de vida
+OK    390px: popup: FOR +3, Vontade, pontos — SUBIR DE NÍVEL
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+6 → 8. Escolha 2 habilidades.
+Role o dado de vida
+OK    390px: confirmar travado sem dado
+OK    390px: dado 2 → +9 — SUBIR DE NÍVEL
+Fechar
+Nível 1 → 2
+Vida
++9
+3 raça + 4 classe + 1d4[2]. Vida máxima 5 → 14.
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+6 → 8. Escolha 2 habilidades.
+Confirmar nível 2
+OK    390px: rola uma vez
+OK    390px: reabrir mantém o dado
+OK    390px: nível 2
+OK    390px: vida máx e atual +9 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 8, 'dv': [2], 'dn': None}
+OK    390px: FOR +3, Vontade +1, pontos 8 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 8, 'dv': [2], 'dn': None}
+OK    390px: dado guardado, pendente limpo
+OK    390px: abre Habilidades em Editar
+OK    390px: salvo
+OK    390px: nível 5: máximo
+OK    390px: vida 5 + 4×7 + (2+1+4+3) — 43
+OK    390px: podeSubir falso no 5
+OK    390px: sem erros no console
+FALHA 1440px: seção Nível 1 de 5
+OK    1440px: em combate: botão desabilitado
+OK    1440px: fora do combate: botão ativo
+FALHA 1440px: popup: 3 raça + 4 classe + 1d4 — SUBIR DE NÍVEL
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+6 → 8. Escolha 2 habilidades.
+Role o dado de vida
+OK    1440px: popup: FOR +3, Vontade, pontos — SUBIR DE NÍVEL
+Fechar
+Nível 1 → 2
+Vida
+3 raça + 4 classe + 1d4.
+Rolar 1d4 de vida
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+6 → 8. Escolha 2 habilidades.
+Role o dado de vida
+OK    1440px: confirmar travado sem dado
+OK    1440px: dado 2 → +9 — SUBIR DE NÍVEL
+Fechar
+Nível 1 → 2
+Vida
++9
+3 raça + 4 classe + 1d4[2]. Vida máxima 5 → 14.
+Atributo de ataque
++3 FOR
+Vontade máxima
+2 → 3
+Pontos de caminho
+6 → 8. Escolha 2 habilidades.
+Confirmar nível 2
+OK    1440px: rola uma vez
+OK    1440px: reabrir mantém o dado
+OK    1440px: nível 2
+OK    1440px: vida máx e atual +9 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 8, 'dv': [2], 'dn': None}
+OK    1440px: FOR +3, Vontade +1, pontos 8 — {'n': 2, 'hp': 14, 'cur': 14, 'FOR': 5, 'vm': 3, 'v': 3, 'pts': 8, 'dv': [2], 'dn': None}
+OK    1440px: dado guardado, pendente limpo
+OK    1440px: abre Habilidades em Editar
+OK    1440px: salvo
+OK    1440px: nível 5: máximo
+OK    1440px: vida 5 + 4×7 + (2+1+4+3) — 43
+OK    1440px: podeSubir falso no 5
+OK    1440px: sem erros no console
+
+4 falha(s).
+===== e13 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    sintaxe JS
+OK    E6 "em qualquer turno" saiu do combate
+FALHA 390px: contador "Rodada 1"
+OK    390px: Lentidão: 1d4[2], vale das rodadas 2 a 3 — {'id': 'lentidao', 'dur': 2, 't': 1, 'origem': 'ficha', 'rol': [2], 'apartir': 2}
+OK    390px: Exausto (debuff de ação) vale na hora
+OK    390px: rodada 2: Lentidão vale, Exausto ainda (1d4[1] → fim da 2)
+OK    390px: rodada 3: Exausto saiu, Lentidão fica
+OK    390px: rodada 4: Lentidão saiu
+OK    390px: mesma condição soma rodadas sem limite (3+4+4) — {'id': 'bonus_defesa', 'dur': 11, 't': 4, 'origem': 'ficha', 'rol': [3, 4, 4], 'val': 3, 'apartir': 5}
+OK    390px: efeito não soma (valor fica o primeiro)
+OK    390px: folha mostra a regra e o botão "defendi"
+OK    390px: defendeu: resta cai à metade, para baixo — 11 → 5
+OK    390px: Surpreso no início: perde a rodada 1, sem 1d4 — {'id': 'surpreso', 'dur': 1, 't': 0, 'origem': 'ficha', 'apartir': 1}
+OK    390px: rodada 2: Surpreso acabou
+OK    390px: Surpreso no meio: perde o próximo turno
+OK    390px: rodada 3: turno bloqueado
+OK    390px: rodada 4: livre
+OK    390px: Envenenado: sem dano na rodada em que entrou
+OK    390px: Envenenado 1d4[4]: 4 de vida nas rodadas seguintes — 5 → 1
+OK    390px: Envenenado acabou após 4 rodadas
+OK    390px: Bônus de Dano: "até usar ou até o fim da rodada"
+OK    390px: Bônus de Dano vale na rodada seguinte
+OK    390px: sem uso, Bônus de Dano cai no fim do 1d4
+OK    390px: mago tem habilidade com debuff
+OK    390px: "No alvo" mostra 1d4 rolado e as rodadas — de Pressão
+Livre
+volta na rodada 4
+Raiz/Okiberger/Okiberga
+Distribuição de Impacto
+Livre
+Sopro/Aralufer/Aralufa
+Dissolução de Padrão
+Livre
+Véu/Kashiwir/Kashitiefer/Makosetz
+Leitura de Fórmula
+Livre
+Raça
+Fluxo Arcano
+Livre
+Amarras de Luz
+Ação
+Mochila
+Usar gasta a Ação
+Nada na mochila.
+Vida
+5 / 5
+−1
++1
+3
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro do combate (2)
+Desfazer
+Encerrar turno
+OK    390px: registro marca rodadas
+OK    390px: "Rodada 2 iniciada" no registro
+OK    390px: save antigo: Vulnerável sem rol/apartir aparece
+OK    390px: sem erro de console
+FALHA 1440px: contador "Rodada 1"
+OK    1440px: Lentidão: 1d4[2], vale das rodadas 2 a 3 — {'id': 'lentidao', 'dur': 2, 't': 1, 'origem': 'ficha', 'rol': [2], 'apartir': 2}
+OK    1440px: Exausto (debuff de ação) vale na hora
+OK    1440px: rodada 2: Lentidão vale, Exausto ainda (1d4[1] → fim da 2)
+OK    1440px: rodada 3: Exausto saiu, Lentidão fica
+OK    1440px: rodada 4: Lentidão saiu
+OK    1440px: mesma condição soma rodadas sem limite (3+4+4) — {'id': 'bonus_defesa', 'dur': 11, 't': 4, 'origem': 'ficha', 'rol': [3, 4, 4], 'val': 3, 'apartir': 5}
+OK    1440px: efeito não soma (valor fica o primeiro)
+OK    1440px: folha mostra a regra e o botão "defendi"
+OK    1440px: defendeu: resta cai à metade, para baixo — 11 → 5
+OK    1440px: Surpreso no início: perde a rodada 1, sem 1d4 — {'id': 'surpreso', 'dur': 1, 't': 0, 'origem': 'ficha', 'apartir': 1}
+OK    1440px: rodada 2: Surpreso acabou
+OK    1440px: Surpreso no meio: perde o próximo turno
+OK    1440px: rodada 3: turno bloqueado
+OK    1440px: rodada 4: livre
+OK    1440px: Envenenado: sem dano na rodada em que entrou
+OK    1440px: Envenenado 1d4[4]: 4 de vida nas rodadas seguintes — 5 → 1
+OK    1440px: Envenenado acabou após 4 rodadas
+OK    1440px: Bônus de Dano: "até usar ou até o fim da rodada"
+OK    1440px: Bônus de Dano vale na rodada seguinte
+OK    1440px: sem uso, Bônus de Dano cai no fim do 1d4
+OK    1440px: mago tem habilidade com debuff
+OK    1440px: "No alvo" mostra 1d4 rolado e as rodadas — iefer/Makosetz
+Leitura de Fórmula
+Livre
+Raça
+Fluxo Arcano
+Livre
+Amarras de Luz
+Ação
+Mochila
+Usar gasta a Ação
+Nada na mochila.
+Vida
+5 / 5
+−1
++1
+3
+Defesa
+Em você
+Adicionar
+Nenhuma condição ativa.
+Registro
+Exportar .txt
+R1
+Vetor de Pressão: No alvo: Enraizado (1d4[3], rodadas 1 a 4). Avise o mestre; defesa bem-sucedida contra efeito igual corta à metade..
+R1
+Combate iniciado.
+Desfazer
+Encerrar turno
+OK    1440px: registro marca rodadas
+OK    1440px: "Rodada 2 iniciada" no registro
+OK    1440px: save antigo: Vulnerável sem rol/apartir aparece
+OK    1440px: sem erro de console
+
+2 falha(s)
+===== e14 =====
+OK    montar_ficha.py roda
+OK    390px: folha tem 1d4 ×, multiplicador, Rolar e resultado
+OK    390px: resultado do mestre vira a duração
+OK    390px: resultado limpa após aplicar
+OK    390px: Rolar 2 × 1d4 = 6 no resultado
+OK    390px: duração rolada no campo aplicada
+OK    390px: multiplicador fica lembrado
+OK    390px: campo vazio com 1: a ficha rola 1d4
+OK    390px: campo soma na mesma condição
+OK    390px: Surpreso ignora o campo (sem 1d4)
+OK    390px: usou na rodada 1: volta na 4
+OK    390px: turno perdido (Bloqueado) também conta
+OK    390px: rodada 3: ainda em recarga
+OK    390px: rodada 4: pronta
+FALHA 390px: ficha: recarga em rodadas — D
+DUR
+Elfo mago, nível 1
+Personagens
+5/5
+VIDA
+4
+ATAQUE INT
+2
+VONTADE
+2
+DEFESA
+CAMINHOS
+ENTRAR EM COMBATE
+FICHA
+HABILIDADES
+ITENS
+NOTAS
+OK    390px: sem erro de console
+OK    1440px: folha tem 1d4 ×, multiplicador, Rolar e resultado
+OK    1440px: resultado do mestre vira a duração
+OK    1440px: resultado limpa após aplicar
+OK    1440px: Rolar 2 × 1d4 = 6 no resultado
+OK    1440px: duração rolada no campo aplicada
+OK    1440px: multiplicador fica lembrado
+OK    1440px: campo vazio com 1: a ficha rola 1d4
+OK    1440px: campo soma na mesma condição
+OK    1440px: Surpreso ignora o campo (sem 1d4)
+OK    1440px: usou na rodada 1: volta na 4
+OK    1440px: turno perdido (Bloqueado) também conta
+OK    1440px: rodada 3: ainda em recarga
+OK    1440px: rodada 4: pronta
+FALHA 1440px: ficha: recarga em rodadas — D
+DUR
+Elfo mago, nível 1
+Personagens
+5/5
+VIDA
+4
+ATAQUE INT
+2
+VONTADE
+2
+DEFESA
+EFEITOS EM VOCÊ
+
+Lentidão · Vulnerável
+
+ATRIBUTOS
+FOR 2, VIG 2, AGI 2, INT 4, VONT 2
+PERÍCIAS
+
+Cada teste rola 1d8 + o val
+OK    1440px: sem erro de console
+
+2 falha(s)
+===== e15 =====
+OK    montar_ficha.py roda
+OK    390px: 200 nós: nenhum "(1 turno)", "2 turnos", "1d4+1" ou "neste ataque" exibido
+OK    390px: dados.js intacto (texto original)
+OK    390px: "neste ataque" → "no próximo ataque"
+OK    390px: "não se mover neste turno" fica (é condição, não duração)
+FALHA 390px: ficha: Contra-Posição em rodadas — E
+E15
+Elfo soldado, nível 1
+Personagens
+5/5
+VIDA
+2
+ATAQUE FOR
+2
+VONTADE
+4
+DEFESA
+CAMINHOS
+ENTRAR EM COMBATE
+FICHA
+HABILIDADES
+ITENS
+NOTAS
+OK    390px: ataque: Elfo nv1 +1 contra Demônio depois da Defesa
+OK    390px: registro com o bônus racial
+OK    390px: habilidade também leva o bônus (D83)
+OK    390px: buff de defesa vale da rodada seguinte (D69)
+OK    390px: humano nv3: +3 contra Anão
+OK    390px: anao nv3: +3 contra Elfo
+OK    390px: demonio nv3: +3 contra Humano
+OK    390px: faces 1 Falha · 2 Falha · 3 Sucesso · 4 Revive
+OK    390px: sem pedras de Vontade; VONT fora do teste
+OK    390px: rolou 1: falha (não é mais morte imediata)
+OK    390px: rolar não gasta Vontade
+OK    390px: sucesso + ajuda = 2 sucessos, levanta 1/3
+OK    390px: nova queda zera marcas
+OK    390px: falha + atingido = 2 falhas, morre
+OK    390px: Desfazer volta a 1 falha
+OK    390px: 4 revive na hora com 2/5
+OK    390px: atributo mínimo 1 com Ponto Fraco 4 em todas as combinações (D80)
+OK    390px: cabeçalhos sinalizados
+OK    390px: pentagrama: nome curto + título sinalizado
+OK    390px: IDs dos caminhos intactos
+OK    390px: nome longo não estoura
+OK    390px: sem erro de console
+OK    1440px: 200 nós: nenhum "(1 turno)", "2 turnos", "1d4+1" ou "neste ataque" exibido
+OK    1440px: dados.js intacto (texto original)
+OK    1440px: "neste ataque" → "no próximo ataque"
+OK    1440px: "não se mover neste turno" fica (é condição, não duração)
+FALHA 1440px: ficha: Contra-Posição em rodadas — E
+E15
+Elfo soldado, nível 1
+Personagens
+5/5
+VIDA
+2
+ATAQUE FOR
+2
+VONTADE
+4
+DEFESA
+ATRIBUTOS
+FOR 2, VIG 2, AGI 2, INT 4, VONT 2
+PERÍCIAS
+
+Cada teste rola 1d8 + o valor da perícia. Só fora de combate.
+
+Atletismo
++2
+Rolar
+Acrobacia
++2
+Rolar
+Tática
++3
+Rolar
+Bravura
++2
+Rolar
+Sobrevivência
++2
+Rolar
+Medicin
+OK    1440px: ataque: Elfo nv1 +1 contra Demônio depois da Defesa
+OK    1440px: registro com o bônus racial
+OK    1440px: habilidade também leva o bônus (D83)
+OK    1440px: buff de defesa vale da rodada seguinte (D69)
+OK    1440px: humano nv3: +3 contra Anão
+OK    1440px: anao nv3: +3 contra Elfo
+OK    1440px: demonio nv3: +3 contra Humano
+OK    1440px: faces 1 Falha · 2 Falha · 3 Sucesso · 4 Revive
+OK    1440px: sem pedras de Vontade; VONT fora do teste
+OK    1440px: rolou 1: falha (não é mais morte imediata)
+OK    1440px: rolar não gasta Vontade
+OK    1440px: sucesso + ajuda = 2 sucessos, levanta 1/3
+OK    1440px: nova queda zera marcas
+OK    1440px: falha + atingido = 2 falhas, morre
+OK    1440px: Desfazer volta a 1 falha
+OK    1440px: 4 revive na hora com 2/5
+OK    1440px: atributo mínimo 1 com Ponto Fraco 4 em todas as combinações (D80)
+OK    1440px: cabeçalhos sinalizados
+OK    1440px: pentagrama: nome curto + título sinalizado
+OK    1440px: IDs dos caminhos intactos
+OK    1440px: nome longo não estoura
+OK    1440px: sem erro de console
+
+2 falha(s)
+===== e21 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    390px: passo 23: criação mostra o efeito de cada habilidade — Aplica dano. Ganha Bônus Ataque no próximo roll.
+OK    390px: passo 23: sem a opção, a lista segue sem efeito
+OK    390px: passo 24: um bloco por caminho com habilidade — blocos=5 caminhos=5
+OK    390px: passo 24: cada bloco tem SVG do caminho embutido — ['#cam-chama', '#cam-mares', '#cam-raiz', '#cam-sopro', '#cam-veu']
+OK    390px: passo 24: cinco símbolos de caminho no HTML
+FALHA 390px: clique em [data-f="renomear"][data-h="soldado_pressao_marcial"] — elemento ausente
+FALHA 390px: passo 25: Renomear abre campo com o nome atual
+FALHA 390px: campo #hab-nome-soldado_pressao_marcial — campo ausente
+FALHA 390px: clique em [data-f="salvarNome"][data-h="soldado_pressao_marcial"] — elemento ausente
+FALHA 390px: passo 25: nome do jogador guardado no personagem — None
+FALHA 390px: passo 25: ficha mostra o nome do jogador
+FALHA 390px: passo 25: id e nome canônico intactos
+FALHA 390px: passo 25: combate usa o nome do jogador
+OK    390px: passo 25: criação segue com o nome canônico
+FALHA 390px: clique em [data-f="restaurarNome"][data-h="soldado_pressao_marcial"] — elemento ausente
+OK    390px: passo 25: restaurar apaga o nome do jogador
+FALHA 390px: clique em [data-f="renomear"][data-h="soldado_pressao_marcial"] — elemento ausente
+FALHA 390px: campo #hab-nome-soldado_pressao_marcial — campo ausente
+FALHA 390px: clique em [data-f="cancelarNome"] — elemento ausente
+OK    390px: cancelar não grava
+OK    390px: sem erros de console
+OK    1440px: passo 23: criação mostra o efeito de cada habilidade — Aplica dano. Ganha Bônus Ataque no próximo roll.
+OK    1440px: passo 23: sem a opção, a lista segue sem efeito
+OK    1440px: passo 24: um bloco por caminho com habilidade — blocos=5 caminhos=5
+OK    1440px: passo 24: cada bloco tem SVG do caminho embutido — ['#cam-chama', '#cam-mares', '#cam-raiz', '#cam-sopro', '#cam-veu']
+OK    1440px: passo 24: cinco símbolos de caminho no HTML
+FALHA 1440px: clique em [data-f="renomear"][data-h="soldado_pressao_marcial"] — elemento ausente
+FALHA 1440px: passo 25: Renomear abre campo com o nome atual
+FALHA 1440px: campo #hab-nome-soldado_pressao_marcial — campo ausente
+FALHA 1440px: clique em [data-f="salvarNome"][data-h="soldado_pressao_marcial"] — elemento ausente
+FALHA 1440px: passo 25: nome do jogador guardado no personagem — None
+FALHA 1440px: passo 25: ficha mostra o nome do jogador
+FALHA 1440px: passo 25: id e nome canônico intactos
+FALHA 1440px: passo 25: combate usa o nome do jogador
+OK    1440px: passo 25: criação segue com o nome canônico
+FALHA 1440px: clique em [data-f="restaurarNome"][data-h="soldado_pressao_marcial"] — elemento ausente
+OK    1440px: passo 25: restaurar apaga o nome do jogador
+FALHA 1440px: clique em [data-f="renomear"][data-h="soldado_pressao_marcial"] — elemento ausente
+FALHA 1440px: campo #hab-nome-soldado_pressao_marcial — campo ausente
+FALHA 1440px: clique em [data-f="cancelarNome"] — elemento ausente
+OK    1440px: cancelar não grava
+OK    1440px: sem erros de console
+
+24 falha(s)
+===== e22 =====
+OK    montar_ficha.py roda — ficha_d4_v2.html: 4513 linhas, 1816 KB, selo 7d99ed7084
+OK    390px: N2: Livre usa a Livre
+OK    390px: N2: Livre usada, Livre gasta a Ação
+OK    390px: N2: as duas usadas, nada cabe
+OK    390px: N2: Ação usada, Livre livre: Ação nunca usa a Livre
+OK    390px: N2: Ação devolvida (Ataque Extra), Livre volta a depender só da Livre
+OK    390px: N2: Exausto bloqueia a Livre, Livre usa a Ação
+OK    390px: mochila vazia: "Nada na mochila." e nenhum Usar
+OK    390px: mochila lista as duas poções — [2, 3]
+OK    390px: poção gasta a Ação, some do inventário e cura
+OK    390px: segunda poção com a Ação usada não cura
+OK    390px: Desfazer devolve a poção
+OK    390px: iniciativa nova: 1 item, o próprio personagem
+OK    390px: iniciativa: nome vazio não entra
+OK    390px: iniciativa: ↑ põe o Lobo primeiro
+OK    390px: iniciativa: mover nas pontas não faz nada
+OK    390px: iniciativa: o próprio personagem não sai
+OK    390px: iniciativa: ordem e nome salvos após recarregar — ['Lobo cinzento', 'Ilwen']
+OK    390px: encerrar turno avança o marcador
+OK    390px: save antigo sem vez/foco abre sem erro
+OK    390px: iniciativa: remover o Lobo
+OK    390px: ordem: Perfil, Ações, Habilidades, Mochila
+OK    390px: chips de iniciativa e Rolar 1d8
+OK    390px: blocos por caminho com símbolo
+OK    390px: folha da iniciativa abre
+OK    390px: adicionar pela folha
+OK    390px: popup: símbolo do caminho e botão Usar
+OK    390px: popup: aviso "Vai gastar sua Ação"
+OK    390px: Usar Livre com Livre gasta a Ação e fecha o popup
+OK    390px: log registra "usou a Ação"
+OK    390px: foco Livre (Livre usada) apaga item Livre
+OK    390px: clicar de novo tira o foco
+OK    390px: Movimento: checkbox marca usado
+FALHA 390px: sem rolagem horizontal — [393, 390]
+OK    390px: toque mínimo 44px — []
+OK    390px: sem erros de console
+OK    1440px: N2: Livre usa a Livre
+OK    1440px: N2: Livre usada, Livre gasta a Ação
+OK    1440px: N2: as duas usadas, nada cabe
+OK    1440px: N2: Ação usada, Livre livre: Ação nunca usa a Livre
+OK    1440px: N2: Ação devolvida (Ataque Extra), Livre volta a depender só da Livre
+OK    1440px: N2: Exausto bloqueia a Livre, Livre usa a Ação
+OK    1440px: mochila vazia: "Nada na mochila." e nenhum Usar
+OK    1440px: mochila lista as duas poções — [2, 3]
+OK    1440px: poção gasta a Ação, some do inventário e cura
+OK    1440px: segunda poção com a Ação usada não cura
+OK    1440px: Desfazer devolve a poção
+OK    1440px: iniciativa nova: 1 item, o próprio personagem
+OK    1440px: iniciativa: nome vazio não entra
+OK    1440px: iniciativa: ↑ põe o Lobo primeiro
+OK    1440px: iniciativa: mover nas pontas não faz nada
+OK    1440px: iniciativa: o próprio personagem não sai
+OK    1440px: iniciativa: ordem e nome salvos após recarregar — ['Lobo cinzento', 'Ilwen']
+OK    1440px: encerrar turno avança o marcador
+OK    1440px: save antigo sem vez/foco abre sem erro
+OK    1440px: iniciativa: remover o Lobo
+OK    1440px: ordem: Perfil, Ações, Habilidades, Mochila
+OK    1440px: chips de iniciativa e Rolar 1d8
+OK    1440px: blocos por caminho com símbolo
+OK    1440px: folha da iniciativa abre
+OK    1440px: adicionar pela folha
+OK    1440px: popup: símbolo do caminho e botão Usar
+OK    1440px: popup: aviso "Vai gastar sua Ação"
+OK    1440px: Usar Livre com Livre gasta a Ação e fecha o popup
+OK    1440px: log registra "usou a Ação"
+OK    1440px: foco Livre (Livre usada) apaga item Livre
+OK    1440px: clicar de novo tira o foco
+OK    1440px: Movimento: checkbox marca usado
+OK    1440px: sem rolagem horizontal — [1440, 1440]
+OK    1440px: toque mínimo 44px — []
+OK    1440px: sem erros de console
+
+1 falha(s)

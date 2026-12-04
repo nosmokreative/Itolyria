@@ -10,6 +10,8 @@ Conferido:
 - ficha (atributo, perícia, nível), combate (iniciativa, ataque, dano, morte, condição) e criação.
 """
 import re, subprocess, sys
+import tempfile
+T = tempfile.gettempdir().replace(chr(92), "/")
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
@@ -24,8 +26,8 @@ def check(nome, ok, det=''):
 r = subprocess.run([sys.executable, str(SRC / 'montar_ficha.py')], capture_output=True, text=True)
 check('montar_ficha.py roda', r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
 js = re.findall(r'<script>(.*?)</script>', OUT.read_text(encoding='utf8'), re.S)[0]
-Path('/tmp/f11e18.js').write_text(js, encoding='utf8')
-r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('/tmp/f11e18.js','utf8'))"], capture_output=True, text=True)
+Path(T + '/f11e18.js').write_text(js, encoding='utf8')
+r = subprocess.run(['node', '-e', "new Function(require('fs').readFileSync('" + T + "/f11e18.js','utf8'))"], capture_output=True, text=True)
 check('sintaxe JS', r.returncode == 0, r.stderr[:200])
 
 from playwright.sync_api import sync_playwright
@@ -61,12 +63,17 @@ with sync_playwright() as pw:
         FOR = ev("attrEfetivo('FOR')")
         dado(3); clk('[data-f=attr][data-v=FOR]')
         check(f'{P} atributo abre o popup', aberto())
+        check(f'{P} girando: d20 inteiro à vista', ev("+getComputedStyle(document.querySelector('#dado-pop .dp-dado svg')).opacity") > 0.9)
         check(f'{P} o dado gira antes de parar', ev("document.querySelector('#dado-pop .dp-cartao').classList.contains('rolando')"))
         pronto(); p = pop()
         check(f'{P} atributo: rótulo e total no centro', p['rot'] == 'FOR' and p['total'] == str(3 + FOR), str(p))
         check(f'{P} atributo: mínimo e máximo', p['min'] == str(1 + FOR) and p['max'] == str(4 + FOR), str(p))
         check(f'{P} atributo: dado e bônus detalhados', p['lados'] == '4' and any('1d4' in l and '3' in l for l in p['lin'])
               and any('FOR' in l and str(FOR) in l for l in p['lin']), str(p['lin']))
+        ic = ev("""(() => { const d = document.querySelector('#dado-pop .dp-dado svg'); return { vb: d.getAttribute('viewBox'),
+            d: d.querySelector('path').getAttribute('d').slice(0, 9), op: +getComputedStyle(d).opacity }; })()""")
+        check(f'{P} desenho do dado = d20.svg do autor', ic['vb'] == '0 0 512 512' and ic['d'] == 'M248 20.3', str(ic))
+        check(f'{P} parado: d20 vira marca d\'água atrás do total', ic['op'] < 0.3, str(ic))
         check(f'{P} total igual ao da barra da ficha', pg.inner_text('#ficha-rolagem .fc-roll-n strong') == p['total'])
         box = ev("""(() => { const r = document.querySelector('#dado-pop .dp-cartao').getBoundingClientRect();
             return [r.left + r.width / 2, r.top + r.height / 2, innerWidth, innerHeight]; })()""")
@@ -114,7 +121,7 @@ with sync_playwright() as pw:
               and 'Iniciativa' in p['rot'], str(p))
         esc()
         atk = ev('atkCombate().val + calcEquipBonuses().ataque')
-        dado(3); clk('[data-c=sel][data-v=ataque]'); clk('[data-c=exec]'); pronto(); p = pop()
+        dado(3); clk('[data-c=abrirHab][data-v=ataque]'); clk('[data-c=usarHab]'); pronto(); p = pop()
         check(f'{P} ataque: total, mínimo e máximo', p['total'] == str(3 + atk) and p['min'] == str(1 + atk) and p['max'] == str(4 + atk), str(p))
         check(f'{P} ataque: total igual ao do combate', ev('turnoState.res.numero') == p['total'])
         esc()
@@ -125,7 +132,7 @@ with sync_playwright() as pw:
         esc()
         # habilidade com efeito no alvo: duração entra como linha extra do mesmo popup
         novo('barbaro'); pg.click('#btn-entrar-combate'); pg.wait_for_timeout(80)
-        dado(3); clk('[data-c=sel][data-v=barbaro_investida_brutal]'); clk('[data-c=exec]'); esc()
+        dado(3); clk('[data-c=abrirHab][data-v=barbaro_investida_brutal]'); clk('[data-c=usarHab]'); esc()
         dado(2); clk('[data-c=acertou]'); pronto(); p = pop()
         check(f'{P} habilidade: duração do efeito como linha extra', 'Dano' in p['rot']
               and any('Lentidão' in x and '1d4' in x and '2' in x for x in p['extra']), str(p))
@@ -142,7 +149,7 @@ with sync_playwright() as pw:
 
         # ── Criação: dado do interlúdio ──
         ev("localStorage.clear()"); pg.goto(OUT.as_uri()); pg.wait_for_timeout(200)
-        ev("""(() => { Object.assign(wzSel, { nome: 'Teste', rId: 'elfo', hId: 'sabio', idadeId: 'idoso', assocId: 'merc', etapa: 2, historia: true });
+        ev("""(() => { Object.assign(wzSel, { nome: 'Teste', rId: 'elfo', hId: 'sabio', idadeId: 'idoso', assocId: 'merc', etapa: 1, historia: true });
             renderCriacao(); })()""")
         pg.wait_for_timeout(60)
         dado(2); clk('[data-cr=rolar][data-d=FOR]'); pronto(); p = pop()

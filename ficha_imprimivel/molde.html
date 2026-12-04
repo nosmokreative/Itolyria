@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="gerador" content="<!--@VERSAO-->">
+<title>Sistema D4 — Ficha para imprimir</title>
+<meta name="description" content="Ficha de personagem do Sistema D4 em A4 retrato, duas páginas, para preencher à mão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+/* Ficha imprimível (P2 passo 14). Blocos, rótulos e ordem da ficha v4; tons de impressão.
+   Fontes = as da v4 (estilo final é o passo 31, do autor). Tudo em mm: A4 retrato, 2 páginas. */
+@page { size: A4; margin: 10mm; }
+:root {
+  --papel: #FFFFFF;
+  --sup2: #F2F2F2;          /* caixas internas (v4: --sup2) em cinza */
+  --tinta: #111111;
+  --tinta-suave: #555555;
+  --linha: #BDBDBD;
+  --linha-forte: #6E6E6E;
+  --linha-fraca: #DDDDDD;
+  --f-titulo: 'Tenor Sans', Optima, 'Segoe UI', sans-serif;
+  --f-ui: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --f-num: 'Cormorant Garamond', Georgia, serif;
+  --r: 3mm;                 /* cantos dos cartões (v4: --r-card) em escala de papel */
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #E6E6E6; color: var(--tinta); font: 400 8.6pt/1.3 var(--f-ui);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pagina { width: 210mm; height: 297mm; padding: 10mm; margin: 8mm auto; background: var(--papel);
+  display: flex; flex-direction: column; gap: 3mm; overflow: hidden; break-after: page; page-break-after: always; }
+.pagina:last-child { break-after: auto; page-break-after: auto; }
+@media print {
+  html, body { background: #fff; }
+  .pagina { width: 190mm; height: 277mm; padding: 0; margin: 0; }
+}
+h1, h2, h3 { margin: 0; font-weight: 400; }
+p { margin: 0; }
+.cam-f { fill: currentColor; }
+
+/* Título de seção (v4: .sec-tit, losango + versalete espaçado) */
+.sec-tit { display: flex; align-items: center; gap: 2.2mm; font: 400 8pt/1 var(--f-titulo); letter-spacing: .24em;
+  text-transform: uppercase; color: var(--tinta-suave); margin-bottom: 1.8mm; }
+.sec-tit i { margin-left: .4mm; width: 1.6mm; height: 1.6mm; transform: rotate(45deg); border: .25mm solid var(--tinta); flex: none; }
+.sec-tit small { letter-spacing: .04em; text-transform: none; font: 500 7pt/1 var(--f-ui); margin-left: auto; }
+.nota { font-size: 6.8pt; color: var(--tinta-suave); margin-top: 1.4mm; }
+.cartao { border: .3mm solid var(--linha); border-radius: var(--r); background: var(--papel); }
+.rot { display: block; font: 800 6.2pt/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); }
+.campo { border-bottom: .25mm solid var(--linha-forte); min-height: 7mm; }
+.caixa { display: inline-block; width: 3.4mm; height: 3.4mm; border: .3mm solid var(--linha-forte); border-radius: .6mm; flex: none; }
+.bola { display: inline-block; width: 4.6mm; height: 4.6mm; border: .3mm solid var(--linha-forte); border-radius: 50%; flex: none; }
+
+/* ── Página 1 ── */
+.p-topo { display: flex; justify-content: space-between; align-items: baseline; font: 400 7pt/1 var(--f-titulo);
+  letter-spacing: .24em; text-transform: uppercase; color: var(--tinta-suave); }
+.perfil { padding: 3.2mm 4mm 3.6mm; display: grid; gap: 2.6mm; }
+.cab { display: grid; grid-template-columns: 14mm 1fr 52mm 18mm; gap: 3mm; align-items: end; }
+.selo { width: 14mm; height: 14mm; border-radius: 50%; border: .3mm solid var(--linha-forte); box-shadow: inset 0 0 0 1mm #fff, inset 0 0 0 1.25mm var(--linha); }
+.cab .campo { min-height: 9mm; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: .8mm; }
+.cab .nome { min-height: 12mm; }
+.cab .nome .rot { margin-bottom: auto; }
+.ids { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+.id { background: var(--sup2); border-radius: 2mm; padding: 1.6mm 2.2mm 0; min-height: 11.5mm; display: flex; flex-direction: column; }
+.id .rot { margin-bottom: auto; }
+
+.vital { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.4mm; }
+.v { background: var(--sup2); border-radius: var(--r); padding: 2mm 2.4mm 1.8mm; min-height: 22mm; display: flex; flex-direction: column; }
+.v .rot { margin-top: auto; text-align: center; letter-spacing: .06em; }
+.v-n { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2mm; font: 600 16pt/1 var(--f-num); color: var(--linha-forte); }
+.v-n .esp { width: 13mm; height: 9mm; border-bottom: .25mm solid var(--linha-forte); }
+.v-vida { border-bottom: .9mm solid var(--tinta); }
+.v .sub { font: 500 6.4pt/1 var(--f-ui); color: var(--tinta-suave); text-align: center; margin-top: .8mm; }
+.v .sub .esp-p { display: inline-block; width: 8mm; border-bottom: .25mm solid var(--linha-forte); }
+
+.attrs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4mm; }
+.attr { border: .3mm solid var(--linha); border-radius: var(--r); padding: 1.8mm 2mm; min-height: 22mm; display: flex; flex-direction: column; align-items: center; }
+.attr .rot { letter-spacing: .14em; font-size: 6.8pt; }
+.attr .esp { flex: 1; width: 11mm; border-bottom: .25mm solid var(--linha-forte); margin: 1mm 0 1.6mm; }
+.attr .tag { display: flex; align-items: center; gap: 1.2mm; font: 800 5.8pt/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); }
+.attr .tag .caixa { width: 2.8mm; height: 2.8mm; }
+
+.pers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 2.4mm; }
+.per { border: .3mm solid var(--linha); border-radius: 2mm; min-height: 10.4mm; padding: 0 2.6mm; display: grid; grid-template-columns: 1fr auto 12mm; align-items: center; gap: 2mm; }
+.per b { font-weight: 600; font-size: 8.8pt; }
+.per small { font: 500 6.4pt/1 var(--f-ui); color: var(--tinta-suave); letter-spacing: .04em; }
+.per .val { display: flex; align-items: flex-end; height: 6.4mm; border-bottom: .25mm solid var(--linha-forte); font: 600 11pt/1 var(--f-num); color: var(--linha-forte); }
+
+.efeitos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; flex: 1; min-height: 0; }
+.ef-col { display: flex; flex-direction: column; gap: 3mm; }
+.ef-grupo { border: .3mm solid var(--linha); border-radius: var(--r); padding: 2.4mm 2.6mm 1.6mm; }
+.ef-grupo h3 { font: 800 6.4pt/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-suave); display: flex; margin-bottom: 1.4mm; }
+.ef-grupo h3 span { margin-left: auto; letter-spacing: .04em; font-weight: 600; text-transform: none; }
+.ef { display: grid; grid-template-columns: 3.4mm 1fr 10mm; gap: 1.8mm; align-items: center; min-height: 6.7mm; border-top: .2mm solid var(--linha-fraca); }
+.ef:first-of-type { border-top: 0; }
+.ef .esp { height: 4.2mm; border-bottom: .25mm solid var(--linha); }
+.morte { border: .5mm solid var(--tinta); border-radius: var(--r); padding: 2.4mm 2.6mm 2.2mm; }
+.morte h3 { font: 800 6.4pt/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2mm; }
+.morte-l { display: flex; align-items: center; gap: 1.6mm; margin-bottom: 1.6mm; font-weight: 600; }
+.morte-l span:first-child { width: 15mm; }
+
+/* ── Página 2 ── */
+.p2-topo { display: grid; grid-template-columns: 1fr 52mm; gap: 4mm; align-items: end; }
+.p2-topo .campo { min-height: 7mm; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: .6mm; }
+
+.caminhos { display: grid; grid-template-columns: 1fr 52mm; gap: 3mm; }
+.cam-bloco { display: grid; grid-template-columns: 74mm 1fr; gap: 2.4mm; }
+.vinculo { border: .6mm solid var(--tinta); border-radius: var(--r); padding: 2.4mm 2.8mm; display: flex; flex-direction: column; gap: 2mm; }
+.vinculo .rot { color: var(--tinta); }
+.vinculo .campo { min-height: 6.6mm; }
+.marca .campo + .campo { margin-top: .4mm; }
+.demais { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; align-content: start; }
+.dem { border: .3mm solid var(--linha); border-radius: 2mm; padding: 1.4mm 2.2mm 0; min-height: 11.6mm; display: flex; flex-direction: column; }
+.dem .rot { margin-bottom: auto; }
+.ref { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6mm; margin-top: .4mm; }
+.ref > span { display: flex; align-items: center; gap: 1.2mm; font: 600 6.8pt/1.1 var(--f-ui); color: var(--tinta-suave); }
+.ref svg { width: 6mm; height: 6mm; flex: none; color: #4A4A4A; }
+.ref small { display: block; font-weight: 500; font-size: 6pt; }
+.pontos { border: .3mm solid var(--linha); border-radius: var(--r); padding: 2.4mm 2.8mm; display: flex; flex-direction: column; gap: 2mm; }
+.orbes { display: grid; grid-template-columns: repeat(6, 4.6mm); gap: 2mm 2.6mm; }
+.pontos .nota { margin-top: auto; }
+
+.habs { width: 100%; border-collapse: separate; border-spacing: 0; border: .3mm solid var(--linha); border-radius: var(--r); overflow: hidden; table-layout: fixed; }
+.habs th { font: 800 6.2pt/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-suave); text-align: left;
+  padding: 2mm 2.2mm 1.6mm; background: var(--sup2); }
+.habs td { height: 8.5mm; border-top: .25mm solid var(--linha); padding: 0 2.2mm; }
+.habs td + td, .habs th + th { border-left: .2mm solid var(--linha-fraca); }
+.habs .n { width: 6mm; padding: 0; text-align: center; font: 600 8pt/1 var(--f-num); color: var(--tinta-suave); }
+.habs .c-nome { width: 44mm; } .habs .c-cam { width: 24mm; } .habs .c-rec { width: 19mm; }
+.habs .raca td { height: 7.6mm; }
+.habs .raca .n { font: 800 5.6pt/1 var(--f-ui); letter-spacing: .08em; }
+.habs tr.div td { border-top: .5mm solid var(--linha-forte); }
+
+.base { display: grid; grid-template-columns: 1fr 62mm; gap: 3mm; flex: 1; min-height: 0; }
+.itens { border: .3mm solid var(--linha); border-radius: var(--r); padding: 2.4mm 2.8mm; display: flex; flex-direction: column; }
+.resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; margin-bottom: 2mm; }
+.resumo .id { min-height: 8mm; }
+.slots { display: flex; align-items: center; gap: 1mm; margin-bottom: 2.2mm; }
+.slots .rot { margin-right: 1.4mm; }
+.slots .caixa { width: 4mm; height: 4mm; }
+.lista-itens { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.lista-itens th { font: 800 6pt/1 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-suave); text-align: left; padding: 0 1.6mm 1.2mm; }
+.lista-itens td { height: 7.4mm; border-top: .25mm solid var(--linha); padding: 0 1.6mm; }
+.lista-itens td + td { border-left: .2mm solid var(--linha-fraca); }
+.lado { display: flex; flex-direction: column; gap: 3mm; }
+.moedas { border: .3mm solid var(--linha); border-radius: var(--r); padding: 2.4mm 2.8mm; display: flex; align-items: flex-end; gap: 3mm; min-height: 15mm; }
+.moedas .campo { flex: 1; min-height: 8mm; }
+.notas { border: .3mm solid var(--linha); border-radius: var(--r); padding: 2.4mm 2.8mm; flex: 1;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6.75mm, var(--linha) 6.75mm, var(--linha) 7mm);
+  background-origin: content-box; background-clip: content-box; background-position: 0 4.6mm; }
+.notas .sec-tit { background: var(--papel); }
+</style>
+</head>
+<body>
+<!--@SPRITES-->
+
+<!-- ══════════ PÁGINA 1 — Ficha ══════════ -->
+<section class="pagina" aria-label="Página 1: ficha">
+  <div class="p-topo"><span>Sistema D4 · Ficha de personagem</span><span>1 / 2</span></div>
+
+  <!-- Perfil (v4: cabeçalho + Identidade) -->
+  <section class="cartao perfil" aria-label="Perfil">
+    <div class="cab">
+      <div class="selo" aria-hidden="true"></div>
+      <div class="campo nome"><span class="rot">Nome</span></div>
+      <div class="campo"><span class="rot">Jogador</span></div>
+      <div class="campo"><span class="rot">Nível</span></div>
+    </div>
+    <div class="ids">
+      <div class="id"><span class="rot">Raça</span></div>
+      <div class="id"><span class="rot">Ofício</span></div>
+      <div class="id"><span class="rot">Origem</span></div>
+      <div class="id"><span class="rot">Fase</span></div>
+      <div class="id"><span class="rot">Lealdade</span></div>
+    </div>
+  </section>
+
+  <!-- Vitais (v4: Vida, Ataque, Vontade, Defesa) -->
+  <section class="vital" aria-label="Vitais">
+    <div class="v v-vida"><div class="v-n"><span class="esp"></span>/<span class="esp"></span></div><span class="rot">Vida <span style="letter-spacing:.04em;text-transform:none;font-weight:600">(atual / máx.)</span></span></div>
+    <div class="v"><div class="v-n"><span class="esp"></span></div><span class="rot">Ataque</span><span class="sub">com <span class="esp-p"></span></span></div>
+    <div class="v"><div class="v-n"><span class="esp"></span></div><span class="rot">Vontade</span><span class="sub">1d4 + VONT</span></div>
+    <div class="v"><div class="v-n"><span class="esp"></span></div><span class="rot">Defesa</span><span class="sub">&nbsp;</span></div>
+  </section>
+
+  <!-- Atributos -->
+  <section aria-label="Atributos">
+    <div class="attrs">
+      <div class="attr"><span class="rot">FOR</span><span class="esp"></span><span class="tag"><span class="caixa"></span>Ataque</span></div>
+      <div class="attr"><span class="rot">VIG</span><span class="esp"></span><span class="tag"><span class="caixa"></span>Ataque</span></div>
+      <div class="attr"><span class="rot">AGI</span><span class="esp"></span><span class="tag"><span class="caixa"></span>Ataque</span></div>
+      <div class="attr"><span class="rot">INT</span><span class="esp"></span><span class="tag"><span class="caixa"></span>Ataque</span></div>
+      <div class="attr"><span class="rot">VONT</span><span class="esp"></span><span class="tag"><span class="caixa"></span>Ataque</span></div>
+    </div>
+  </section>
+
+  <!-- Perícias (ordem da tabela de perícias; valor = média dos dois atributos, para baixo) -->
+  <section aria-label="Perícias">
+    <h2 class="sec-tit"><i></i>Perícias<small>valor = (atributo + atributo) ÷ 2, para baixo</small></h2>
+    <div class="pers">
+      <div class="per"><b>Atletismo</b><small>FOR · VIG</small><span class="val">+</span></div>
+      <div class="per"><b>Acrobacia</b><small>FOR · AGI</small><span class="val">+</span></div>
+      <div class="per"><b>Tática</b><small>FOR · INT</small><span class="val">+</span></div>
+      <div class="per"><b>Bravura</b><small>FOR · VONT</small><span class="val">+</span></div>
+      <div class="per"><b>Sobrevivência</b><small>VIG · AGI</small><span class="val">+</span></div>
+      <div class="per"><b>Medicina</b><small>VIG · INT</small><span class="val">+</span></div>
+      <div class="per"><b>Liderança</b><small>VIG · VONT</small><span class="val">+</span></div>
+      <div class="per"><b>Percepção</b><small>AGI · INT</small><span class="val">+</span></div>
+      <div class="per"><b>Furtividade</b><small>AGI · VONT</small><span class="val">+</span></div>
+      <div class="per"><b>Arcanismo</b><small>INT · VONT</small><span class="val">+</span></div>
+    </div>
+    <p class="nota">Perícia rola 1d8 + o valor. Só fora de combate. Atributos rolam 1d4 + o valor.</p>
+  </section>
+
+  <!-- Efeitos em você (grupos do combate da v4) + teste de morte -->
+  <section aria-label="Efeitos em você" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <h2 class="sec-tit"><i></i>Efeitos em você<small>marque o que está ativo; ao lado, valor ou rodada em que acaba</small></h2>
+    <div class="efeitos">
+      <div class="ef-col">
+        <div class="ef-grupo"><h3>Condições<span>valor/fim</span></h3>
+          <div class="ef"><span class="caixa"></span>Enraizado<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Exausto<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Surpreso<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Bloqueado<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Envenenado<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Queimando<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Cego<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Caído<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Agarrado<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Invisível<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Inconsciente<span class="esp"></span></div>
+        </div>
+      </div>
+      <div class="ef-col">
+        <div class="ef-grupo"><h3>Penalidades<span>valor/fim</span></h3>
+          <div class="ef"><span class="caixa"></span>Amedrontado<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Lentidão<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Enfraquecido<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Desorientado<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Vulnerável<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Marcado<span class="esp"></span></div>
+        </div>
+        <div class="morte" aria-label="Teste de morte">
+          <h3>Teste de morte</h3>
+          <div class="morte-l"><span>Sucessos</span><span class="bola"></span><span class="bola"></span></div>
+          <div class="morte-l"><span>Falhas</span><span class="bola"></span><span class="bola"></span></div>
+          <p class="nota">1d4: 1–2 falha, 3 sucesso, 4 revive. Dois sucessos levantam; duas falhas matam. Ser atingido caído conta uma falha.</p>
+        </div>
+      </div>
+      <div class="ef-col">
+        <div class="ef-grupo"><h3>Bônus<span>valor/fim</span></h3>
+          <div class="ef"><span class="caixa"></span>Bônus de Ataque<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Bônus de Dano<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Bônus de FOR<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Bônus de Teste<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Bônus de Defesa<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Redução de Dano<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Absorção Total<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Regeneração<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Reação de Espera<span class="esp"></span></div>
+          <div class="ef"><span class="caixa"></span>Ataque Extra<span class="esp"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ══════════ PÁGINA 2 — Caminhos, habilidades, itens, notas ══════════ -->
+<section class="pagina" aria-label="Página 2: caminhos, habilidades e itens">
+  <div class="p-topo"><span>Sistema D4 · Caminhos, habilidades e itens</span><span>2 / 2</span></div>
+  <div class="p2-topo">
+    <div class="campo"><span class="rot">Nome</span></div>
+    <div class="campo"><span class="rot">Jogador</span></div>
+  </div>
+
+  <!-- Caminhos -->
+  <section aria-label="Caminhos">
+    <h2 class="sec-tit"><i></i>Caminhos<small>liberados por nível: 1–2 → 2 · 3 → 3 · 4 → 4 · 5 → 5</small></h2>
+    <div class="caminhos">
+      <div class="cam-bloco">
+        <div class="vinculo">
+          <div class="campo"><span class="rot">Caminho de vínculo</span></div>
+          <div class="marca"><span class="rot">Marca no corpo</span><div class="campo"></div><div class="campo"></div></div>
+        </div>
+        <div class="demais">
+          <div class="dem"><span class="rot">2º caminho</span></div>
+          <div class="dem"><span class="rot">3º caminho</span></div>
+          <div class="dem"><span class="rot">4º caminho</span></div>
+          <div class="dem"><span class="rot">5º caminho</span></div>
+        </div>
+        <div class="ref" aria-label="Os cinco caminhos">
+          <span><svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-chama"/></svg><span>Chama<small>amplificar</small></span></span>
+          <span><svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-mares"/></svg><span>Marés<small>controlar posição</small></span></span>
+          <span><svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-raiz"/></svg><span>Raiz<small>sustentar</small></span></span>
+          <span><svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-sopro"/></svg><span>Sopro<small>desestabilizar</small></span></span>
+          <span><svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#cam-veu"/></svg><span>Véu<small>inverter</small></span></span>
+        </div>
+      </div>
+      <div class="pontos" aria-label="Pontos de caminho">
+        <span class="rot">Pontos de caminho</span>
+        <div class="orbes">
+          <span class="bola"></span><span class="bola"></span><span class="bola"></span><span class="bola"></span><span class="bola"></span><span class="bola"></span>
+          <span class="bola"></span><span class="bola"></span><span class="bola"></span><span class="bola"></span><span class="bola"></span><span class="bola"></span>
+        </div>
+        <p class="nota">Um ponto por habilidade escolhida. Nível 1: 4 · 2: 6 · 3: 8 · 4: 10 · 5: 12. Troca livre fora de combate; em combate, a escolha trava.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Habilidades (12 = máximo de pontos de caminho) + Da raça -->
+  <section aria-label="Habilidades">
+    <h2 class="sec-tit"><i></i>Habilidades</h2>
+    <table class="habs">
+      <thead><tr><th class="n"></th><th class="c-nome">Nome</th><th class="c-cam">Caminho</th><th>Efeito</th><th class="c-rec">Recarga</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">2</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">3</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">4</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">5</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">6</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">7</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">8</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">9</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">10</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">11</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="n">12</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="raca div"><td class="n">RAÇA</td><td></td><td class="suave" style="color:var(--tinta-suave);font-size:7pt">Da raça</td><td></td><td></td></tr>
+        <tr class="raca"><td class="n">RAÇA</td><td></td><td class="suave" style="color:var(--tinta-suave);font-size:7pt">Da raça</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Itens + Moedas + Notas -->
+  <div class="base">
+    <section class="itens" aria-label="Itens">
+      <h2 class="sec-tit"><i></i>Itens</h2>
+      <div class="resumo" aria-label="Equipado">
+        <div class="id"><span class="rot">Dano</span></div>
+        <div class="id"><span class="rot">Defesa</span></div>
+        <div class="id"><span class="rot">Vida</span></div>
+        <div class="id"><span class="rot">Ataque</span></div>
+      </div>
+      <div class="slots" aria-label="Slots"><span class="rot">Slots</span>
+        <span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span>
+        <span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span>
+        <span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span><span class="caixa"></span>
+        <span class="nota" style="margin:0 0 0 1.6mm">total = FOR × 3</span></div>
+      <table class="lista-itens">
+        <thead><tr><th style="width:38mm">Item</th><th style="width:18mm">Tipo</th><th>Bônus</th><th style="width:10mm">Slots</th><th style="width:16mm">Req. FOR</th></tr></thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Sem a FOR exigida, o item ocupa os slots e não dá bônus. Consumível cura 1d4 + VIG.</p>
+    </section>
+    <div class="lado">
+      <section class="moedas" aria-label="Moedas"><span class="rot" style="margin-bottom:1mm">Moedas</span><div class="campo"></div></section>
+      <section class="notas" aria-label="Notas"><h2 class="sec-tit"><i></i>Notas</h2></section>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,158 @@
+OK    montar_ficha.py roda — ficha_d4_v4.html: 4955 linhas, 1857 KB, selo 7c109821d7
+OK    sintaxe JS
+OK    validar_ficha.py 0 falhas — 0 falha(s).
+OK    390px: layout da criação — estreito
+OK    390px: criação: prévia no rodapé — {'x': 0, 'y': 709.8125, 'w': 390, 'h': 134.1875}
+OK    390px: toque mínimo 44px (criação) — []
+OK    390px: sem rolagem horizontal (criação) — [390, 390]
+OK    390px: criou
+OK    390px: layout da ficha — estreito
+OK    390px: ficha: navegação inferior
+OK    390px: folha sobe do rodapé — {'x': 0, 'y': 459.453125, 'w': 390, 'h': 384.546875}
+OK    390px: toque mínimo 44px (ficha) — []
+OK    390px: sem rolagem horizontal (ficha) — [390, 390]
+OK    390px: layout do combate — estreito
+OK    390px: tela ativa = combate
+OK    390px: uma coluna: ficha oculta, registro em botão
+OK    390px: ordem do protótipo no celular — ['cb-perfil', 'cb-vital', 'cb-acoes', 'cb-habs', 'cb-mochila', 'cb-box']
+OK    390px: toque mínimo 44px (combate) — []
+OK    390px: sem rolagem horizontal (combate) — [390, 390]
+OK    390px: sair do combate volta ao layout da ficha — estreito
+OK    390px: console limpo — []
+OK    800px: layout da criação — estreito
+OK    800px: criação: prévia no rodapé — {'x': 0, 'y': 865.8125, 'w': 800, 'h': 134.1875}
+OK    800px: ofícios em 3 colunas
+OK    800px: toque mínimo 44px (criação) — []
+OK    800px: sem rolagem horizontal (criação) — [800, 800]
+OK    800px: criou
+OK    800px: layout da ficha — estreito
+OK    800px: ficha: navegação inferior
+OK    800px: perícias em 3 colunas
+OK    800px: folha vira janela central — {'x': 140, 'y': 325.90625, 'w': 520, 'h': 348.1875}
+OK    800px: toque mínimo 44px (ficha) — []
+OK    800px: sem rolagem horizontal (ficha) — [800, 800]
+OK    800px: layout do combate — estreito
+OK    800px: tela ativa = combate
+OK    800px: uma coluna: ficha oculta, registro em botão
+OK    800px: ordem do protótipo no celular — ['cb-perfil', 'cb-vital', 'cb-acoes', 'cb-habs', 'cb-mochila', 'cb-box']
+OK    800px: toque mínimo 44px (combate) — []
+OK    800px: sem rolagem horizontal (combate) — [800, 800]
+OK    800px: sair do combate volta ao layout da ficha — estreito
+OK    800px: console limpo — []
+OK    1024px: layout da criação — largo
+OK    1024px: criação: escolhas ≤ 640px — 640
+OK    1024px: criação: prévia à direita — {'x': 702, 'y': 169, 'w': 300, 'h': 277.1875}
+OK    1024px: toque mínimo 44px (criação) — []
+OK    1024px: sem rolagem horizontal (criação) — [1024, 1024]
+OK    1024px: criou
+OK    1024px: layout da ficha — ficha2
+OK    1024px: ficha: coluna esquerda ~420px — 420
+OK    1024px: ficha: lado direito com abas
+OK    1024px: ficha: sem navegação inferior
+OK    1024px: ficha: perícias à esquerda, habilidades à direita
+OK    1024px: aba Itens à direita, Ficha fica
+OK    1024px: notas salvas pelo lado
+OK    1024px: folha vira janela central — {'x': 252, 'y': 209.90625, 'w': 520, 'h': 348.1875}
+OK    1024px: toque mínimo 44px (ficha) — []
+OK    1024px: sem rolagem horizontal (ficha) — [1024, 1024]
+OK    1024px: layout do combate — duplo
+OK    1024px: tela ativa = combate
+OK    1024px: ficha ~420px à esquerda do combate — {'x': 0, 'y': 0, 'w': 420, 'h': 768} {'x': 420, 'y': 0, 'w': 604, 'h': 768}
+OK    1024px: combate em foco, ficha esmaecida
+OK    1024px: ficha ao lado sem faixa vital nem botão de combate
+OK    1024px: E12: combate em uma coluna, Vida em cima — {'x': 444, 'y': 381.171875, 'w': 556, 'h': 702.765625} {'x': 444, 'y': 98.78125, 'w': 556, 'h': 258.390625}
+OK    1024px: E12: nada estoura no combate — 0
+OK    1024px: rodapé só na coluna do combate — {'x': 420, 'y': 698, 'w': 604, 'h': 70}
+OK    1024px: clique na ficha: ficha em foco
+OK    1024px: abas da ficha ao lado do combate
+OK    1024px: poção da ficha atualiza vida do combate — 5 5
+OK    1024px: clique no combate: combate em foco
+OK    1024px: folha de condição abre
+OK    1024px: toque mínimo 44px (combate) — []
+OK    1024px: sem rolagem horizontal (combate) — [1024, 1024]
+OK    1024px: R rola (iniciativa no turno 1)
+OK    1024px: Enter confirma (ataque, no popup)
+OK    1024px: E encerra o turno
+OK    1024px: atalho não age com folha aberta
+OK    1024px: sair do combate volta ao layout da ficha — ficha2
+OK    1024px: console limpo — []
+OK    1440px: layout da criação — largo
+OK    1440px: criação: escolhas ≤ 640px — 640
+OK    1440px: criação: prévia à direita — {'x': 910, 'y': 169, 'w': 300, 'h': 277.1875}
+OK    1440px: toque mínimo 44px (criação) — []
+OK    1440px: sem rolagem horizontal (criação) — [1440, 1440]
+OK    1440px: criou
+OK    1440px: layout da ficha — ficha2
+OK    1440px: ficha: coluna esquerda ~420px — 420
+OK    1440px: ficha: lado direito com abas
+OK    1440px: ficha: sem navegação inferior
+OK    1440px: ficha: perícias à esquerda, habilidades à direita
+OK    1440px: aba Itens à direita, Ficha fica
+OK    1440px: notas salvas pelo lado
+OK    1440px: conteúdo centrado, máx. 1360px — {'x': 40, 'y': 0, 'w': 1360, 'h': 977.484375}
+OK    1440px: folha vira janela central — {'x': 460, 'y': 275.90625, 'w': 520, 'h': 348.1875}
+OK    1440px: toque mínimo 44px (ficha) — []
+OK    1440px: sem rolagem horizontal (ficha) — [1440, 1440]
+OK    1440px: layout do combate — duplo
+OK    1440px: tela ativa = combate
+OK    1440px: ficha ~420px à esquerda do combate — {'x': 40, 'y': 0, 'w': 420, 'h': 900} {'x': 460, 'y': 0, 'w': 940, 'h': 900}
+OK    1440px: combate em foco, ficha esmaecida
+OK    1440px: ficha ao lado sem faixa vital nem botão de combate
+OK    1440px: combate: centro e lateral — {'x': 484, 'y': 98.78125, 'w': 488, 'h': 702.765625} {'x': 996, 'y': 98.78125, 'w': 380, 'h': 317.984375}
+OK    1440px: E12: nada estoura no combate — 0
+OK    1440px: rodapé só na coluna do combate — {'x': 460, 'y': 830, 'w': 940, 'h': 70}
+OK    1440px: clique na ficha: ficha em foco
+OK    1440px: abas da ficha ao lado do combate
+OK    1440px: poção da ficha atualiza vida do combate — 5 5
+OK    1440px: clique no combate: combate em foco
+OK    1440px: folha de condição abre
+OK    1440px: toque mínimo 44px (combate) — []
+OK    1440px: sem rolagem horizontal (combate) — [1440, 1440]
+OK    1440px: R rola (iniciativa no turno 1)
+OK    1440px: Enter confirma (ataque, no popup)
+OK    1440px: E encerra o turno
+OK    1440px: atalho não age com folha aberta
+OK    1440px: sair do combate volta ao layout da ficha — ficha2
+OK    1440px: encolher para 800 sai do duplo
+OK    1440px: voltar a 1440 retoma o duplo
+OK    1440px: console limpo — []
+OK    1920px: layout da criação — largo
+OK    1920px: criação: escolhas ≤ 640px — 640
+OK    1920px: criação: prévia à direita — {'x': 1150, 'y': 169, 'w': 300, 'h': 277.1875}
+OK    1920px: toque mínimo 44px (criação) — []
+OK    1920px: sem rolagem horizontal (criação) — [1920, 1920]
+OK    1920px: criou
+OK    1920px: layout da ficha — ficha2
+OK    1920px: ficha: coluna esquerda ~420px — 420
+OK    1920px: ficha: lado direito com abas
+OK    1920px: ficha: sem navegação inferior
+OK    1920px: ficha: perícias à esquerda, habilidades à direita
+OK    1920px: aba Itens à direita, Ficha fica
+OK    1920px: notas salvas pelo lado
+OK    1920px: conteúdo centrado, máx. 1360px — {'x': 280, 'y': 0, 'w': 1360, 'h': 1080}
+OK    1920px: folha vira janela central — {'x': 700, 'y': 365.90625, 'w': 520, 'h': 348.1875}
+OK    1920px: toque mínimo 44px (ficha) — []
+OK    1920px: sem rolagem horizontal (ficha) — [1920, 1920]
+OK    1920px: layout do combate — duplo
+OK    1920px: tela ativa = combate
+OK    1920px: ficha ~420px à esquerda do combate — {'x': 280, 'y': 0, 'w': 420, 'h': 1080} {'x': 700, 'y': 0, 'w': 940, 'h': 1080}
+OK    1920px: combate em foco, ficha esmaecida
+OK    1920px: ficha ao lado sem faixa vital nem botão de combate
+OK    1920px: combate: centro e lateral — {'x': 724, 'y': 98.78125, 'w': 488, 'h': 702.765625} {'x': 1236, 'y': 98.78125, 'w': 380, 'h': 317.984375}
+OK    1920px: E12: nada estoura no combate — 0
+OK    1920px: rodapé só na coluna do combate — {'x': 700, 'y': 1010, 'w': 940, 'h': 70}
+OK    1920px: clique na ficha: ficha em foco
+OK    1920px: abas da ficha ao lado do combate
+OK    1920px: poção da ficha atualiza vida do combate — 5 5
+OK    1920px: clique no combate: combate em foco
+OK    1920px: folha de condição abre
+OK    1920px: toque mínimo 44px (combate) — []
+OK    1920px: sem rolagem horizontal (combate) — [1920, 1920]
+OK    1920px: R rola (iniciativa no turno 1)
+OK    1920px: Enter confirma (ataque, no popup)
+OK    1920px: E encerra o turno
+OK    1920px: atalho não age com folha aberta
+OK    1920px: sair do combate volta ao layout da ficha — ficha2
+OK    1920px: console limpo — []
+
+0 falha(s).
