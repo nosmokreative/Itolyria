@@ -5,7 +5,7 @@ Criação, ficha e combate. Roda offline no navegador; salva no `localStorage`.
 
 **Versão:** V2.01 (03/12/2026) · versão anterior preservada na tag `v1-fase11`.
 
-**Base:** fase 11, etapa E18 · Compêndio seguido: **v1.15** (D63–D85) · suíte com 0 falhas (13/11/2026).
+**Base:** design v4, etapa E23 + D92 · Compêndio seguido: **v1.19** (D63–D92) · suíte com 16 testes, 0 falhas (18/11/2026).
 
 | Criação | Ficha | Combate | Dado |
 |---|---|---|---|
