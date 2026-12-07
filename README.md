@@ -11,6 +11,12 @@ Criação, ficha e combate. Roda offline no navegador; salva no `localStorage`.
 |---|---|---|---|
 | ![](docs/img/criacao.png) | ![](docs/img/ficha.png) | ![](docs/img/combate.png) | ![](docs/img/dado.png) |
 
+### Mobile
+
+| Criação | Ficha | Combate | Dado |
+|---|---|---|---|
+| ![](docs/img/criacao_mobile.png) | ![](docs/img/ficha_mobile.png) | ![](docs/img/combate_mobile.png) | ![](docs/img/dado_mobile.png) |
+
 ## Usar
 
 Abrir no navegador. Sem instalação.
