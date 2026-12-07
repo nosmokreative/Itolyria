@@ -11,24 +11,13 @@
 | E16 | criação REG-CRIA-01 |
 | E17 | Mercantes +1 AGI |
 | E18 | popup central de dado |
-
-## Próximo — UX
-
-Criação:
-- [ ] 19. 4 telas agrupadas; nome e foto no topo de toda tela
-- [ ] 20. Valores ocultos até Ofício; rolagens fixas ao voltar
-- [ ] 21. Interlúdios só com rolagens; história ao final com foto
-- [ ] 22. Foto: recorte e zoom
-
-Habilidades:
-- [ ] 23. Mostrar o que cada habilidade faz na criação
-- [ ] 24. Boxes com SVG dos caminhos (HTML ~1,8 MB)
-- [ ] 25. Nome editável + restaurar original
-
-Combate:
-- [ ] 27. Barra de iniciativa editável no topo
-- [ ] 28. Perfil → Ações → Habilidades por caminho → Mochila
-- [ ] 29. Ação livre pode ocupar a principal
+| E19 | criação em 4 telas (Sangue/Raízes/Coração/Ofício); foto recorte+zoom |
+| E20 | excluir personagem |
+| E21 | efeito visível na criação; nome de habilidade editável |
+| E22 | combate redesenhado: iniciativa editável, Perfil → Ações → Habilidades → Mochila |
+| E23 | pentagrama sem caixas |
+| D92 | vínculo/Despertar (caminho escolhido após a criação); dados livres d4/d8 |
+| — | ficha imprimível (`ficha_imprimivel/`) |
 
 ## Bloqueados
 
@@ -37,7 +26,6 @@ Combate:
 
 ## Depois
 
-- [ ] 14. Ficha imprimível (com P3 — Livro)
 - [ ] 15. Playtest onda A
 - [ ] 31. Estilo visual final (Cinzel/Alegreya)
 

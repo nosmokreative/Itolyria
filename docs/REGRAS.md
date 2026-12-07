@@ -1,6 +1,6 @@
 # Regras implementadas
 
-Fonte: Compêndio v1.15 (D63–D85) e decisões do autor. A ficha implementa; não cria regra.
+Fonte: Compêndio v1.19 (D63–D92) e decisões do autor. A ficha implementa; não cria regra.
 
 ## Criação (E16, REG-CRIA-01)
 
@@ -64,3 +64,10 @@ O jogador não vê a Defesa do alvo; o mestre julga e subtrai.
 - Aprimoramento exige a base do próprio caminho; remover base remove seus aprimoramentos.
 - Com fórmula: rola ataque e gasta Ação. Sem fórmula: Ação Livre.
 - Buffs vão para o personagem; debuffs aparecem como aviso ao mestre.
+
+## Vínculo e Despertar (D92)
+
+- Criação termina sem caminhos escolhidos; caminho vem depois, pelo botão Despertar (aba Ficha/Habilidades).
+- 1º caminho = vínculo (`camFixo`), com um traço sugerido (`traco`) que pode ser trocado; os demais caminhos liberam depois.
+- Subir de nível exige ter um caminho; ficha antiga sem vínculo escolhe entre os já liberados.
+- Dados livres (d4/d8) sem bônus além das perícias; alvo de toque 44 px com borda invisível.

@@ -1,4 +1,6 @@
-# Dados (`dados.js`)
+# Dados (`design_v4/src/dados.js`)
+
+Estrutura idêntica à base anterior (`fase11_src/dados.js`, preservada em `v1-fase11`).
 
 | Objeto | Qtde | Chave / campos |
 |---|---|---|

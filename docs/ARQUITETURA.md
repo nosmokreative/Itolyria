@@ -1,14 +1,16 @@
 # Arquitetura
 
+Documenta a ficha atual (`design_v4/src/` → `ficha_d4_v4.html`). A base anterior (`fase11_src/` → `ficha_d4_fase11.html`) segue o mesmo padrão e fica preservada na tag `v1-fase11`.
+
 ## Build
 
-`montar_ficha.py` lê `shell.html` e substitui 3 placeholders (cada um deve ocorrer exatamente 1 vez):
+`design_v4/src/montar_ficha.py` lê `shell.html` e substitui 3 placeholders (cada um deve ocorrer exatamente 1 vez):
 
 | Placeholder | Conteúdo |
 |---|---|
 | `/*@CSS*/` | `estilo.css` |
 | `/*@JS*/` | módulos JS concatenados, na ordem abaixo |
-| `<!--@VERSAO-->` | `fase11 AAAA-MM-DD <sha1[:10]>` em `<meta name="gerador">` |
+| `<!--@VERSAO-->` | `v4 AAAA-MM-DD <sha1[:10]>` em `<meta name="gerador">` |
 
 Ordem dos módulos: `dados.js` → `calculo.js` → `app.js` → `ui-dado.js` → `ui-criacao.js` → `ui-ficha.js` → `ui-combate.js`.
 
@@ -24,8 +26,8 @@ Mesmo conteúdo → mesmo selo (build reproduzível).
 | `app.js` | `montarPersonagem`, `calcAttrsV15`, `bonusRacial`, `nomeCaminho`, salvar/carregar, `irPara`, layout duplo, atalhos, tema. |
 | `ui-dado.js` | Popup de dado: total no centro, mín/máx, linhas de dado e bônus, animação. Só exibe. |
 | `ui-criacao.js` | 4 etapas (Quem é · Origem · Personalidade · Ofício), interlúdios, crônica. |
-| `ui-ficha.js` | Abas Ficha · Habilidades · Itens · Notas; pentagrama; subir de nível; `efeitoRodadas`, `recargaRodadas`. |
-| `ui-combate.js` | `turnoState`, rodadas, ações, condições (`COND_NA_HORA`, `durBase`), queda/morte, desfazer, registro. |
+| `ui-ficha.js` | Abas Ficha · Habilidades · Itens · Notas; pentagrama sem caixas (`htmlPentaCaminhos`); Despertar/vínculo (D92); subir de nível; `efeitoRodadas`, `recargaRodadas`. |
+| `ui-combate.js` | `turnoState`, rodadas, ações, condições (`COND_NA_HORA`, `durBase`), iniciativa editável, consumíveis, queda/morte, desfazer, registro. |
 
 ## Estado global
 
@@ -33,7 +35,7 @@ Definido em `calculo.js` / `app.js` (nomes mantidos da fase 10):
 
 | Variável | Conteúdo |
 |---|---|
-| `currentChar` | personagem (raça, classe, atributos, nível, habilidades…) |
+| `currentChar` | personagem (raça, classe, atributos, nível, habilidades, `camFixo`/`traco` — vínculo D92…) |
 | `currentHp`, `currentVont` | Vida e Vontade atuais |
 | `conditions`, `condDados` | ids das condições ativas; duração/rodada de início |
 | `salvacaoUsada`, `morteState` | Salvação Garantida; testes de morte `{suc, meio}` |
