@@ -21,6 +21,15 @@ Abrir no navegador. Sem instalação.
 
 ## V2.01 — novidades
 
+- Design v4 adotado como ficha atual (`ficha_d4_v4.html`), sucedendo v2/v3
+- Ficha imprimível (`ficha_imprimivel/`)
+- Specs de combate (17/11/2026)
+- Reorganização: design_v2/, design_v3/, design_v4/, specs/, Design da Ficha/
+
+Histórico completo em [CHANGELOG.md](CHANGELOG.md).
+
+## Visão geral de pastas
+
 ```
 ficha_d4_v4.html          ficha atual (gerada de design_v4/src)
 design_v2/ design_v3/     propostas de design anteriores (src, suíte)
@@ -70,6 +79,7 @@ Regra: editar só os módulos de `fase11_src/`; o HTML final é sempre gerado.
 
 ## Documentação
 
+- [Changelog](CHANGELOG.md)
 - [Arquitetura](docs/ARQUITETURA.md)
 - [Dados](docs/DADOS.md)
 - [Regras implementadas](docs/REGRAS.md)
